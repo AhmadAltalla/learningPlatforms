@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14171D" />
+  <meta name="description" content="منصة مراجعة وتطبيق مقرر الخوارزميات بلغة C# — المكدس، الطابور، DFS/BFS، جداول التقطيع — المهندس أحمد التلا </ALTALLA SE>" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>ALTALLA SE | منصة مقرر الخوارزميات C#</title>
+
+  <style>
+    :root {
+      /* Palette: Charcoal + Deep Navy + Cream/Ivory + Rich Burgundy */
+      --bg-app: #14171D;
+      --bg-footer: #0F1726;
+      --bg-card: #1B1F27;
+      --bg-subcard: #222938;
+      --bg-charcoal: #242426;
+      --bg-navy: #101B2E;
+      --bg-navy-light: #192842;
+      --bg-code: #10141C;
+      --border-subtle: rgba(230, 216, 192, 0.13);
+      --border-footer: #26354E;
+      --gold: #E6D8C0;
+      --gold-light: #F6F1E7;
+      --burgundy: #7A0C26;
+      --burgundy-light: #9E1938;
+      --crimson: #D9264E;
+      --emerald: #10B981;
+      --sky: #60A5FA;
+      --amber: #E8C58E;
+      --text-main: #F6F1E7;
+      --text-muted: #B8B2A6;
+      --text-dim: #858077;
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      --font-en: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-code: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      min-width: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[dir="ltr"] body { font-family: var(--font-en); }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.drawer-locked {
+      overflow: hidden !important;
+      touch-action: none;
+    }
+
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; touch-action: manipulation; user-select: none; }
+    button:active { transform: scale(0.97); }
+    .font-code { font-family: var(--font-code); }
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    @media (min-width: 640px) {
+      .container { padding-left: 24px; padding-right: 24px; }
+    }
+
+    /* Top Dhikr Banner */
+    .dhikr-banner {
+      width: 100%;
+      background: linear-gradient(90deg, rgba(122, 12, 38, 0.34) 0%, rgba(16, 27, 46, 0.96) 50%, rgba(122, 12, 38, 0.34) 100%);
+      border-bottom: 1px solid rgba(230, 216, 192, 0.24);
+      padding: 6px 10px;
+      text-align: center;
+      position: relative;
+      z-index: 45;
+    }
+    .dhikr-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dhikr-ornament { color: var(--gold); font-size: 12px; opacity: 0.9; }
+    .dhikr-verse {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.55;
+    }
+    @media (min-width: 640px) { .dhikr-verse { font-size: 15px; } }
+
+    /* Official @altalla_se Flat Geometric Logo Container */
+    .altalla-logo-box {
+      width: 46px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: #242426;
+      border: 1px solid rgba(230, 216, 192, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .altalla-logo-box svg { width: 100%; height: 100%; display: block; }
+
+    /* App Shell & Sidebar V11 */
+    .app-shell {
+      display: flex;
+      flex: 1;
+      min-height: 100dvh;
+      width: 100%;
+      position: relative;
+    }
+
+    .content-column {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    /* Mobile Top Bar */
+    .mobile-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(16, 27, 46, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2A3B56;
+      position: sticky;
+      top: 0;
+      z-index: 48;
+    }
+    @media (min-width: 1024px) { .mobile-topbar { display: none; } }
+
+    .mobile-menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7A0C26, #9E1938);
+      border: 1px solid rgba(230, 216, 192, 0.35);
+      color: #F6F1E7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-lang {
+      min-width: 36px;
+      min-height: 32px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(20, 23, 29, 0.72);
+      color: var(--gold-light);
+      border: 1px solid rgba(230, 216, 192, 0.4);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Mobile Drawer Backdrop */
+    .sb-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 65;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .sb-backdrop.open { opacity: 1; pointer-events: auto; }
+    @media (min-width: 1024px) { .sb-backdrop { display: none !important; } }
+
+    /* Sidebar Container */
+    .v11-sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #101B2E 0%, #162338 48%, #26101C 82%, #350B1B 100%);
+      border-inline-end: 1px solid #2A3B56;
+      color: #D6D0C4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-start: 0;
+      z-index: 70;
+      transform: translateX(105%);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.65);
+      overflow: visible;
+    }
+    html[dir="ltr"] .v11-sidebar { transform: translateX(-105%); }
+    .v11-sidebar.mobile-open { transform: translateX(0) !important; }
+
+    @media (min-width: 1024px) {
+      .v11-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        transform: none !important;
+        box-shadow: none;
+      }
+      .v11-sidebar.collapsed { width: 74px; }
+    }
+
+    .sb-top-wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .sb-header {
+      padding: 14px 12px 10px;
+      border-bottom: 1px solid rgba(230, 216, 192, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sb-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sb-brand-link { display: flex; align-items: center; gap: 9px; text-decoration: none; min-width: 0; }
+    .sb-brand-title { font-family: var(--font-code); font-size: 13.5px; font-weight: 700; color: #F6F1E7; letter-spacing: 0.04em; white-space: nowrap; }
+    .sb-brand-sub { font-size: 10px; color: var(--gold); white-space: nowrap; }
+
+    .sb-collapse-btn {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(246, 241, 231, 0.06);
+      border: 1px solid rgba(230, 216, 192, 0.2);
+      color: var(--gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .sb-collapse-btn:hover { background: rgba(122, 12, 38, 0.45); border-color: var(--gold); color: #F6F1E7; }
+
+    .sb-icon-close-mob { display: block; }
+    .sb-icon-rail-desk { display: none; }
+    @media (min-width: 1024px) {
+      .sb-icon-close-mob { display: none; }
+      .sb-icon-rail-desk { display: block; transition: transform 0.28s ease; }
+      .v11-sidebar.collapsed .sb-icon-rail-desk { transform: rotate(180deg); }
+    }
+
+    .sb-workspace-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; border-radius: 10px;
+      background: rgba(20, 23, 29, 0.65); border: 1px solid #2A3B56;
+      font-size: 11.5px; color: #F6F1E7;
+    }
+    .sb-ws-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); flex-shrink: 0; }
+
+    .sb-nav {
+      flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px;
+      display: flex; flex-direction: column; gap: 4px;
+      scrollbar-width: thin; scrollbar-color: rgba(230, 216, 192, 0.22) transparent;
+    }
+    .sb-section-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: rgba(230, 216, 192, 0.52); padding: 8px 10px 4px; white-space: nowrap;
+    }
+    .sb-item {
+      position: relative; width: 100%; min-height: 40px; padding: 8px 11px;
+      border-radius: 10px; border: 1px solid transparent; background: transparent;
+      color: #D6D0C4; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 12.5px; font-weight: 600; text-align: start; transition: all 0.2s ease;
+    }
+    .sb-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sb-icon { width: 18px; height: 18px; flex-shrink: 0; color: #B8B2A6; transition: color 0.2s ease; }
+    .sb-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sb-chevron { width: 15px; height: 15px; flex-shrink: 0; transition: transform 0.25s ease; opacity: 0.75; }
+    .sb-item.acc-open .sb-chevron { transform: rotate(180deg); }
+    .sb-item:hover { background: rgba(246, 241, 231, 0.07); color: #F6F1E7; }
+    .sb-item:hover .sb-icon { color: var(--gold); }
+    .sb-item.active {
+      background: linear-gradient(90deg, rgba(122, 12, 38, 0.55) 0%, rgba(25, 40, 66, 0.72) 100%);
+      border-color: rgba(230, 216, 192, 0.36); color: #F6F1E7;
+    }
+    .sb-item.active .sb-icon { color: var(--gold); }
+    .sb-item.active::before {
+      content: ''; position: absolute; inset-inline-start: 0; top: 7px; bottom: 7px;
+      width: 3.5px; border-radius: 999px; background: linear-gradient(180deg, #F6F1E7, #9E1938);
+    }
+
+    .sb-submenu {
+      display: flex; flex-direction: column; gap: 3px; padding-inline-start: 28px;
+      margin-top: 2px; margin-bottom: 4px; overflow: hidden; max-height: 220px;
+      transition: max-height 0.28s ease, opacity 0.22s ease;
+    }
+    .sb-submenu.closed { max-height: 0; opacity: 0; margin: 0; pointer-events: none; }
+    .sb-subitem {
+      width: 100%; padding: 6px 10px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: rgba(214, 208, 196, 0.82); font-size: 11.5px;
+      font-weight: 500; display: flex; align-items: center; gap: 7px; text-align: start; transition: all 0.18s ease;
+    }
+    .sb-subitem:hover { background: rgba(246, 241, 231, 0.06); color: #F6F1E7; }
+    .sb-subitem.active { background: rgba(230, 216, 192, 0.14); border-color: rgba(230, 216, 192, 0.36); color: #F6F1E7; font-weight: 700; }
+    .sb-sub-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+    .sb-footer { padding: 10px 10px 12px; border-top: 1px solid rgba(230, 216, 192, 0.14); display: flex; flex-direction: column; gap: 9px; }
+    .sb-collapsed-lang {
+      display: none; width: 40px; height: 32px; margin: 0 auto; border-radius: 8px;
+      background: rgba(20, 23, 29, 0.72); border: 1px solid rgba(230, 216, 192, 0.35);
+      color: #F6F1E7; font-size: 11px; font-weight: 700; align-items: center; justify-content: center;
+    }
+    .sb-pro-card {
+      padding: 10px 11px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 27, 46, 0.82) 0%, rgba(122, 12, 38, 0.52) 100%);
+      border: 1px solid rgba(230, 216, 192, 0.32); display: flex; flex-direction: column; gap: 7px;
+    }
+    .sb-pro-btn {
+      width: 100%; min-height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #E6D8C0, #F6F1E7); color: #14171D;
+      font-size: 11.5px; font-weight: 800; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .sb-profile-row {
+      display: flex; align-items: center; gap: 8px; padding: 6px 7px;
+      border-radius: 11px; background: rgba(20, 23, 29, 0.62); border: 1px solid #2A3B56;
+    }
+    .sb-avatar { width: 34px; height: 34px; border-radius: 9px; background: #242426; border: 1px solid rgba(230, 216, 192, 0.45); overflow: hidden; flex-shrink: 0; }
+    .sb-avatar svg { width: 100%; height: 100%; display: block; }
+    .sb-prof-info { flex: 1; min-width: 0; }
+    .sb-prof-name { font-size: 12px; font-weight: 700; color: #F6F1E7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sb-prof-role { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    @media (min-width: 1024px) {
+      .v11-sidebar.collapsed .sb-brand-text,
+      .v11-sidebar.collapsed .sb-workspace-box,
+      .v11-sidebar.collapsed .sb-section-label,
+      .v11-sidebar.collapsed .sb-label,
+      .v11-sidebar.collapsed .sb-chevron,
+      .v11-sidebar.collapsed .sb-submenu,
+      .v11-sidebar.collapsed .sb-pro-card,
+      .v11-sidebar.collapsed .sb-prof-info { display: none !important; }
+      .v11-sidebar.collapsed .sb-top-wrap, .v11-sidebar.collapsed .sb-nav { overflow: visible !important; }
+      .v11-sidebar.collapsed .sb-collapsed-lang { display: flex !important; }
+      .v11-sidebar.collapsed .sb-brand-row { flex-direction: column; gap: 8px; }
+      .v11-sidebar.collapsed .sb-item { justify-content: center; padding: 9px 0; }
+      .v11-sidebar.collapsed .sb-item-left { justify-content: center; }
+      .v11-sidebar.collapsed .sb-profile-row { justify-content: center; padding: 5px; }
+      .v11-sidebar.collapsed .sb-item::after {
+        content: attr(data-tooltip); position: absolute; inset-inline-start: calc(100% + 10px); top: 50%;
+        transform: translateY(-50%) scale(0.95); background: #101B2E; color: #F6F1E7;
+        border: 1px solid rgba(230, 216, 192, 0.45); padding: 5px 10px; border-radius: 8px;
+        font-size: 11.5px; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); transition: opacity 0.16s ease, transform 0.16s ease; z-index: 90;
+      }
+      .v11-sidebar.collapsed .sb-item:hover::after { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    /* =====================================================================
+       CONTENT CARDS, INTERACTIVE LABS, TABLES & CODE BLOCKS
+    ====================================================================== */
+    .main-stage-host { flex: 1; width: 100%; padding-top: 18px; padding-bottom: 28px; }
+    .page-view { display: flex; flex-direction: column; gap: 16px; }
+
+    .hero-card {
+      padding: 24px 20px; border-radius: 18px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(122, 12, 38, 0.36) 0%, transparent 52%),
+        radial-gradient(circle at 10% 90%, rgba(25, 40, 66, 0.7) 0%, transparent 55%),
+        linear-gradient(135deg, #101B2E 0%, #1B1F27 60%, #24111B 100%);
+      border: 1px solid rgba(230, 216, 192, 0.18);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .hero-card { padding: 30px; flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .hero-title { margin: 0; font-size: 21px; font-weight: 800; color: var(--gold-light); line-height: 1.35; }
+    @media (min-width: 640px) { .hero-title { font-size: 27px; } }
+    .hero-desc { margin: 0; font-size: 13.5px; line-height: 1.7; color: #D6D0C4; max-width: 680px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(20, 23, 29, 0.72); color: var(--gold); border: 1px solid rgba(230, 216, 192, 0.28);
+    }
+    .pill.burgundy { background: rgba(122, 12, 38, 0.35); color: #F6F1E7; border-color: rgba(230, 216, 192, 0.38); }
+    .pill.emerald { background: rgba(16, 185, 129, 0.14); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.32); }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    @media (min-width: 640px) { .card { padding: 20px; } }
+
+    .subcard {
+      background: #162133; border: 1px solid rgba(230, 216, 192, 0.11);
+      border-radius: 13px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .section-title {
+      margin: 0; font-size: 15.5px; font-weight: 800; color: var(--gold-light);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .dot-gold { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; flex-shrink: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+
+    .launch-card {
+      text-align: start; padding: 16px; border-radius: 16px;
+      background: linear-gradient(160deg, #1B1F27 0%, #162133 100%);
+      border: 1px solid rgba(230, 216, 192, 0.14); color: var(--text-main);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .launch-card:hover {
+      transform: translateY(-3px); border-color: rgba(230, 216, 192, 0.48);
+      box-shadow: 0 12px 26px -12px rgba(122, 12, 38, 0.5);
+    }
+
+    .btn {
+      min-height: 38px; padding: 6px 14px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700; border: 1px solid rgba(230, 216, 192, 0.22);
+      background: #1E2738; color: var(--gold-light);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: #26334A; border-color: var(--gold); }
+    .btn-primary {
+      background: linear-gradient(135deg, #7A0C26, #9E1938);
+      border-color: rgba(230, 216, 192, 0.45); color: #F6F1E7;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-active {
+      background: rgba(230, 216, 192, 0.18); border-color: var(--gold); color: var(--gold-light);
+    }
+
+    .input-box {
+      height: 38px; padding: 0 12px; border-radius: 10px;
+      background: #10141C; color: #F6F1E7; border: 1px solid rgba(230, 216, 192, 0.25);
+      font-size: 14px; font-weight: 600; outline: none;
+    }
+    .input-box:focus { border-color: var(--gold); }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 11px; border: 1px solid rgba(230, 216, 192, 0.12); }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.data-table th, table.data-table td {
+      padding: 9px 11px; border-bottom: 1px solid rgba(230, 216, 192, 0.08); text-align: start;
+    }
+    table.data-table th { background: #162235; color: var(--gold-light); font-weight: 700; white-space: nowrap; }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table tr.hl-row { background: rgba(122, 12, 38, 0.28); }
+
+    /* Code Blocks */
+    .code-block {
+      background: var(--bg-code); border: 1px solid rgba(230, 216, 192, 0.14);
+      border-radius: 12px; padding: 12px 14px; font-family: var(--font-code);
+      font-size: 12px; line-height: 1.65; color: #E6D8C0; overflow-x: auto; direction: ltr; text-align: left;
+      white-space: pre;
+    }
+
+    /* Callout / Tip Box */
+    .callout {
+      padding: 11px 14px; border-radius: 11px; font-size: 12.5px; line-height: 1.65;
+      border-inline-start: 4px solid var(--gold); background: rgba(230, 216, 192, 0.07); color: var(--text-main);
+    }
+    .callout.warn { border-inline-start-color: var(--crimson); background: rgba(217, 38, 78, 0.12); }
+
+    /* Visual Stack & Queue Interactive Boxes */
+    .stack-visual {
+      display: flex; flex-direction: column-reverse; align-items: center; gap: 6px;
+      min-height: 160px; padding: 12px; border-radius: 12px;
+      border: 2px solid rgba(230, 216, 192, 0.25); border-top: none;
+      background: #10141C; width: 180px; margin: 0 auto;
+    }
+    .sq-item {
+      padding: 7px 14px; border-radius: 8px; font-family: var(--font-code); font-weight: 800;
+      background: linear-gradient(135deg, #7A0C26, #9E1938); color: #F6F1E7;
+      border: 1px solid rgba(230, 216, 192, 0.45); text-align: center; min-width: 56px;
+    }
+    .queue-visual {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      min-height: 76px; padding: 12px; border-radius: 12px;
+      border-top: 2px solid rgba(230, 216, 192, 0.25); border-bottom: 2px solid rgba(230, 216, 192, 0.25);
+      background: #10141C;
+    }
+
+    /* Hash Table Cells */
+    .hash-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; direction: ltr;
+    }
+    @media (min-width: 768px) { .hash-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+    .hash-cell {
+      padding: 8px 4px; border-radius: 10px; background: #10141C;
+      border: 1px solid rgba(230, 216, 192, 0.16); text-align: center; font-family: var(--font-code);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .hash-cell.filled { background: rgba(122, 12, 38, 0.35); border-color: var(--gold); }
+    .hash-cell.active-probe { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); }
+
+    /* Quiz Card */
+    .quiz-item {
+      padding: 14px; border-radius: 13px; background: #162133;
+      border: 1px solid rgba(230, 216, 192, 0.12); display: flex; flex-direction: column; gap: 10px;
+    }
+    .quiz-ans {
+      padding: 10px 12px; border-radius: 9px; background: #10141C;
+      border-inline-start: 3px solid var(--emerald); font-size: 13px; color: #D6D0C4; line-height: 1.6;
+    }
+
+    /* Footer */
+    .altalla-footer {
+      margin-top: auto; background-color: var(--bg-footer); border-top: 1px solid var(--border-footer);
+      background-image:
+        linear-gradient(to right, rgba(230, 216, 192, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(122, 12, 38, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px; position: relative; color: #D4D4D8; overflow: hidden;
+    }
+    .corner-tr { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border-top: 2px solid rgba(230, 216, 192, 0.55); border-right: 2px solid rgba(230, 216, 192, 0.55); pointer-events: none; }
+    .corner-tl { position: absolute; top: 0; left: 0; width: 44px; height: 44px; border-top: 2px solid rgba(122, 12, 38, 0.85); border-left: 2px solid rgba(122, 12, 38, 0.85); pointer-events: none; }
+    .footer-grid { padding-top: 20px; padding-bottom: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; position: relative; z-index: 2; }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: minmax(0, 4.5fr) minmax(0, 3.5fr) minmax(0, 4fr); } }
+    .footer-identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+    @media (min-width: 1024px) { .footer-identity { justify-content: flex-start; } }
+    .divider-v { width: 2px; height: 36px; border-radius: 999px; background: linear-gradient(to bottom, var(--gold), #B8602B, var(--burgundy)); }
+    .footer-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+    .sig-badge { padding: 4px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; background: #242426; color: var(--gold); border: 1px solid rgba(230, 216, 192, 0.45); letter-spacing: 0.06em; }
+    .social-row { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
+    @media (min-width: 1024px) { .social-row { justify-content: flex-end; } }
+    .social-link {
+      height: 38px; padding: 0 11px; border-radius: 10px; background: #162133; color: var(--gold);
+      border: 1px solid #2A3B56; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; font-size: 11.5px; font-weight: 600; text-decoration: none; transition: all 0.2s ease;
+    }
+    .social-link.icon-only { width: 38px; padding: 0; }
+    .social-link.portfolio-cta { background: linear-gradient(135deg, #7A0C26, #9E1938); border-color: rgba(230, 216, 192, 0.5); color: #F6F1E7; }
+    .social-link:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Dhikr Banner -->
+  <div class="dhikr-banner" role="region" aria-label="ذكر وتسبيح">
+    <div class="dhikr-inner">
+      <span class="dhikr-ornament">۞</span>
+      <span class="dhikr-verse">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</span>
+      <span class="dhikr-ornament">۞</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <div id="sb-backdrop" class="sb-backdrop"></div>
+
+    <!-- Collapsible Sidebar V11 -->
+    <aside id="v11-sidebar" class="v11-sidebar" aria-label="التنقل الرئيسي">
+      <div class="sb-top-wrap">
+        <div class="sb-header">
+          <div class="sb-brand-row">
+            <a href="https://ahmadaltalla.github.io/" target="_blank" rel="noopener noreferrer" class="sb-brand-link" title="ALTALLA SE">
+              <div class="altalla-logo-box" style="width:44px; height:32px;">
+                <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ALTALLA SE Logo">
+                  <rect width="120" height="84" rx="14" fill="#242426"/>
+                  <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#D4AF37"/>
+                  <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#D4AF37"/>
+                  <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#800020"/>
+                  <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#800020"/>
+                </svg>
+              </div>
+              <div class="sb-brand-text">
+                <div class="sb-brand-title" dir="ltr">&lt;/ALTALLA SE&gt;</div>
+                <div class="sb-brand-sub" data-i18n="sbBrandSub">مقرر الخوارزميات C#</div>
+              </div>
+            </a>
+
+            <button id="btn-sb-collapse" type="button" class="sb-collapse-btn" title="طي / توسيع القائمة" aria-label="Toggle Sidebar">
+              <svg class="sb-icon-rail-desk" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="15 9 12 12 15 15"/></svg>
+              <svg class="sb-icon-close-mob" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="sb-workspace-box">
+            <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+              <span class="sb-ws-dot"></span>
+              <span id="ui-ws-name" style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">محاضرات الخوارزميات</span>
+            </div>
+            <button id="btn-lang-toggle" type="button" class="btn-lang font-code">EN</button>
+          </div>
+        </div>
+
+        <nav class="sb-nav">
+          <button type="button" data-page="home" data-tooltip="الرئيسية" class="sb-item active">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="sb-label" data-i18n="navHome">الرئيسية</span>
+            </span>
+          </button>
+
+          <div class="sb-section-label" data-i18n="navSecLinear">البنى الخطية</div>
+
+          <button type="button" data-page="stack" data-tooltip="المكدس Stack" class="sb-item">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span class="sb-label" data-i18n="navStack">المكدس (Stack)</span>
+            </span>
+          </button>
+
+          <button type="button" data-page="queue" data-tooltip="الطابور Queue" class="sb-item">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span class="sb-label" data-i18n="navQueue">الطابور (Queue)</span>
+            </span>
+          </button>
+
+          <div class="sb-section-label" data-i18n="navSecAdv">البيان والتقطيع</div>
+
+          <button type="button" data-page="graph" data-tooltip="البيان DFS و BFS" class="sb-item">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span class="sb-label" data-i18n="navGraph">البيان (DFS / BFS)</span>
+            </span>
+          </button>
+
+          <button type="button" data-page="hash" data-tooltip="جدول التقطيع Hash" class="sb-item">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+              <span class="sb-label" data-i18n="navHash">جدول التقطيع (Hash)</span>
+            </span>
+          </button>
+
+          <div class="sb-section-label" data-i18n="navSecReview">التثبيت والاختبار</div>
+
+          <button type="button" data-page="quiz" data-tooltip="الملخص والاختبار" class="sb-item">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="sb-label" data-i18n="navQuiz">الملخص والاختبار الذاتي</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sb-footer">
+        <button id="btn-sb-collapsed-lang" type="button" class="sb-collapsed-lang font-code" title="Switch Language">EN</button>
+        <div class="sb-pro-card">
+          <div style="font-size:11.5px; font-weight:700; color:#F6F1E7;" data-i18n="sbProTitle">معرض أعمال المهندس</div>
+          <div style="font-size:10.5px; color:rgba(214,208,196,0.82); line-height:1.45;" data-i18n="sbProSub">تصفح المشاريع البرمجية وتصاميم الواجهات</div>
+          <a href="https://ahmadaltalla.github.io/" target="_blank" rel="noopener noreferrer" class="sb-pro-btn">
+            <span data-i18n="sbProBtn">زيارة البورتفوليو</span>
+          </a>
+        </div>
+
+        <div class="sb-profile-row">
+          <div class="sb-avatar">
+            <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="84" rx="14" fill="#242426"/>
+              <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#D4AF37"/>
+              <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#D4AF37"/>
+              <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#800020"/>
+              <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#800020"/>
+            </svg>
+          </div>
+          <div class="sb-prof-info">
+            <div class="sb-prof-name" data-i18n="sbUserName">أحمد التلا</div>
+            <div class="sb-prof-role" dir="ltr">Software Engineer</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="content-column">
+      <div class="mobile-topbar">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+          <button id="btn-mobile-menu" type="button" class="mobile-menu-btn" aria-label="Open Menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="altalla-logo-box" style="width:40px; height:30px;">
+            <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="84" rx="14" fill="#242426"/>
+              <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#D4AF37"/>
+              <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#D4AF37"/>
+              <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#800020"/>
+              <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#800020"/>
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <div style="font-size:13.5px; font-weight:700; color:#F6F1E7;" dir="ltr">&lt;/ALTALLA SE&gt;</div>
+            <div id="ui-mobile-active-page" style="font-size:10.5px; color:var(--gold); font-weight:600;">الرئيسية</div>
+          </div>
+        </div>
+        <button id="btn-mobile-lang" type="button" class="btn-lang font-code">EN</button>
+      </div>
+
+      <main class="main-stage-host">
+        <div class="container">
+
+          <!-- ==================== 1. HOME PAGE ==================== -->
+          <section id="page-home" class="page-view">
+            <div class="hero-card">
+              <div style="display:flex; flex-direction:column; gap:10px; flex:1;">
+                <div style="display:flex; flex-wrap:wrap; gap:7px;">
+                  <span class="pill font-code" dir="ltr">&lt;/ALTALLA SE&gt;</span>
+                  <span class="pill emerald">● Offline Interactive</span>
+                  <span class="pill burgundy" data-i18n="heroBadge">مقرر الخوارزميات • C#</span>
+                </div>
+                <h1 class="hero-title" data-i18n="heroTitle">من الفهم إلى الحل في الخوارزميات</h1>
+                <p class="hero-desc" data-i18n="heroDesc">
+                  منصة تفاعلية مركّزة تغطي المكدس (Stack)، الطابور (Queue)، تجوال البيان (DFS و BFS)، وجدول التقطيع (Hash Table) بأمثلة المحاضرات، جداول التتبع، التجارب الحية، والاختبار الذاتي.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+                  <button type="button" data-page="stack" class="btn btn-primary">▶ <span data-i18n="ctaStart">ابدأ بالمكدس Stack</span></button>
+                  <button type="button" data-page="quiz" class="btn">✓ <span data-i18n="ctaQuiz">الاختبار الذاتي (15 سؤال)</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <button type="button" data-page="stack" class="launch-card">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="pill burgundy font-code">LIFO</span>
+                    <span class="font-code" style="font-size:11px; color:var(--gold);">Push / Pop</span>
+                  </div>
+                  <h3 style="margin:0 0 4px; font-size:15px;">المكدس Stack</h3>
+                  <p style="margin:0; font-size:12px; color:var(--text-muted); line-height:1.6;">آخر عنصر يدخل هو أول عنصر يخرج. مع مثال العاملي وحفظ عناوين العودة.</p>
+                </div>
+                <span style="font-size:12px; font-weight:700; color:var(--gold);">فتح القسم ←</span>
+              </button>
+
+              <button type="button" data-page="queue" class="launch-card">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="pill burgundy font-code">FIFO</span>
+                    <span class="font-code" style="font-size:11px; color:var(--gold);">Enqueue / Dequeue</span>
+                  </div>
+                  <h3 style="margin:0 0 4px; font-size:15px;">الطابور Queue</h3>
+                  <p style="margin:0; font-size:12px; color:var(--text-muted); line-height:1.6;">أول عنصر يدخل هو أول عنصر يخرج. مع مثال العاملي وتمرين الفرن الكامل.</p>
+                </div>
+                <span style="font-size:12px; font-weight:700; color:var(--gold);">فتح القسم ←</span>
+              </button>
+
+              <button type="button" data-page="graph" class="launch-card">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="pill burgundy font-code">Graph</span>
+                    <span class="font-code" style="font-size:11px; color:var(--gold);">DFS &amp; BFS</span>
+                  </div>
+                  <h3 style="margin:0 0 4px; font-size:15px;">تجوال البيان</h3>
+                  <p style="margin:0; font-size:12px; color:var(--text-muted); line-height:1.6;">DFS (Stack) للتعمق والتراجع، و BFS (Queue) مستوى بمستوى مع جداول التتبع.</p>
+                </div>
+                <span style="font-size:12px; font-weight:700; color:var(--gold);">فتح القسم ←</span>
+              </button>
+
+              <button type="button" data-page="hash" class="launch-card">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="pill burgundy font-code">Key → Index</span>
+                    <span class="font-code" style="font-size:11px; color:var(--gold);">Collision</span>
+                  </div>
+                  <h3 style="margin:0 0 4px; font-size:15px;">جدول التقطيع Hash</h3>
+                  <p style="margin:0; font-size:12px; color:var(--text-muted); line-height:1.6;">الفحص الخطي، التربيعي، والتقطيع المزدوج على أرقام المحاضرة التفاعلية.</p>
+                </div>
+                <span style="font-size:12px; font-weight:700; color:var(--gold);">فتح القسم ←</span>
+              </button>
+            </div>
+
+            <div class="card">
+              <h2 class="section-title"><span class="dot-gold"></span><span>مصطلحات البيان (Graph) الأساسية</span></h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>المصطلح</th><th>المعنى البسيط</th><th>تذكّر</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="font-code" dir="ltr">Graph = (V, E)</td><td>بنية تتألف من مجموعة العقد V ومجموعة الوصلات E التي تمثل العلاقات بينها.</td><td>نقاط وخطوط</td></tr>
+                    <tr><td class="font-code" dir="ltr">Vertex / Node</td><td>عنصر من عناصر المسألة مثل مدينة على الخريطة.</td><td>النقاط</td></tr>
+                    <tr><td class="font-code" dir="ltr">Edge</td><td>العلاقة أو الطريق بين عقدتين.</td><td>الخطوط</td></tr>
+                    <tr><td class="font-code" dir="ltr">Neighbor</td><td>عقدة تصل إليها وصلة من العقدة الحالية.</td><td>يمكن الانتقال إليها</td></tr>
+                    <tr><td class="font-code" dir="ltr">Visited</td><td>عقدة سبق أن زرناها نعلّمها كي لا نكررها.</td><td>لا تزرها مرتين</td></tr>
+                    <tr><td class="font-code" dir="ltr">Degree &amp; Matrix</td><td>درجة العقدة = عدد مجاوراتها. مصفوفة المجاورات V×V (1 أو الوزن عند وجود وصلة، و0 عند عدمها).</td><td>أنواع: موجه / غير موجه / موزون</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout">
+                <strong>قاعدة الحفظ في سطر واحد:</strong> <span class="font-code" dir="ltr">DFS ← Stack (LIFO)</span> | <span class="font-code" dir="ltr">BFS ← Queue (FIFO)</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 2. STACK PAGE ==================== -->
+          <section id="page-stack" class="page-view hidden">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h2 class="section-title"><span class="dot-gold"></span><span>المكدس (Stack) — مبدأ LIFO</span></h2>
+                <span class="pill burgundy font-code">Last In, First Out</span>
+              </div>
+              <p style="margin:0; font-size:13.5px; color:#D6D0C4; line-height:1.7;">
+                بنية تخزينية نضيف العناصر إليها ونحذفها من <strong>القمة (Top)</strong> فقط، مثل كومة صحون. يُستخدم عملياً لحفظ <strong>عناوين العودة عند استدعاء التوابع</strong> بحيث يعود آخر تابع تم استدعاؤه أولاً.
+              </p>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>العملية / الخاصية</th><th>ماذا تفعل؟</th><th>طريقة حفظها</th></tr></thead>
+                  <tbody>
+                    <tr><td class="font-code" dir="ltr">Push(element)</td><td>تضيف العنصر إلى قمة المكدس.</td><td>ادفع إلى الأعلى</td></tr>
+                    <tr><td class="font-code" dir="ltr">Pop()</td><td>تعيد العنصر الموجود في القمة ثم تحذفه.</td><td>اسحب من الأعلى</td></tr>
+                    <tr><td class="font-code" dir="ltr">Count</td><td>عدد العناصر الموجودة حالياً في المكدس.</td><td>كم عنصر بقي؟</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <!-- Interactive Stack Lab -->
+              <div class="card">
+                <h3 class="section-title"><span class="dot-gold"></span><span>مختبر المكدس التفاعلي (Push / Pop)</span></h3>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <input id="stack-input" type="text" class="input-box font-code" placeholder="قيمة (مثل 10)" style="flex:1; min-width:110px;" value="15" />
+                  <button type="button" id="btn-stack-push" class="btn btn-primary">Push</button>
+                  <button type="button" id="btn-stack-pop" class="btn">Pop</button>
+                  <button type="button" id="btn-stack-demo" class="btn">مثال (4, 5, 10)</button>
+                </div>
+                <div id="stack-visual-box" class="stack-visual"></div>
+                <div id="stack-status" class="callout font-code" dir="ltr" style="font-size:12px;">Count: 3 | Top: 10</div>
+              </div>
+
+              <!-- Factorial with Stack -->
+              <div class="card">
+                <h3 class="section-title"><span class="dot-gold"></span><span>تطبيق: حساب العاملي (n!) باستخدام Stack</span></h3>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <label for="stack-fact-n" style="font-size:13px;">قيمة n:</label>
+                  <input id="stack-fact-n" type="number" min="1" max="10" value="4" class="input-box font-code" style="width:74px; text-align:center;" />
+                  <button type="button" id="btn-stack-fact" class="btn btn-primary">احسب وتتبع</button>
+                </div>
+                <div id="stack-fact-out" class="callout" style="font-family:var(--font-code);" dir="ltr">
+                  Push: 1, 2, 3, 4 → Pop: 4 × 3 × 2 × 1 = 24
+                </div>
+                <div class="code-block">Stack&lt;int&gt; s = new Stack&lt;int&gt;();
+for (int i = 1; i &lt;= n; i++) s.Push(i);
+int f = 1;
+while (s.Count != 0) f *= s.Pop();
+Console.WriteLine(n + "! = " + f);</div>
+              </div>
+            </div>
+
+            <div class="callout warn">
+              <strong>تنبيه امتحاني:</strong> إذا ورد في الكود حلقة <span class="font-code" dir="ltr">for (int i = 0; i &lt; 11; i++)</span> فهي تدخل <strong>11 قيمة</strong> (من 0 إلى 10) وليس 10 قيم!
+            </div>
+          </section>
+
+          <!-- ==================== 3. QUEUE PAGE ==================== -->
+          <section id="page-queue" class="page-view hidden">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h2 class="section-title"><span class="dot-gold"></span><span>الطابور (Queue) — مبدأ FIFO</span></h2>
+                <span class="pill burgundy font-code">First In, First Out</span>
+              </div>
+              <p style="margin:0; font-size:13.5px; color:#D6D0C4; line-height:1.7;">
+                يشبه صف الانتظار؛ نضيف من النهاية (<strong>Rear</strong>) عبر <span class="font-code">Enqueue</span>، ونسحب من البداية (<strong>Front</strong>) عبر <span class="font-code">Dequeue</span>. يُستخدم في جدولة عمليات المعالج ومهام الطباعة.
+              </p>
+
+              <div class="grid-2">
+                <div class="subcard">
+                  <strong style="color:var(--gold);">مختبر الطابور التفاعلي</strong>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input id="queue-input" type="text" class="input-box font-code" value="500" style="flex:1; min-width:100px;" />
+                    <button type="button" id="btn-q-enq" class="btn btn-primary">Enqueue</button>
+                    <button type="button" id="btn-q-deq" class="btn">Dequeue</button>
+                    <button type="button" id="btn-q-demo" class="btn">مثال (100,200,400)</button>
+                  </div>
+                  <div id="queue-visual-box" class="queue-visual"></div>
+                  <div id="queue-status" class="font-code" dir="ltr" style="font-size:12px; color:var(--gold);">Front: 100 | Rear: 400 | Count: 3</div>
+                </div>
+
+                <div class="subcard">
+                  <strong style="color:var(--gold);">حساب العاملي باستخدام Queue</strong>
+                  <div class="code-block">Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+for (int i = 1; i &lt;= n; i++) q.Enqueue(i);
+int f = 1;
+while (q.Count != 0) f = f * q.Dequeue();
+Console.WriteLine(n + "! = " + f);</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bakery Exercise -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h3 class="section-title"><span class="dot-gold"></span><span>تمرين الفرن: فصل الطابور وحساب الكمية</span></h3>
+                <button type="button" id="btn-run-bakery" class="btn btn-primary">▶ محاكاة فرز الزبائن</button>
+              </div>
+              <p style="margin:0; font-size:13px; color:var(--text-muted);">
+                نفصل الزبائن من الطابور الرئيسي (<span class="font-code">mq</span>) إلى طابور الفطائر (<span class="font-code">bq</span> عندما <span class="font-code">kind == 0</span>) وطابور الخبز (<span class="font-code">pq</span> عندما <span class="font-code">kind == 1</span>)، ثم نحسب الكمية عبر <span class="font-code">calamount</span>.
+              </p>
+
+              <div id="bakery-result" class="grid-2">
+                <div class="subcard">
+                  <div style="font-size:12px; color:var(--gold); font-weight:700;">المدخلات (Main Queue: mq)</div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead><tr><th>الزبون</th><th>kind</th><th>الكمية</th><th>الطابور الهدف</th></tr></thead>
+                      <tbody>
+                        <tr><td class="font-code">c1</td><td class="font-code">1</td><td class="font-code">5</td><td>الخبز (pq)</td></tr>
+                        <tr><td class="font-code">c2</td><td class="font-code">0</td><td class="font-code">2</td><td>الفطائر (bq)</td></tr>
+                        <tr><td class="font-code">c3</td><td class="font-code">1</td><td class="font-code">9</td><td>الخبز (pq)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="subcard">
+                  <div style="font-size:12px; color:var(--gold); font-weight:700;">كود الفصل وحساب الكمية (C#)</div>
+                  <div class="code-block">static void sort(Queue&lt;Client&gt; mq, Queue&lt;Client&gt; bq, Queue&lt;Client&gt; pq) {
+  while (mq.Count != 0) {
+    Client c = mq.Dequeue();
+    if (c.kind == 0) bq.Enqueue(c); // الفطائر
+    else pq.Enqueue(c);             // الخبز
+  }
+}
+static int calamount(Queue&lt;Client&gt; q) {
+  int amount = 0;
+  while (q.Count != 0) amount += q.Dequeue().count;
+  return amount;
+}</div>
+                </div>
+              </div>
+              <div id="bakery-sim-banner" class="callout hidden"></div>
+              <div class="callout warn">
+                <strong>انتبه:</strong> الدالة <span class="font-code">calamount(q)</span> تُفرغ الطابور الذي تحسبه لأنها تسحب عناصره بـ <span class="font-code">Dequeue()</span>.
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 4. GRAPH (DFS / BFS) PAGE ==================== -->
+          <section id="page-graph" class="page-view hidden">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h2 class="section-title"><span class="dot-gold"></span><span>تجوال البيان: DFS (العمق) و BFS (العرض)</span></h2>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" id="btn-mode-dfs" class="btn btn-primary">DFS (Stack)</button>
+                  <button type="button" id="btn-mode-bfs" class="btn">BFS (Queue)</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <!-- Interactive Graph SVG -->
+                <div class="subcard" style="align-items:center;">
+                  <svg id="graph-svg" viewBox="0 0 320 200" style="width:100%; max-width:340px; height:auto;">
+                    <line x1="160" y1="32" x2="60" y2="100" stroke="#53688A" stroke-width="2.5"/>
+                    <line x1="160" y1="32" x2="160" y2="100" stroke="#53688A" stroke-width="2.5"/>
+                    <line x1="160" y1="32" x2="260" y2="100" stroke="#53688A" stroke-width="2.5"/>
+                    <line x1="60" y1="100" x2="160" y2="168" stroke="#53688A" stroke-width="2.5"/>
+                    <line x1="160" y1="100" x2="160" y2="168" stroke="#53688A" stroke-width="2.5"/>
+                    <line x1="260" y1="100" x2="160" y2="168" stroke="#53688A" stroke-width="2.5"/>
+                    <g id="gnode-S"><circle cx="160" cy="32" r="20" fill="#1B283D" stroke="#E6D8C0" stroke-width="2.5"/><text x="160" y="37" text-anchor="middle" fill="#F6F1E7" font-weight="800" font-size="14">S</text></g>
+                    <g id="gnode-A"><circle cx="60" cy="100" r="20" fill="#1B283D" stroke="#E6D8C0" stroke-width="2.5"/><text x="60" y="105" text-anchor="middle" fill="#F6F1E7" font-weight="800" font-size="14">A</text></g>
+                    <g id="gnode-B"><circle cx="160" cy="100" r="20" fill="#1B283D" stroke="#E6D8C0" stroke-width="2.5"/><text x="160" y="105" text-anchor="middle" fill="#F6F1E7" font-weight="800" font-size="14">B</text></g>
+                    <g id="gnode-C"><circle cx="260" cy="100" r="20" fill="#1B283D" stroke="#E6D8C0" stroke-width="2.5"/><text x="260" y="105" text-anchor="middle" fill="#F6F1E7" font-weight="800" font-size="14">C</text></g>
+                    <g id="gnode-D"><circle cx="160" cy="168" r="20" fill="#1B283D" stroke="#E6D8C0" stroke-width="2.5"/><text x="160" y="173" text-anchor="middle" fill="#F6F1E7" font-weight="800" font-size="14">D</text></g>
+                  </svg>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+                    <button type="button" id="btn-g-prev" class="btn">◀ السابق</button>
+                    <button type="button" id="btn-g-next" class="btn btn-primary">التالي ▶</button>
+                    <button type="button" id="btn-g-reset" class="btn">إعادة</button>
+                  </div>
+                  <div id="graph-step-info" class="callout" style="width:100%;"></div>
+                </div>
+
+                <!-- Trace Table -->
+                <div class="subcard">
+                  <div id="graph-table-title" style="font-weight:700; color:var(--gold); font-size:13px;">جدول تتبع DFS (النتيجة: S - A - D - B - C)</div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead><tr><th>#</th><th>ما الذي يحدث؟</th><th>البنية (Stack/Queue)</th><th>الزيارة</th></tr></thead>
+                      <tbody id="graph-trace-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="section-title"><span class="dot-gold"></span><span>مقارنة سريعة: DFS مقابل BFS</span></h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>وجه المقارنة</th><th>DFS (بحث بالعمق)</th><th>BFS (بحث بالعرض)</th></tr></thead>
+                  <tbody>
+                    <tr><td>البنية والمبدأ</td><td class="font-code">Stack (LIFO)</td><td class="font-code">Queue (FIFO)</td></tr>
+                    <tr><td>السلوك</td><td>يتعمق في مسار، ثم يتراجع عند الانسداد (Backtracking).</td><td>يزور جميع الجيران أولاً، ثم ينتقل للمستوى التالي.</td></tr>
+                    <tr><td>عند عدم وجود جار جديد</td><td>يسحب قمة المكدس (Pop) ويعود للخلف.</td><td>ينهي معالجة العقدة المسحوبة وينتقل لأول الطابور.</td></tr>
+                    <tr><td>مثال الرسم الموجه (من العقدة 1)</td><td class="font-code" dir="ltr">1 - 3 - 2 - 6 - 5 - 7</td><td class="font-code" dir="ltr">1 - 3 - 5 - 6 - 7 - 2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout warn">
+                <strong>قاعدة ذهبية:</strong> علّم العقدة كمزارة (Visited) فور اكتشافها لمنع الدوران اللانهائي في الحلقات، وفي DFS لا تسحب العقدة من المكدس إلا عندما لا يبقى لها أي جار غير مزور.
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 5. HASH TABLE PAGE ==================== -->
+          <section id="page-hash" class="page-view hidden">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h2 class="section-title"><span class="dot-gold"></span><span>جدول التقطيع (Hash Table) وحل التصادم</span></h2>
+                <span class="pill burgundy font-code" dir="ltr">H(x) = x % 10</span>
+              </div>
+              <p style="margin:0; font-size:13.5px; color:#D6D0C4; line-height:1.7;">
+                نحوّل المفتاح (<strong>Key</strong>) إلى عنوان (<strong>Index</strong>) مباشرة عبر تابع التقطيع. عند تساوي عنوان مفتاحين مختلفين يحدث <strong>تصادم (Collision)</strong>. يُنصح بملء نحو <strong>75%</strong> من الجدول وترك <strong>25%</strong> فارغة لتقليل التصادمات.
+              </p>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" id="btn-hash-linear" class="btn btn-primary">الفحص الخطي (Linear)</button>
+                <button type="button" id="btn-hash-quad" class="btn">الفحص التربيعي (Quadratic)</button>
+                <button type="button" id="btn-hash-step" class="btn">خطوة تالية ▶</button>
+                <button type="button" id="btn-hash-all" class="btn">إظهار الجدول كاملاً</button>
+                <button type="button" id="btn-hash-reset" class="btn">إعادة</button>
+              </div>
+
+              <div class="subcard">
+                <div style="font-size:12px; color:var(--gold); font-family:var(--font-code);" dir="ltr">
+                  Input Keys: [71, 23, 73, 97, 44, 77, 87, 31] | m = 10
+                </div>
+                <div id="hash-grid-visual" class="hash-grid"></div>
+                <div id="hash-step-msg" class="callout">اضغط «خطوة تالية» لتتبع إدخال الأرقام وحل التصادمات.</div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>الطريقة</th><th>ماذا نفعل عند التصادم؟</th><th>الميزة والعيب</th></tr></thead>
+                  <tbody>
+                    <tr><td class="font-code">Linear Probing</td><td>نفحص الخانة التالية مباشرة <span class="font-code" dir="ltr">(h(x)+i) % m</span> مع الالتفاف.</td><td>الأبسط، لكنها تسبب التجميع (Clustering).</td></tr>
+                    <tr><td class="font-code">Quadratic Probing</td><td>نقفز بمربعات الأعداد <span class="font-code" dir="ltr">(h(x)+i²) % m</span> (1² ثم 2² ثم 3²).</td><td>تخفف التجميع، لكنها قد لا تفحص جميع الخانات.</td></tr>
+                    <tr><td class="font-code">Double Hashing</td><td>نستخدم تابع تقطيع ثانٍ عند حدوث تصادم لتحديد الخطوة التالية.</td><td>توزيع ممتاز يعتمد على تابعين.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 6. SUMMARY & SELF-TEST QUIZ ==================== -->
+          <section id="page-quiz" class="page-view hidden">
+            <div class="card">
+              <h2 class="section-title"><span class="dot-gold"></span><span>ورقة الحفظ السريع</span></h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>الموضوع</th><th>الفكرة</th><th>البنية / العملية</th><th>كلمة مفتاح</th></tr></thead>
+                  <tbody>
+                    <tr><td class="font-code">Stack</td><td>آخر داخل أول خارج (LIFO)</td><td class="font-code">Push / Pop / Count</td><td>القمة (Top)</td></tr>
+                    <tr><td class="font-code">Queue</td><td>أول داخل أول خارج (FIFO)</td><td class="font-code">Enqueue / Dequeue / Count</td><td>Front / Rear</td></tr>
+                    <tr><td class="font-code">DFS</td><td>تعمّق ثم ارجع</td><td class="font-code">Stack</td><td>Backtracking</td></tr>
+                    <tr><td class="font-code">BFS</td><td>مستوى بمستوى</td><td class="font-code">Queue</td><td>Neighbors first</td></tr>
+                    <tr><td class="font-code">Hash Table</td><td>مفتاح يتحول إلى عنوان</td><td class="font-code">H(x) = x % m</td><td>Key → Index</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <h2 class="section-title"><span class="dot-gold"></span><span>اختبر نفسك — استرجاع نشط (15 سؤال)</span></h2>
+                <span id="quiz-score-pill" class="pill emerald">تمت المراجعة: 0 / 15</span>
+              </div>
+              <div id="quiz-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- Master Footer -->
+      <footer class="altalla-footer">
+        <div class="corner-tr"></div>
+        <div class="corner-tl"></div>
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-identity">
+              <div class="altalla-logo-box" style="width:56px; height:40px;" title="ALTALLA SE">
+                <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="120" height="84" rx="14" fill="#242426"/>
+                  <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#D4AF37"/>
+                  <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#D4AF37"/>
+                  <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#800020"/>
+                  <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#800020"/>
+                </svg>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div style="text-align:right;">
+                  <div style="font-size:15px; font-weight:700; color:#F6F1E7;">أحمد التلا</div>
+                  <div style="font-size:12px; color:var(--gold); font-weight:500;">هندسة البرمجيات</div>
+                </div>
+                <div class="divider-v"></div>
+                <div dir="ltr" style="text-align:left;">
+                  <div style="font-size:14px; font-weight:700; letter-spacing:0.06em; color:#F6F1E7;">AHMAD ALTALLA</div>
+                  <div style="font-size:10px; letter-spacing:0.16em; color:var(--text-muted); font-weight:600;">SOFTWARE ENGINEER</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-center">
+              <span dir="ltr" class="sig-badge font-code">&lt;/ALTALLA SE&gt;</span>
+              <p id="ui-footer-credit" style="margin:0; font-size:12px; color:var(--text-muted); line-height:1.6;">
+                تم التصميم والتطوير بواسطة المهندس أحمد التلا
+              </p>
+            </div>
+
+            <div id="footer-social-links" class="social-row" aria-label="روابط التواصل والبورتفوليو"></div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const SOCIAL_LINKS = [
+      { labelAr: 'البورتفوليو', labelEn: 'Portfolio', title: 'Portfolio', url: 'https://ahmadaltalla.github.io/', cta: true, icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>` },
+      { title: 'GitHub', url: 'https://github.com/AhmadAlTalla', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>` },
+      { title: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadaltalla', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>` },
+      { title: 'WhatsApp', url: 'https://wa.me/963950089574', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.126.556 4.124 1.529 5.855l-1.529 5.582 5.714-1.499c1.693.922 3.633 1.448 5.698 1.448 6.627 0 12-5.373 12-12s-5.373-12-12.412-11.386z"/></svg>` },
+      { title: 'Instagram', url: 'https://instagram.com/1a.talla', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>` },
+      { title: 'Gmail', url: 'mailto:ahtalahlo7@gmail.com', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>` }
+    ];
+
+    const I18N = {
+      ar: {
+        dir: 'rtl', langToggle: 'EN', sbBrandSub: 'مقرر الخوارزميات C#', wsName: 'محاضرات الخوارزميات',
+        navHome: 'الرئيسية', navSecLinear: 'البنى الخطية', navStack: 'المكدس (Stack)', navQueue: 'الطابور (Queue)',
+        navSecAdv: 'البيان والتقطيع', navGraph: 'البيان (DFS / BFS)', navHash: 'جدول التقطيع (Hash)',
+        navSecReview: 'التثبيت والاختبار', navQuiz: 'الملخص والاختبار الذاتي',
+        sbProTitle: 'معرض أعمال المهندس', sbProSub: 'تصفح المشاريع البرمجية وتصاميم الواجهات',
+        sbProBtn: 'زيارة البورتفوليو', sbUserName: 'أحمد التلا',
+        heroBadge: 'مقرر الخوارزميات • C#', heroTitle: 'من الفهم إلى الحل في الخوارزميات',
+        heroDesc: 'منصة تفاعلية مركّزة تغطي المكدس (Stack)، الطابور (Queue)، تجوال البيان (DFS و BFS)، وجدول التقطيع (Hash Table) بأمثلة المحاضرات، جداول التتبع، التجارب الحية، والاختبار الذاتي.',
+        ctaStart: 'ابدأ بالمكدس Stack', ctaQuiz: 'الاختبار الذاتي (15 سؤال)',
+        footerCredit: 'تم التصميم والتطوير بواسطة المهندس أحمد التلا'
+      },
+      en: {
+        dir: 'ltr', langToggle: 'AR', sbBrandSub: 'C# Algorithms Course', wsName: 'Algorithms Lectures',
+        navHome: 'Home', navSecLinear: 'Linear Structures', navStack: 'Stack (LIFO)', navQueue: 'Queue (FIFO)',
+        navSecAdv: 'Graphs & Hashing', navGraph: 'Graph (DFS / BFS)', navHash: 'Hash Table',
+        navSecReview: 'Summary & Practice', navQuiz: 'Cheat Sheet & Quiz',
+        sbProTitle: 'Engineer Portfolio', sbProSub: 'Explore full-stack projects & interactive web apps',
+        sbProBtn: 'Visit Portfolio', sbUserName: 'Ahmad Altalla',
+        heroBadge: 'Algorithms Course • C#', heroTitle: 'From Concept to Solution in Algorithms',
+        heroDesc: 'An interactive offline platform covering Stack, Queue, Graph Traversal (DFS & BFS), and Hash Tables with lecture examples, step-by-step traces, live labs, and a 15-question self-test.',
+        ctaStart: 'Start with Stack', ctaQuiz: 'Self-Test (15 Questions)',
+        footerCredit: 'Designed & Developed by Eng. Ahmad Altalla'
+      }
+    };
+
+    const appState = { lang: 'ar', page: 'home' };
+
+    /* --- 1. STACK LAB --- */
+    let stackArr = ['4', '5', '10'];
+    function renderStack() {
+      const box = document.getElementById('stack-visual-box');
+      box.innerHTML = stackArr.length
+        ? stackArr.map((v, i) => `<div class="sq-item" style="width:100%;">${v}${i === stackArr.length - 1 ? ' ← TOP' : ''}</div>`).join('')
+        : `<span style="color:var(--text-dim); font-size:12px;">Stack is Empty</span>`;
+      document.getElementById('stack-status').textContent = `Count: ${stackArr.length} | Top: ${stackArr.length ? stackArr[stackArr.length - 1] : 'Empty'}`;
+    }
+
+    /* --- 2. QUEUE LAB --- */
+    let queueArr = ['100', '200', '400'];
+    function renderQueue() {
+      const box = document.getElementById('queue-visual-box');
+      box.innerHTML = queueArr.length
+        ? queueArr.map((v, i) => `<div class="sq-item">${v}${i === 0 ? ' (F)' : i === queueArr.length - 1 ? ' (R)' : ''}</div>`).join('')
+        : `<span style="color:var(--text-dim); font-size:12px;">Queue is Empty</span>`;
+      document.getElementById('queue-status').textContent = `Front: ${queueArr[0] || 'Empty'} | Rear: ${queueArr[queueArr.length - 1] || 'Empty'} | Count: ${queueArr.length}`;
+    }
+
+    /* --- 3. GRAPH DFS / BFS STEPPER --- */
+    const GRAPH_TRACES = {
+      dfs: [
+        { desc: 'نبدأ بالعقدة S، نعلّمها مزارة ونضيفها للمكدس.', ds: 'S', visited: ['S'], curr: 'S' },
+        { desc: 'من S نختار أول جار غير مزور A ونضيفه للمكدس.', ds: 'S, A', visited: ['S', 'A'], curr: 'A' },
+        { desc: 'من A نتعمق نحو D ونضيفها للمكدس.', ds: 'S, A, D', visited: ['S', 'A', 'D'], curr: 'D' },
+        { desc: 'من D نختار الجار B قبل C ونضيفه للمكدس.', ds: 'S, A, D, B', visited: ['S', 'A', 'D', 'B'], curr: 'B' },
+        { desc: 'لا يملك B أي جار جديد غير مزور ← نسحب B (Pop).', ds: 'S, A, D', visited: ['S', 'A', 'D', 'B'], curr: 'D' },
+        { desc: 'نعود إلى D ونختار الجار C ونضيفه للمكدس.', ds: 'S, A, D, C', visited: ['S', 'A', 'D', 'B', 'C'], curr: 'C' },
+        { desc: 'تنتهي مجاورات C ثم D ثم A ثم S ونسحبها تباعاً حتى يفرغ المكدس.', ds: 'فارغ', visited: ['S', 'A', 'D', 'B', 'C'], curr: null }
+      ],
+      bfs: [
+        { desc: 'نبدأ بالعقدة S، نعلّمها مزارة ونضيفها للطابور.', ds: 'S', visited: ['S'], curr: 'S' },
+        { desc: 'نسحب S (Dequeue) ونضيف جميع جيرانها A ثم B ثم C.', ds: 'A, B, C', visited: ['S', 'A', 'B', 'C'], curr: 'S' },
+        { desc: 'نسحب A ونكتشف الجار D غير المزور ونضيفه لنهاية الطابور.', ds: 'B, C, D', visited: ['S', 'A', 'B', 'C', 'D'], curr: 'A' },
+        { desc: 'نسحب B — لا يوجد جيران جدد غير مزورين.', ds: 'C, D', visited: ['S', 'A', 'B', 'C', 'D'], curr: 'B' },
+        { desc: 'نسحب C — لا يوجد جيران جدد غير مزورين.', ds: 'D', visited: ['S', 'A', 'B', 'C', 'D'], curr: 'C' },
+        { desc: 'نسحب D — يصبح الطابور فارغاً وينتهي التجوال.', ds: 'فارغ', visited: ['S', 'A', 'B', 'C', 'D'], curr: 'D' }
+      ]
+    };
+    let graphMode = 'dfs', graphStep = 0;
+
+    function renderGraph() {
+      const steps = GRAPH_TRACES[graphMode];
+      const st = steps[graphStep];
+      document.getElementById('graph-table-title').textContent = graphMode === 'dfs'
+        ? 'جدول تتبع DFS — النتيجة: S - A - D - B - C'
+        : 'جدول تتبع BFS — النتيجة: S - A - B - C - D';
+      document.getElementById('graph-step-info').innerHTML = `<strong>الخطوة ${graphStep + 1}/${steps.length}:</strong> ${st.desc}`;
+
+      ['S', 'A', 'B', 'C', 'D'].forEach(id => {
+        const g = document.getElementById(`gnode-${id}`);
+        const c = g.querySelector('circle');
+        if (st.curr === id) { c.setAttribute('fill', '#9E1938'); c.setAttribute('stroke', '#F6F1E7'); }
+        else if (st.visited.includes(id)) { c.setAttribute('fill', '#10B981'); c.setAttribute('stroke', '#F6F1E7'); }
+        else { c.setAttribute('fill', '#1B283D'); c.setAttribute('stroke', '#E6D8C0'); }
+      });
+
+      document.getElementById('graph-trace-tbody').innerHTML = steps.map((s, idx) => `
+        <tr class="${idx === graphStep ? 'hl-row' : ''}">
+          <td class="font-code">${idx + 1}</td>
+          <td>${s.desc}</td>
+          <td class="font-code" dir="ltr">${s.ds}</td>
+          <td class="font-code" dir="ltr">${s.visited.join('-')}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* --- 4. HASH TABLE LAB --- */
+    const HASH_KEYS = [71, 23, 73, 97, 44, 77, 87, 31];
+    let hashMode = 'linear', hashStep = 0;
+
+    function computeHashSteps(mode) {
+      const table = Array(10).fill(null);
+      const history = [];
+      HASH_KEYS.forEach(k => {
+        const h0 = k % 10;
+        let idx = h0, i = 0;
+        const probes = [h0];
+        while (table[idx] !== null && i < 10) {
+          i++;
+          idx = mode === 'linear' ? (h0 + i) % 10 : (h0 + i * i) % 10;
+          probes.push(idx);
+        }
+        table[idx] = k;
+        history.push({ key: k, h0, placed: idx, probes, table: [...table] });
+      });
+      return history;
+    }
+
+    function renderHash() {
+      const steps = computeHashSteps(hashMode);
+      const curr = hashStep > 0 ? steps[hashStep - 1] : null;
+      const tbl = curr ? curr.table : Array(10).fill(null);
+
+      document.getElementById('hash-grid-visual').innerHTML = tbl.map((val, idx) => `
+        <div class="hash-cell ${curr && curr.placed === idx ? 'active-probe' : val !== null ? 'filled' : ''}">
+          <span style="font-size:10px; color:var(--text-muted);">[${idx}]</span>
+          <strong style="font-size:14px; color:#F6F1E7;">${val !== null ? val : '—'}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('hash-step-msg').innerHTML = curr
+        ? `<strong>إدخال ${curr.key}:</strong> العنوان الأصلي <span class="font-code" dir="ltr">${curr.key} % 10 = ${curr.h0}</span> ← مسار الفحص: <span class="font-code" dir="ltr">${curr.probes.join(' → ')}</span> ← خُزّن في الخانة <strong>[${curr.placed}]</strong>.`
+        : 'اضغط «خطوة تالية» لتتبع إدخال الأرقام وحل التصادمات.';
+    }
+
+    /* --- 5. 15-QUESTION ACTIVE RECALL QUIZ --- */
+    const QUIZ_DATA = [
+      { q: '1. ما المقصود بمبدأ LIFO؟ وما البنية التي تستخدمه؟', a: 'آخر عنصر يدخل هو أول عنصر يخرج (Last In, First Out)، وتستخدمه بنية المكدس Stack.' },
+      { q: '2. ما الفرق بين Push و Pop؟', a: 'Push تضيف عنصراً إلى قمة المكدس، بينما Pop تعيد عنصر القمة ثم تحذفه.' },
+      { q: '3. أدخلنا 6 ثم 2 ثم 9 إلى Stack. ما ترتيب Pop؟', a: '9 ثم 2 ثم 6.' },
+      { q: '4. ما المقصود بمبدأ FIFO؟ وما البنية التي تستخدمه؟', a: 'أول عنصر يدخل هو أول عنصر يخرج (First In, First Out)، وتستخدمه بنية الطابور Queue.' },
+      { q: '5. ما الفرق بين Front و Rear؟', a: 'Front هي بداية الطابور (مكان السحب Dequeue)، و Rear هي نهايته (مكان الإضافة Enqueue).' },
+      { q: '6. أدخلنا A ثم B ثم C إلى Queue. ما ترتيب Dequeue؟', a: 'A ثم B ثم C.' },
+      { q: '7. أي بنية تستخدم DFS؟ وأي بنية تستخدم BFS؟', a: 'DFS تستخدم المكدس (Stack)، و BFS تستخدم الطابور (Queue).' },
+      { q: '8. ماذا تفعل DFS عندما لا يبقى للعقدة العليا جار غير مزور؟', a: 'تسحبها من المكدس (Pop) وتعود إلى العقدة السابقة (Backtracking).' },
+      { q: '9. لماذا نعلّم العقدة على أنها Visited؟', a: 'لمنع زيارة العقدة أكثر من مرة وتجنب الدوران اللانهائي في الحلقات.' },
+      { q: '10. في BFS، ماذا نفعل بجميع جيران عقدة البداية غير المزورين؟', a: 'نجعل كل جار غير مزور مزوراً، نطبعه، ونضيفه إلى نهاية الطابور (Enqueue).' },
+      { q: '11. ما معنى Key و Hash Function و Index؟', a: 'Key هو المفتاح، Hash Function يحوّله إلى عنوان، و Index هو رقم الخانة في الجدول.' },
+      { q: '12. متى نقول إن Collision (تصادم) قد حدث؟', a: 'عندما يعطي مفتاحان مختلفان نفس العنوان الناتج من تابع التقطيع.' },
+      { q: '13. ما الفرق بين Linear Probing و Quadratic Probing؟', a: 'Linear ينتقل خانة واحدة في كل محاولة، بينما Quadratic يقفز بمربعات الأعداد (1² ثم 2² ثم 3²...).' },
+      { q: '14. ماذا تعني Double Hashing؟', a: 'استخدام تابع تقطيع ثانٍ عند حدوث التصادم للمساعدة في تحديد العنوان التالي.' },
+      { q: '15. في جدول حجمه 10 ودالة H(x) = x % 10، ما عنوان 87 الأصلي؟', a: '87 % 10 = 7.' }
+    ];
+    const reviewedSet = new Set();
+
+    function renderQuiz() {
+      document.getElementById('quiz-list').innerHTML = QUIZ_DATA.map((item, idx) => `
+        <div class="quiz-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:13.5px; color:#F6F1E7;">${item.q}</strong>
+            <button type="button" class="btn" data-toggle-ans="${idx}">إظهار الإجابة</button>
+          </div>
+          <div id="q-ans-${idx}" class="quiz-ans hidden">${item.a}</div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-toggle-ans]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.toggleAns;
+          const ansEl = document.getElementById(`q-ans-${idx}`);
+          const hidden = ansEl.classList.toggle('hidden');
+          btn.textContent = hidden ? 'إظهار الإجابة' : 'إخفاء الإجابة';
+          if (!hidden) {
+            reviewedSet.add(idx);
+            document.getElementById('quiz-score-pill').textContent = `تمت المراجعة: ${reviewedSet.size} / ${QUIZ_DATA.length}`;
+          }
+        });
+      });
+    }
+
+    /* --- SHELL NAVIGATION & LANGUAGE --- */
+    function renderFooterSocial() {
+      const isAr = appState.lang === 'ar';
+      document.getElementById('footer-social-links').innerHTML = SOCIAL_LINKS.map(s => {
+        const txt = s.cta ? (isAr ? s.labelAr : s.labelEn) : '';
+        return `<a href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${s.title}" title="${s.title}" class="social-link ${s.cta ? 'portfolio-cta' : 'icon-only'}">${s.icon}${txt ? `<span>${txt}</span>` : ''}</a>`;
+      }).join('');
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('v11-sidebar').classList.remove('mobile-open');
+      document.getElementById('sb-backdrop').classList.remove('open');
+      document.body.classList.remove('drawer-locked');
+    }
+
+    function switchPage(pageId) {
+      appState.page = pageId;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.toggle('hidden', el.id !== `page-${pageId}`));
+      document.querySelectorAll('.sb-item[data-page]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      const t = I18N[appState.lang];
+      const mapTitles = { home: t.navHome, stack: t.navStack, queue: t.navQueue, graph: t.navGraph, hash: t.navHash, quiz: t.navQuiz };
+      document.getElementById('ui-mobile-active-page').textContent = mapTitles[pageId] || '';
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyLang() {
+      const t = I18N[appState.lang];
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = appState.lang;
+      document.getElementById('btn-lang-toggle').textContent = t.langToggle;
+      document.getElementById('btn-mobile-lang').textContent = t.langToggle;
+      document.getElementById('btn-sb-collapsed-lang').textContent = t.langToggle;
+      document.getElementById('ui-ws-name').textContent = t.wsName;
+      document.getElementById('ui-footer-credit').textContent = t.footerCredit;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
+      });
+      renderFooterSocial();
+      switchPage(appState.page);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const sb = document.getElementById('v11-sidebar');
+      const bd = document.getElementById('sb-backdrop');
+
+      document.querySelectorAll('[data-page]').forEach(btn => {
+        btn.addEventListener('click', () => switchPage(btn.dataset.page));
+      });
+
+      const toggleLang = () => { appState.lang = appState.lang === 'ar' ? 'en' : 'ar'; applyLang(); };
+      document.getElementById('btn-lang-toggle').addEventListener('click', toggleLang);
+      document.getElementById('btn-mobile-lang').addEventListener('click', toggleLang);
+      document.getElementById('btn-sb-collapsed-lang').addEventListener('click', toggleLang);
+
+      document.getElementById('btn-sb-collapse').addEventListener('click', () => {
+        if (window.innerWidth < 1024) closeMobileSidebar();
+        else sb.classList.toggle('collapsed');
+      });
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        sb.classList.add('mobile-open'); bd.classList.add('open'); document.body.classList.add('drawer-locked');
+      });
+      bd.addEventListener('click', closeMobileSidebar);
+
+      // Stack Events
+      document.getElementById('btn-stack-push').addEventListener('click', () => {
+        const v = document.getElementById('stack-input').value.trim();
+        if (v) { stackArr.push(v); renderStack(); }
+      });
+      document.getElementById('btn-stack-pop').addEventListener('click', () => { stackArr.pop(); renderStack(); });
+      document.getElementById('btn-stack-demo').addEventListener('click', () => { stackArr = ['4', '5', '10']; renderStack(); });
+      document.getElementById('btn-stack-fact').addEventListener('click', () => {
+        const n = Math.max(1, Math.min(10, parseInt(document.getElementById('stack-fact-n').value, 10) || 4));
+        const nums = Array.from({ length: n }, (_, i) => i + 1);
+        const rev = [...nums].reverse();
+        const prod = rev.reduce((a, b) => a * b, 1);
+        document.getElementById('stack-fact-out').textContent = `Push: ${nums.join(', ')} → Pop: ${rev.join(' × ')} = ${prod}`;
+      });
+
+      // Queue Events
+      document.getElementById('btn-q-enq').addEventListener('click', () => {
+        const v = document.getElementById('queue-input').value.trim();
+        if (v) { queueArr.push(v); renderQueue(); }
+      });
+      document.getElementById('btn-q-deq').addEventListener('click', () => { queueArr.shift(); renderQueue(); });
+      document.getElementById('btn-q-demo').addEventListener('click', () => { queueArr = ['100', '200', '400']; renderQueue(); });
+      document.getElementById('btn-run-bakery').addEventListener('click', () => {
+        const b = document.getElementById('bakery-sim-banner');
+        b.classList.remove('hidden');
+        b.innerHTML = '<strong>نتيجة التنفيذ:</strong> طابور الخبز (pq) = c1(5) + c3(9) = <strong>14</strong> | طابور الفطائر (bq) = c2(2) = <strong>2</strong>.';
+      });
+
+      // Graph Events
+      document.getElementById('btn-mode-dfs').addEventListener('click', () => {
+        graphMode = 'dfs'; graphStep = 0;
+        document.getElementById('btn-mode-dfs').classList.add('btn-primary');
+        document.getElementById('btn-mode-bfs').classList.remove('btn-primary');
+        renderGraph();
+      });
+      document.getElementById('btn-mode-bfs').addEventListener('click', () => {
+        graphMode = 'bfs'; graphStep = 0;
+        document.getElementById('btn-mode-bfs').classList.add('btn-primary');
+        document.getElementById('btn-mode-dfs').classList.remove('btn-primary');
+        renderGraph();
+      });
+      document.getElementById('btn-g-prev').addEventListener('click', () => { graphStep = Math.max(0, graphStep - 1); renderGraph(); });
+      document.getElementById('btn-g-next').addEventListener('click', () => { graphStep = Math.min(GRAPH_TRACES[graphMode].length - 1, graphStep + 1); renderGraph(); });
+      document.getElementById('btn-g-reset').addEventListener('click', () => { graphStep = 0; renderGraph(); });
+
+      // Hash Events
+      document.getElementById('btn-hash-linear').addEventListener('click', () => {
+        hashMode = 'linear'; hashStep = 0;
+        document.getElementById('btn-hash-linear').classList.add('btn-primary');
+        document.getElementById('btn-hash-quad').classList.remove('btn-primary');
+        renderHash();
+      });
+      document.getElementById('btn-hash-quad').addEventListener('click', () => {
+        hashMode = 'quad'; hashStep = 0;
+        document.getElementById('btn-hash-quad').classList.add('btn-primary');
+        document.getElementById('btn-hash-linear').classList.remove('btn-primary');
+        renderHash();
+      });
+      document.getElementById('btn-hash-step').addEventListener('click', () => {
+        hashStep = Math.min(HASH_KEYS.length, hashStep + 1); renderHash();
+      });
+      document.getElementById('btn-hash-all').addEventListener('click', () => {
+        hashStep = HASH_KEYS.length; renderHash();
+      });
+      document.getElementById('btn-hash-reset').addEventListener('click', () => {
+        hashStep = 0; renderHash();
+      });
+
+      renderStack();
+      renderQueue();
+      renderGraph();
+      renderHash();
+      renderQuiz();
+      applyLang();
+    });
+  </script>
+</body>
+</html>
