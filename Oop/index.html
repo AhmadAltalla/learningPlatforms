@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14171D" />
+  <meta name="description" content="منصة ALTALLA SE التفاعلية لمقرر برمجة 2 — البرمجة غرضية التوجه بلغة C# (المحاضرات 1 إلى 4)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>ALTALLA SE | منصة برمجة 2 — C# OOP</title>
+
+  <style>
+    :root {
+      --bg-app: #14171D;
+      --bg-footer: #0F1726;
+      --bg-card: #1B1F27;
+      --bg-subcard: #222938;
+      --bg-charcoal: #242426;
+      --bg-navy: #101B2E;
+      --bg-navy-light: #192842;
+      --bg-code: #10141C;
+      --border-subtle: rgba(230, 216, 192, 0.14);
+      --border-footer: #26354E;
+      --gold: #E6D8C0;
+      --gold-light: #F6F1E7;
+      --burgundy: #7A0C26;
+      --burgundy-light: #9E1938;
+      --crimson: #D9264E;
+      --emerald: #10B981;
+      --cyan: #38BDF8;
+      --amber: #F59E0B;
+      --text-main: #F6F1E7;
+      --text-muted: #B8B2A6;
+      --text-dim: #858077;
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      --font-en: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-code: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; min-width: 0; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%;
+      background-color: var(--bg-app); color: var(--text-main);
+      font-family: var(--font-ar); overflow-x: clip; scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    html[dir="rtl"] body, html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] p, html[dir="rtl"] span, html[dir="rtl"] button { letter-spacing: 0 !important; }
+    html[dir="ltr"] body { font-family: var(--font-en); }
+    body { min-height: 100dvh; display: flex; flex-direction: column; line-height: 1.65; }
+    body.drawer-locked { overflow: hidden !important; touch-action: none; }
+
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; touch-action: manipulation; user-select: none; }
+    button:active { transform: scale(0.97); }
+    .font-code { font-family: var(--font-code); direction: ltr; unicode-bidi: embed; }
+    .hidden { display: none !important; }
+
+    .container { width: 100%; max-width: 1360px; margin: 0 auto; padding-left: 12px; padding-right: 12px; }
+    @media (min-width: 640px) { .container { padding-left: 24px; padding-right: 24px; } }
+
+    /* Top Dhikr Banner */
+    .dhikr-banner {
+      width: 100%;
+      background: linear-gradient(90deg, rgba(122, 12, 38, 0.34) 0%, rgba(16, 27, 46, 0.96) 50%, rgba(122, 12, 38, 0.34) 100%);
+      border-bottom: 1px solid rgba(230, 216, 192, 0.24);
+      padding: 6px 10px; text-align: center; position: relative; z-index: 45;
+    }
+    .dhikr-inner { max-width: 1360px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .dhikr-ornament { color: var(--gold); font-size: 12px; opacity: 0.9; }
+    .dhikr-verse { font-size: 12.5px; font-weight: 700; color: var(--gold-light); line-height: 1.55; }
+    @media (min-width: 640px) { .dhikr-verse { font-size: 15px; } }
+
+    /* Official Geometric Logo Box */
+    .altalla-logo-box {
+      width: 46px; height: 34px; border-radius: 9px; background-color: #242426;
+      border: 1px solid rgba(230, 216, 192, 0.45); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; text-decoration: none;
+    }
+    .altalla-logo-box svg { width: 100%; height: 100%; display: block; }
+
+    /* App Shell & V11 Sidebar */
+    .app-shell { display: flex; flex: 1; min-height: 100dvh; width: 100%; position: relative; }
+    .content-column { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 100dvh; }
+
+    .mobile-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; background: rgba(16, 27, 46, 0.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2A3B56; position: sticky; top: 0; z-index: 48;
+    }
+    @media (min-width: 1024px) { .mobile-topbar { display: none; } }
+
+    .mobile-menu-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #7A0C26, #9E1938);
+      border: 1px solid rgba(230, 216, 192, 0.35); color: #F6F1E7;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .btn-lang {
+      min-width: 36px; min-height: 32px; padding: 4px 8px; border-radius: 8px;
+      background: rgba(20, 23, 29, 0.72); color: var(--gold-light);
+      border: 1px solid rgba(230, 216, 192, 0.4); font-size: 11px; font-weight: 700;
+    }
+
+    .sb-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 14, 0.72); backdrop-filter: blur(4px); z-index: 65; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .sb-backdrop.open { opacity: 1; pointer-events: auto; }
+    @media (min-width: 1024px) { .sb-backdrop { display: none !important; } }
+
+    .v11-sidebar {
+      width: 268px; flex-shrink: 0;
+      background: linear-gradient(180deg, #101B2E 0%, #162338 48%, #26101C 82%, #350B1B 100%);
+      border-inline-end: 1px solid #2A3B56; color: #D6D0C4;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: fixed; top: 0; bottom: 0; inset-inline-start: 0; z-index: 70;
+      transform: translateX(105%); transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.65); overflow: visible;
+    }
+    html[dir="ltr"] .v11-sidebar { transform: translateX(-105%); }
+    .v11-sidebar.mobile-open { transform: translateX(0) !important; }
+    @media (min-width: 1024px) {
+      .v11-sidebar { position: sticky; top: 0; height: 100dvh; transform: none !important; box-shadow: none; }
+      .v11-sidebar.collapsed { width: 74px; }
+    }
+
+    .sb-top-wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .sb-header { padding: 14px 12px 10px; border-bottom: 1px solid rgba(230, 216, 192, 0.14); display: flex; flex-direction: column; gap: 10px; }
+    .sb-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sb-brand-link { display: flex; align-items: center; gap: 9px; text-decoration: none; min-width: 0; }
+    .sb-brand-title { font-family: var(--font-code); font-size: 13.5px; font-weight: 700; color: #F6F1E7; white-space: nowrap; }
+    .sb-brand-sub { font-size: 10px; color: var(--gold); white-space: nowrap; }
+    .sb-collapse-btn {
+      width: 30px; height: 30px; border-radius: 8px; background: rgba(246, 241, 231, 0.06);
+      border: 1px solid rgba(230, 216, 192, 0.2); color: var(--gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sb-collapse-btn:hover { background: rgba(122, 12, 38, 0.45); border-color: var(--gold); color: #F6F1E7; }
+    .sb-icon-close-mob { display: block; }
+    .sb-icon-rail-desk { display: none; }
+    @media (min-width: 1024px) {
+      .sb-icon-close-mob { display: none; }
+      .sb-icon-rail-desk { display: block; transition: transform 0.28s ease; }
+      .v11-sidebar.collapsed .sb-icon-rail-desk { transform: rotate(180deg); }
+    }
+
+    .sb-workspace-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; border-radius: 10px; background: rgba(20, 23, 29, 0.65);
+      border: 1px solid #2A3B56; font-size: 11.5px; color: #F6F1E7;
+    }
+    .sb-ws-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); flex-shrink: 0; }
+
+    .sb-nav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .sb-section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: rgba(230, 216, 192, 0.55); padding: 8px 10px 4px; white-space: nowrap; }
+    .sb-item {
+      position: relative; width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 10px;
+      border: 1px solid transparent; background: transparent; color: #D6D0C4;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12.5px; font-weight: 600; text-align: start; transition: all 0.2s ease;
+    }
+    .sb-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sb-icon { width: 18px; height: 18px; flex-shrink: 0; color: #B8B2A6; }
+    .sb-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sb-chevron { width: 15px; height: 15px; flex-shrink: 0; transition: transform 0.25s ease; opacity: 0.75; }
+    .sb-item.acc-open .sb-chevron { transform: rotate(180deg); }
+    .sb-item:hover { background: rgba(246, 241, 231, 0.07); color: #F6F1E7; }
+    .sb-item.active { background: linear-gradient(90deg, rgba(122, 12, 38, 0.55) 0%, rgba(25, 40, 66, 0.72) 100%); border-color: rgba(230, 216, 192, 0.36); color: #F6F1E7; }
+    .sb-item.active .sb-icon { color: var(--gold); }
+    .sb-item.active::before { content: ''; position: absolute; inset-inline-start: 0; top: 7px; bottom: 7px; width: 3.5px; border-radius: 999px; background: linear-gradient(180deg, #F6F1E7, #9E1938); }
+
+    .sb-submenu { display: flex; flex-direction: column; gap: 3px; padding-inline-start: 28px; margin-top: 2px; margin-bottom: 4px; overflow: hidden; max-height: 260px; transition: max-height 0.28s ease, opacity 0.22s ease; }
+    .sb-submenu.closed { max-height: 0; opacity: 0; margin: 0; pointer-events: none; }
+    .sb-subitem { width: 100%; padding: 6px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: rgba(214, 208, 196, 0.84); font-size: 11.5px; font-weight: 500; display: flex; align-items: center; gap: 7px; text-align: start; }
+    .sb-subitem:hover { background: rgba(246, 241, 231, 0.06); color: #F6F1E7; }
+    .sb-subitem.active { background: rgba(230, 216, 192, 0.14); border-color: rgba(230, 216, 192, 0.36); color: #F6F1E7; font-weight: 700; }
+    .sb-sub-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+    .sb-footer { padding: 10px 10px 12px; border-top: 1px solid rgba(230, 216, 192, 0.14); display: flex; flex-direction: column; gap: 9px; }
+    .sb-collapsed-lang { display: none; width: 40px; height: 32px; margin: 0 auto; border-radius: 8px; background: rgba(20, 23, 29, 0.72); border: 1px solid rgba(230, 216, 192, 0.35); color: #F6F1E7; font-size: 11px; font-weight: 700; align-items: center; justify-content: center; }
+    .sb-pro-card { padding: 10px 11px; border-radius: 12px; background: linear-gradient(135deg, rgba(16, 27, 46, 0.82) 0%, rgba(122, 12, 38, 0.52) 100%); border: 1px solid rgba(230, 216, 192, 0.32); display: flex; flex-direction: column; gap: 7px; }
+    .sb-pro-btn { width: 100%; min-height: 32px; border-radius: 8px; background: linear-gradient(135deg, #E6D8C0, #F6F1E7); color: #14171D; font-size: 11.5px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .sb-profile-row { display: flex; align-items: center; gap: 8px; padding: 6px 7px; border-radius: 11px; background: rgba(20, 23, 29, 0.62); border: 1px solid #2A3B56; }
+    .sb-avatar { width: 34px; height: 34px; border-radius: 9px; background: #242426; border: 1px solid rgba(230, 216, 192, 0.45); overflow: hidden; flex-shrink: 0; }
+    .sb-prof-info { flex: 1; min-width: 0; }
+    .sb-prof-name { font-size: 12px; font-weight: 700; color: #F6F1E7; white-space: nowrap; }
+    .sb-prof-role { font-size: 10px; color: var(--text-muted); white-space: nowrap; }
+
+    @media (min-width: 1024px) {
+      .v11-sidebar.collapsed .sb-brand-text, .v11-sidebar.collapsed .sb-workspace-box, .v11-sidebar.collapsed .sb-section-label,
+      .v11-sidebar.collapsed .sb-label, .v11-sidebar.collapsed .sb-chevron, .v11-sidebar.collapsed .sb-submenu,
+      .v11-sidebar.collapsed .sb-pro-card, .v11-sidebar.collapsed .sb-prof-info { display: none !important; }
+      .v11-sidebar.collapsed .sb-top-wrap, .v11-sidebar.collapsed .sb-nav { overflow: visible !important; }
+      .v11-sidebar.collapsed .sb-collapsed-lang { display: flex !important; }
+      .v11-sidebar.collapsed .sb-brand-row { flex-direction: column; gap: 8px; }
+      .v11-sidebar.collapsed .sb-item { justify-content: center; padding: 9px 0; }
+      .v11-sidebar.collapsed .sb-profile-row { justify-content: center; padding: 5px; }
+      .v11-sidebar.collapsed .sb-item::after {
+        content: attr(data-tooltip); position: absolute; inset-inline-start: calc(100% + 10px); top: 50%; transform: translateY(-50%) scale(0.95);
+        background: #101B2E; color: #F6F1E7; border: 1px solid rgba(230, 216, 192, 0.45); padding: 5px 10px; border-radius: 8px;
+        font-size: 11.5px; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); transition: opacity 0.16s ease, transform 0.16s ease; z-index: 90;
+      }
+      .v11-sidebar.collapsed .sb-item:hover::after { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    /* Main Content Components (Official Navy/Charcoal/Burgundy/Cream) */
+    .main-stage-host { flex: 1; width: 100%; padding-top: 20px; padding-bottom: 28px; }
+    .page-view { display: flex; flex-direction: column; gap: 18px; }
+
+    .hero-card {
+      background: linear-gradient(135deg, #101B2E 0%, #192842 58%, #3B0D1D 100%);
+      border: 1px solid rgba(230, 216, 192, 0.25); border-radius: 18px; padding: 22px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .hero-title { margin: 0; font-size: 22px; font-weight: 800; color: var(--gold-light); }
+    .hero-sub { margin: 5px 0 0; font-size: 13px; color: var(--text-muted); }
+
+    .stats-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 1024px) { .stats-strip, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .stats-strip, .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 16px; padding: 18px 20px;
+    }
+    .panel-navy { background: linear-gradient(155deg, #101B2E 0%, #182336 100%); border-color: #2A3B56; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .panel-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--gold-light); }
+
+    .stat-num { font-size: 28px; font-weight: 800; font-family: var(--font-code); color: var(--gold-light); }
+    .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .progress-bar { width: 100%; height: 9px; border-radius: 99px; background: #10141C; border: 1px solid #2A3B56; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7A0C26, #D9264E, #E6D8C0); transition: width 0.4s ease; }
+
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(230, 216, 192, 0.12); border: 1px solid rgba(230, 216, 192, 0.28); color: var(--gold); }
+    .pill-emerald { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6EE7B7; }
+    .pill-burgundy { background: rgba(158, 25, 56, 0.30); border-color: rgba(217, 38, 78, 0.55); color: #FDA4AF; }
+    .pill-cyan { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.42); color: #7DD3FC; }
+
+    .btn-primary {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid rgba(230, 216, 192, 0.45);
+      background: linear-gradient(135deg, #7A0C26, #9E1938); color: #F6F1E7;
+      font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary:hover { filter: brightness(1.12); }
+    .btn-outline {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid #2A3B56;
+      background: #162133; color: var(--gold-light);
+      font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-outline:hover, .btn-outline.active { background: rgba(122, 12, 38, 0.45); border-color: var(--gold); color: #FFFFFF; }
+
+    .analogy-box { background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; color: #E2F8F0; margin-top: 10px; }
+    .qa-box { background: rgba(122, 12, 38, 0.24); border: 1px solid rgba(230, 216, 192, 0.32); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; color: #F6F1E7; margin-top: 10px; }
+
+    .code-box {
+      background: var(--bg-code); border: 1px solid #26354E; border-radius: 12px;
+      padding: 13px 15px; font-family: var(--font-code); font-size: 12.5px; line-height: 1.7;
+      color: #E2E8F0; overflow-x: auto; direction: ltr; text-align: left; margin-top: 10px;
+    }
+    .code-box .kw { color: #38BDF8; font-weight: 600; }
+    .code-box .tp { color: #34D399; }
+    .code-box .str { color: #FBBF24; }
+    .code-box .cm { color: #94A3B8; font-style: italic; }
+    .code-box .num { color: #F472B6; }
+
+    .ref-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid #2A3B56; margin-top: 10px; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: start; }
+    .ref-table th, .ref-table td { padding: 10px 12px; border-bottom: 1px solid #223047; }
+    .ref-table th { background: #101B2E; color: var(--gold); font-weight: 700; }
+
+    .lab-box { background: #131926; border: 1px solid #2A3B56; border-radius: 14px; padding: 14px; margin-top: 10px; display: flex; flex-direction: column; gap: 12px; }
+    .lab-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .inp { background: #10141C; border: 1px solid #2A3B56; border-radius: 10px; padding: 8px 11px; color: #F6F1E7; font-size: 13px; outline: none; }
+    .inp:focus { border-color: var(--gold); }
+    .mem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .mem-card { background: #1B2436; border: 1px solid #334866; border-radius: 12px; padding: 12px; font-size: 12.5px; }
+    .mem-card.static-mem { border-color: #F59E0B; background: linear-gradient(145deg, #2A2012, #171E2E); }
+    .mem-line { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed rgba(230,216,192,0.14); }
+    .mem-line:last-child { border-bottom: none; }
+
+    .quiz-opt { width: 100%; text-align: start; padding: 12px 14px; border-radius: 12px; border: 1px solid #2A3B56; background: #162030; color: #F6F1E7; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--gold); background: #1E2C42; }
+    .quiz-opt.correct { background: rgba(16, 185, 129, 0.22); border-color: #10B981; }
+    .quiz-opt.wrong { background: rgba(217, 38, 78, 0.25); border-color: #D9264E; }
+
+    .fc-wrap { perspective: 1100px; max-width: 560px; margin: 0 auto; width: 100%; }
+    .fc-card { width: 100%; min-height: 220px; position: relative; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.34, 1.35, 0.64, 1); cursor: pointer; }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+    .fc-front { background: linear-gradient(145deg, #101B2E, #2C0E1D); border: 1.5px solid rgba(230, 216, 192, 0.35); }
+    .fc-back { background: #1B2230; border: 1.5px solid var(--emerald); transform: rotateY(180deg); }
+
+    /* Master Footer */
+    .altalla-footer {
+      margin-top: auto; background-color: var(--bg-footer); border-top: 1px solid var(--border-footer);
+      background-image: linear-gradient(to right, rgba(230, 216, 192, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(122, 12, 38, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px; position: relative; color: #D4D4D8; overflow: hidden;
+    }
+    .corner-tr { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border-top: 2px solid rgba(230, 216, 192, 0.55); border-right: 2px solid rgba(230, 216, 192, 0.55); pointer-events: none; }
+    .corner-tl { position: absolute; top: 0; left: 0; width: 44px; height: 44px; border-top: 2px solid rgba(122, 12, 38, 0.85); border-left: 2px solid rgba(122, 12, 38, 0.85); pointer-events: none; }
+    .footer-grid { padding-top: 20px; padding-bottom: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; position: relative; z-index: 2; }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: minmax(0, 4.5fr) minmax(0, 3.5fr) minmax(0, 4fr); } }
+    .footer-identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+    @media (min-width: 1024px) { .footer-identity { justify-content: flex-start; } }
+    .divider-v { width: 2px; height: 36px; border-radius: 999px; background: linear-gradient(to bottom, var(--gold), #B8602B, var(--burgundy)); }
+    .footer-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+    .sig-badge { padding: 4px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; background: #242426; color: var(--gold); border: 1px solid rgba(230, 216, 192, 0.45); }
+    .social-row { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
+    @media (min-width: 1024px) { .social-row { justify-content: flex-end; } }
+    .social-link { height: 38px; padding: 0 11px; border-radius: 10px; background: #162133; color: var(--gold); border: 1px solid #2A3B56; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; font-weight: 600; text-decoration: none; transition: all 0.2s ease; }
+    .social-link.icon-only { width: 38px; padding: 0; }
+    .social-link.portfolio-cta { background: linear-gradient(135deg, #7A0C26, #9E1938); border-color: rgba(230, 216, 192, 0.5); color: #F6F1E7; }
+    .social-link:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+
+  <div class="dhikr-banner" role="region" aria-label="ذكر وتسبيح">
+    <div class="dhikr-inner">
+      <span class="dhikr-ornament">۞</span>
+      <span class="dhikr-verse">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</span>
+      <span class="dhikr-ornament">۞</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <div id="sb-backdrop" class="sb-backdrop"></div>
+
+    <aside id="v11-sidebar" class="v11-sidebar" aria-label="التنقل الرئيسي">
+      <div class="sb-top-wrap">
+        <div class="sb-header">
+          <div class="sb-brand-row">
+            <a href="https://ahmadaltalla.github.io/" target="_blank" rel="noopener noreferrer" class="sb-brand-link" title="ALTALLA SE">
+              <div class="altalla-logo-box" style="width:44px; height:32px;">
+                <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="120" height="84" rx="14" fill="#242426"/>
+                  <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#D4AF37"/>
+                  <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#D4AF37"/>
+                  <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#800020"/>
+                  <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#800020"/>
+                </svg>
+              </div>
+              <div class="sb-brand-text">
+                <div class="sb-brand-title" dir="ltr">&lt;/ALTALLA SE&gt;</div>
+                <div class="sb-brand-sub" data-i18n="sbBrandSub">مقرر برمجة 2 — C# OOP</div>
+              </div>
+            </a>
+
+            <button id="btn-sb-collapse" type="button" class="sb-collapse-btn" title="طي / توسيع القائمة">
+              <svg class="sb-icon-rail-desk" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="15 9 12 12 15 15"/></svg>
+              <svg class="sb-icon-close-mob" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="sb-workspace-box">
+            <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+              <span class="sb-ws-dot"></span>
+              <span id="ui-ws-name" style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">مختبر C# التفاعلي</span>
+            </div>
+            <button id="btn-lang-toggle" type="button" class="btn-lang font-code">EN</button>
+          </div>
+        </div>
+
+        <nav class="sb-nav">
+          <button type="button" data-page="home" data-tooltip="لوحة المتابعة" class="sb-item active">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="sb-label" data-i18n="navHome">لوحة المتابعة</span>
+            </span>
+          </button>
+
+          <div class="sb-section-label" data-i18n="navSection1">أقسام التعلم</div>
+
+          <div>
+            <button type="button" id="acc-btn-1" data-tooltip="المحاضرات" class="sb-item acc-open">
+              <span class="sb-item-left">
+                <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="sb-label" data-i18n="navLectures">المحاضرات (1–4)</span>
+              </span>
+              <svg class="sb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="acc-menu-1" class="sb-submenu">
+              <button type="button" onclick="openLecture(1)" class="sb-subitem" data-lec-nav="1"><span class="sb-sub-dot"></span><span>م1: أساسيات OOP والبواني</span></button>
+              <button type="button" onclick="openLecture(2)" class="sb-subitem" data-lec-nav="2"><span class="sb-sub-dot"></span><span>م2: الخصائص والمصفوفات</span></button>
+              <button type="button" onclick="openLecture(3)" class="sb-subitem" data-lec-nav="3"><span class="sb-sub-dot"></span><span>م3: Instance مقابل Static</span></button>
+              <button type="button" onclick="openLecture(4)" class="sb-subitem" data-lec-nav="4"><span class="sb-sub-dot"></span><span>م4: الوراثة و Virtual</span></button>
+            </div>
+          </div>
+
+          <button type="button" data-page="labs" data-tooltip="المختبرات الحية" class="sb-item">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+              <span class="sb-label" data-i18n="navLabs">المختبرات التفاعلية (4)</span>
+            </span>
+          </button>
+
+          <button type="button" data-page="quiz" data-tooltip="الاختبار التفاعلي" class="sb-item">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="sb-label" data-i18n="navQuiz">الاختبار التفاعلي (20)</span>
+            </span>
+          </button>
+
+          <button type="button" data-page="flashcards" data-tooltip="البطاقات والمعجم" class="sb-item">
+            <span class="sb-item-left">
+              <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4M7 11h10"/></svg>
+              <span class="sb-label" data-i18n="navCards">البطاقات والمعجم</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sb-footer">
+        <button id="btn-sb-collapsed-lang" type="button" class="sb-collapsed-lang font-code">EN</button>
+        <div class="sb-pro-card">
+          <div style="font-size:11.5px; font-weight:700; color:#F6F1E7;" data-i18n="sbProTitle">معرض أعمال المهندس</div>
+          <div style="font-size:10.5px; color:rgba(214,208,196,0.82); line-height:1.45;" data-i18n="sbProSub">تصفح المشاريع البرمجية وتصاميم الواجهات</div>
+          <a href="https://ahmadaltalla.github.io/" target="_blank" rel="noopener noreferrer" class="sb-pro-btn"><span data-i18n="sbProBtn">معرض الأعمال</span></a>
+        </div>
+
+        <div class="sb-profile-row">
+          <div class="sb-avatar">
+            <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="84" rx="14" fill="#242426"/>
+              <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#D4AF37"/>
+              <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#D4AF37"/>
+              <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#800020"/>
+              <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#800020"/>
+            </svg>
+          </div>
+          <div class="sb-prof-info">
+            <div class="sb-prof-name" data-i18n="sbUserName">أحمد التلا</div>
+            <div class="sb-prof-role" dir="ltr">@altalla.se</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content-column">
+      <div class="mobile-topbar">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+          <button id="btn-mobile-menu" type="button" class="mobile-menu-btn" aria-label="Menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="altalla-logo-box" style="width:40px; height:30px;">
+            <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="84" rx="14" fill="#242426"/>
+              <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#D4AF37"/>
+              <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#D4AF37"/>
+              <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#800020"/>
+              <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#800020"/>
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <div style="font-size:13.5px; font-weight:700; color:#F6F1E7;" dir="ltr">&lt;/ALTALLA SE&gt;</div>
+            <div id="ui-mobile-active-page" style="font-size:10.5px; color:var(--gold); font-weight:600;">لوحة المتابعة</div>
+          </div>
+        </div>
+        <button id="btn-mobile-lang" type="button" class="btn-lang font-code">EN</button>
+      </div>
+
+      <main class="main-stage-host">
+        <div class="container">
+
+          <!-- PAGE 1: DASHBOARD -->
+          <section id="page-home" class="page-view">
+            <div class="hero-card">
+              <div>
+                <h1 class="hero-title" data-i18n="heroTitle">منصة مقرر برمجة 2 — البرمجة غرضية التوجه (C#)</h1>
+                <p class="hero-sub" data-i18n="heroSub">جامعة حمص • المعهد التقاني للحاسوب • السنة الثانية شبكات (المحاضرات 1 إلى 4)</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-primary" onclick="switchPage('labs')" data-i18n="btnOpenLabs">المختبرات التفاعلية</button>
+                <button class="btn-outline" onclick="switchPage('quiz')" data-i18n="btnOpenQuiz">ابدأ الاختبار (20 سؤالاً)</button>
+              </div>
+            </div>
+
+            <div class="stats-strip">
+              <div class="panel panel-navy">
+                <div class="stat-num" id="st-mastery">0%</div>
+                <div class="stat-lbl" data-i18n="stMastery">نسبة الإتقان الكلية</div>
+                <div class="progress-bar"><div class="progress-fill" id="st-bar" style="width:0%"></div></div>
+              </div>
+              <div class="panel panel-navy">
+                <div class="stat-num" id="st-done">0 / 9</div>
+                <div class="stat-lbl" data-i18n="stDone">المفاهيم المنجزة</div>
+              </div>
+              <div class="panel panel-navy">
+                <div class="stat-num" id="st-xp" style="color:var(--emerald);">0 XP</div>
+                <div class="stat-lbl" data-i18n="stXp">نقاط الخبرة</div>
+              </div>
+              <div class="panel panel-navy">
+                <div class="stat-num" id="st-best" style="color:var(--gold);">—</div>
+                <div class="stat-lbl" data-i18n="stBest">أفضل نتيجة اختبار</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title" data-i18n="unitsTitle">وحدات المقرر الأربع</h2>
+                <span class="pill" data-i18n="unitsHint">اختر محاضرة للشرح أو الاختبار</span>
+              </div>
+              <div class="grid-4" id="dash-units"></div>
+            </div>
+          </section>
+
+          <!-- PAGE 2: LECTURES & REFERENCE -->
+          <section id="page-lectures" class="page-view hidden">
+            <div class="panel panel-navy">
+              <div class="panel-head">
+                <h2 class="panel-title" data-i18n="lecHeading">الشرح المبسط والمرجع التفاعلي</h2>
+                <input id="lec-search" class="inp" type="text" placeholder="ابحث في المحاضرات والأكواد..." oninput="renderLectures()" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;" id="lec-filter-bar">
+                <button class="btn-outline active" data-lf="all" onclick="setLecFilter('all')">الكل</button>
+                <button class="btn-outline" data-lf="1" onclick="setLecFilter(1)">م1: OOP والبواني</button>
+                <button class="btn-outline" data-lf="2" onclick="setLecFilter(2)">م2: الخصائص والمصفوفات</button>
+                <button class="btn-outline" data-lf="3" onclick="setLecFilter(3)">م3: Instance و Static</button>
+                <button class="btn-outline" data-lf="4" onclick="setLecFilter(4)">م4: الوراثة و Virtual</button>
+              </div>
+            </div>
+            <div id="lectures-list" style="display:flex; flex-direction:column; gap:14px;"></div>
+          </section>
+
+          <!-- PAGE 3: 4 LIVE INTERACTIVE LABS -->
+          <section id="page-labs" class="page-view hidden">
+            <div class="panel panel-navy">
+              <h2 class="panel-title">المختبرات التفاعلية الحية — افهم بالمشاهدة والتجربة</h2>
+              <p style="font-size:13px; color:var(--text-muted); margin:6px 0 0;">جرّب القيم بيدك وشاهد ما يحدث في الذاكرة تماماً كما في أمثلة المحاضرات الأربع.</p>
+            </div>
+
+            <!-- Lab 1 -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">مختبر 1 (م1): مصنع الكائنات والبواني — <span class="font-code">Student</span></h3>
+                <span class="pill pill-emerald">Constructors Overloading</span>
+              </div>
+              <div class="lab-box">
+                <div class="lab-row">
+                  <input id="l1-id" class="inp" type="number" value="254" style="width:90px;" />
+                  <input id="l1-name" class="inp" type="text" value="Ahmad" style="width:130px;" />
+                  <input id="l1-avg" class="inp" type="number" value="78" style="width:90px;" />
+                  <button class="btn-primary" onclick="l1Add(true)">+ باني بوسطاء</button>
+                  <button class="btn-outline" onclick="l1Add(false)">+ باني افتراضي ()</button>
+                  <button class="btn-outline" onclick="l1Objs=[]; l1Render();">تصفير</button>
+                </div>
+                <div class="mem-grid" id="l1-mem"></div>
+              </div>
+            </div>
+
+            <!-- Lab 2 -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">مختبر 2 (م2): حارس الخاصية <span class="font-code">get / set</span> ومصفوفة <span class="font-code">Time[]</span></h3>
+                <span class="pill pill-cyan">Encapsulation & Validation</span>
+              </div>
+              <div class="lab-box">
+                <div class="lab-row">
+                  <span class="font-code" style="font-size:13px;">t.Hour =</span>
+                  <input id="l2-hr" class="inp" type="number" value="25" style="width:90px;" />
+                  <button class="btn-primary" onclick="l2Test()">اختبار البوابة set</button>
+                  <button class="btn-outline" onclick="document.getElementById('l2-hr').value=14; l2Test();">جرّب 14 (صحيح)</button>
+                  <button class="btn-outline" onclick="document.getElementById('l2-hr').value=25; l2Test();">جرّب 25 (مرفوض)</button>
+                  <button class="btn-outline" onclick="l2Push()">إضافة لـ Time[]</button>
+                </div>
+                <div id="l2-res" class="analogy-box" style="margin:0;">اضغط "اختبار البوابة set" لرؤية شرط التحقق <span class="font-code">value >= 0 && value &lt; 24</span>.</div>
+                <div class="mem-grid" id="l2-arr"></div>
+              </div>
+            </div>
+
+            <!-- Lab 3 -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">مختبر 3 (م3): الذاكرة الحية — <span class="font-code">Instance</span> مقابل <span class="font-code">static</span></h3>
+                <span class="pill pill-burgundy">Product Tax & Counter</span>
+              </div>
+              <div class="lab-box">
+                <div class="lab-row" style="justify-content:space-between;">
+                  <div class="lab-row">
+                    <strong style="font-size:13px;">الضريبة الساكنة <span class="font-code">Product.taxRate</span>:</strong>
+                    <input id="l3-tax" type="range" min="0" max="30" value="10" oninput="l3RenderTax()" style="accent-color:#D9264E; width:150px;" />
+                    <span id="l3-tax-lbl" class="pill font-code">10%</span>
+                  </div>
+                  <div class="lab-row">
+                    <button class="btn-outline" onclick="document.getElementById('l3-tax').value=10; l3RenderTax();">10%</button>
+                    <button class="btn-primary" onclick="document.getElementById('l3-tax').value=15; l3RenderTax();">15% (تعديل المسألة)</button>
+                  </div>
+                </div>
+                <div class="mem-grid" id="l3-prods"></div>
+                <div class="lab-row" style="margin-top:6px;">
+                  <button class="btn-primary" onclick="l3Counters.push({id:l3Counters.length+1}); l3RenderCnt();">+ إنشاء كائن Counter</button>
+                  <button class="btn-outline" onclick="l3Counters=[]; l3RenderCnt();">تصفير</button>
+                  <span id="l3-cnt-badge" class="pill font-code">Counter.staticCount = 0</span>
+                </div>
+                <div class="mem-grid" id="l3-cnts"></div>
+              </div>
+            </div>
+
+            <!-- Lab 4 -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">مختبر 4 (م4): تتبع الوراثة و <span class="font-code">virtual / override</span></h3>
+                <span class="pill">Student : Person</span>
+              </div>
+              <div class="lab-box">
+                <div class="lab-row">
+                  <button id="l4-b1" class="btn-outline" onclick="l4Run('inherited')">1. دالة الأب فقط (obs1.print)</button>
+                  <button id="l4-b2" class="btn-outline active" onclick="l4Run('override')">2. virtual + override + base.print()</button>
+                </div>
+                <div class="mem-grid" id="l4-out"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 4: INTERACTIVE QUIZ -->
+          <section id="page-quiz" class="page-view hidden">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">الاختبار التفاعلي (20 سؤالاً من المحاضرات)</h2>
+                <span class="pill font-code" id="q-badge">1 / 20</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;" id="q-filter-bar">
+                <button class="btn-outline active" data-qf="all" onclick="startQuiz('all')">شامل (20)</button>
+                <button class="btn-outline" data-qf="1" onclick="startQuiz(1)">م1 (5)</button>
+                <button class="btn-outline" data-qf="2" onclick="startQuiz(2)">م2 (5)</button>
+                <button class="btn-outline" data-qf="3" onclick="startQuiz(3)">م3 (5)</button>
+                <button class="btn-outline" data-qf="4" onclick="startQuiz(4)">م4 (5)</button>
+              </div>
+              <div id="q-stage"></div>
+            </div>
+          </section>
+
+          <!-- PAGE 5: FLASHCARDS & GLOSSARY -->
+          <section id="page-flashcards" class="page-view hidden">
+            <div class="panel panel-navy">
+              <div class="panel-head">
+                <h2 class="panel-title">بطاقات المراجعة السريعة (اضغط أو Space للقلب)</h2>
+                <span class="pill font-code" id="fc-cnt">1 / 16</span>
+              </div>
+              <div class="fc-wrap">
+                <div class="fc-card" id="fc-el" onclick="flipCard()">
+                  <div class="fc-face fc-front">
+                    <span class="pill" id="fc-lec">المحاضرة 1</span>
+                    <div class="font-code" id="fc-term" style="font-size:26px; font-weight:800; color:var(--gold-light);">Class</div>
+                    <div style="font-size:12.5px; color:var(--text-muted);">اضغط على البطاقة لرؤية الشرح</div>
+                  </div>
+                  <div class="fc-face fc-back">
+                    <div id="fc-ar" style="font-size:19px; font-weight:800; color:var(--emerald);">الصف</div>
+                    <div id="fc-desc" style="font-size:13.5px; color:var(--text-main);"></div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:center; gap:10px; margin-top:16px;">
+                <button class="btn-outline" onclick="prevCard()">السابق</button>
+                <button class="btn-primary" onclick="flipCard()">اقلب البطاقة</button>
+                <button class="btn-outline" onclick="nextCard()">التالي</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">معجم مصطلحات المقرر</h2>
+                <input id="gl-search" class="inp" type="text" placeholder="ابحث عن مصطلح..." oninput="renderGlossary()" />
+              </div>
+              <div class="grid-2" id="gl-grid"></div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <footer class="altalla-footer">
+        <div class="corner-tr"></div>
+        <div class="corner-tl"></div>
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-identity">
+              <div class="altalla-logo-box" style="width:56px; height:40px;" title="ALTALLA SE">
+                <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="120" height="84" rx="14" fill="#242426"/>
+                  <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#D4AF37"/>
+                  <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#D4AF37"/>
+                  <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#800020"/>
+                  <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#800020"/>
+                </svg>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div style="text-align:right;">
+                  <div style="font-size:15px; font-weight:700; color:#F6F1E7;">أحمد التلا</div>
+                  <div style="font-size:12px; color:var(--gold); font-weight:500;">هندسة البرمجيات</div>
+                </div>
+                <div class="divider-v"></div>
+                <div dir="ltr" style="text-align:left;">
+                  <div style="font-size:14px; font-weight:700; color:#F6F1E7;">AHMAD ALTALLA</div>
+                  <div style="font-size:10px; color:var(--text-muted); font-weight:600;">SOFTWARE ENGINEER</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-center">
+              <span dir="ltr" class="sig-badge font-code">&lt;/ALTALLA SE&gt;</span>
+              <p id="ui-footer-credit" style="margin:0; font-size:12px; color:var(--text-muted);">تم التصميم والتطوير بواسطة المهندس أحمد التلا</p>
+            </div>
+
+            <div id="footer-social-links" class="social-row" aria-label="روابط التواصل"></div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const STORE_KEY = 'altalla_oop_v11_store';
+    const SOCIAL_LINKS = [
+      { labelAr: 'معرض الأعمال', labelEn: 'Portfolio', title: 'Portfolio', url: 'https://ahmadaltalla.github.io/', cta: true, icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>` },
+      { title: 'GitHub', url: 'https://github.com/AhmadAlTalla', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>` },
+      { title: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadaltalla', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>` },
+      { title: 'WhatsApp', url: 'https://wa.me/963950089574', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.126.556 4.124 1.529 5.855l-1.529 5.582 5.714-1.499c1.693.922 3.633 1.448 5.698 1.448 6.627 0 12-5.373 12-12s-5.373-12-12.412-11.386z"/></svg>` },
+      { title: 'Instagram (@altalla.se)', url: 'https://instagram.com/altalla.se', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>` },
+      { title: 'Gmail', url: 'mailto:ahtalahlo7@gmail.com', icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>` }
+    ];
+
+    const I18N = {
+      ar: { dir: 'rtl', langToggle: 'EN', sbBrandSub: 'مقرر برمجة 2 — C# OOP', wsName: 'مختبر C# التفاعلي', navHome: 'لوحة المتابعة', navSection1: 'أقسام التعلم', navLectures: 'المحاضرات (1–4)', navLabs: 'المختبرات التفاعلية (4)', navQuiz: 'الاختبار التفاعلي (20)', navCards: 'البطاقات والمعجم', sbProTitle: 'معرض أعمال المهندس', sbProSub: 'تصفح المشاريع البرمجية وتصاميم الواجهات', sbProBtn: 'معرض الأعمال', sbUserName: 'أحمد التلا', heroTitle: 'منصة مقرر برمجة 2 — البرمجة غرضية التوجه (C#)', heroSub: 'جامعة حمص • المعهد التقاني للحاسوب • السنة الثانية شبكات (المحاضرات 1 إلى 4)', btnOpenLabs: 'المختبرات التفاعلية', btnOpenQuiz: 'ابدأ الاختبار (20 سؤالاً)', stMastery: 'نسبة الإتقان الكلية', stDone: 'المفاهيم المنجزة', stXp: 'نقاط الخبرة', stBest: 'أفضل نتيجة اختبار', unitsTitle: 'وحدات المقرر الأربع', unitsHint: 'اختر محاضرة للشرح أو الاختبار', lecHeading: 'الشرح المبسط والمرجع التفاعلي', footerCredit: 'تم التصميم والتطوير بواسطة المهندس أحمد التلا' },
+      en: { dir: 'ltr', langToggle: 'AR', sbBrandSub: 'Programming 2 — C# OOP', wsName: 'C# Interactive Lab', navHome: 'Dashboard', navSection1: 'Study Modules', navLectures: 'Lectures (1–4)', navLabs: 'Live Labs (4)', navQuiz: 'Interactive Quiz (20)', navCards: 'Flashcards & Glossary', sbProTitle: 'Engineer Portfolio', sbProSub: 'Explore full-stack projects & interactive web apps', sbProBtn: 'Portfolio', sbUserName: 'Ahmad Altalla', heroTitle: 'Programming 2 — Object-Oriented C# Platform', heroSub: 'Homs University • Technical Computer Institute • 2nd Year Networks (Lectures 1–4)', btnOpenLabs: 'Interactive Labs', btnOpenQuiz: 'Start Quiz (20 Qs)', stMastery: 'Overall Mastery', stDone: 'Mastered Concepts', stXp: 'Experience Points', stBest: 'Best Quiz Score', unitsTitle: 'Course Units (4 Lectures)', unitsHint: 'Select a unit to study or quiz', lecHeading: 'Simplified Explanations & Reference', footerCredit: 'Designed & Developed by Eng. Ahmad Altalla' }
+    };
+
+    const UNITS = [
+      { id: 1, tag: 'المحاضرة 1', title: 'أساسيات OOP والبواني', en: 'Classes, Objects & Constructors', desc: 'الصف والكائن، الواصفات والطرائق، محددات الوصول، الباني والتحميل الزائد.' },
+      { id: 2, tag: 'المحاضرة 2', title: 'الخصائص ومصفوفة الكائنات', en: 'Properties (get/set) & Arrays', desc: 'حماية المتغيرات الخاصة عبر get/set، مصفوفة Time[] وحل وظيفة Min و Sec.' },
+      { id: 3, tag: 'المحاضرة 3', title: 'المتغير العادي والساكن', en: 'Instance vs Static Variables', desc: 'الفرق الجوهري بالذاكرة، العدادات العامة، مسألة Student وضريبة Product.' },
+      { id: 4, tag: 'المحاضرة 4', title: 'الوراثة والدوال الوهمية', en: 'Inheritance, base & virtual/override', desc: 'علاقة Is-a، الصف الأب والابن، : base() وإعادة التعريف virtual / override.' }
+    ];
+
+    const LESSONS = [
+      { id: 'l1_1', lec: 1, title: 'الصف (Class) والكائن (Object) والواصفات والدوال', en: 'Class vs Object', analogy: '"الإنسان" هو القالب (Class) الذي يحدد الصفات والسلوك، أما "أحمد" و"سارة" فهما كائنان (Objects) لكل منهما بياناته المستقلة. والدالة (Method) مثل دواسة السرعة بالسيارة: تنفذ المهمة وتخفي التعقيد.', points: ['<strong>الصف (Class):</strong> قالب برمجي (Software Template) يضم الواصفات (Attributes) والدوال (Methods).', '<strong>الكائن (Object):</strong> نسخة مستقلة من الصف تُبنى بكلمة <span class="font-code">new</span>.', '<strong>المتغيرات المحلية (Local):</strong> تُعرّف داخل الدالة وتضيع قيمها فور انتهائها.'], code: `<span class="kw">class</span> <span class="tp">Student</span> {\n  <span class="kw">private int</span> id; <span class="kw">private string</span> name; <span class="kw">private float</span> avg;\n  <span class="kw">public void</span> print() { Console.WriteLine(id + <span class="str">" "</span> + name + <span class="str">" "</span> + avg); }\n  <span class="kw">public bool</span> pass() { <span class="kw">return</span> avg >= <span class="num">60</span>; }\n}` },
+      { id: 'l1_2', lec: 1, title: 'محددات الوصول (Access Modifiers)', en: 'public / private / protected', analogy: 'Public مثل الاستقبال مفتوح للجميع، Private مثل الخزنة الخاصة بالصف فقط، و Protected مثل غرفة العائلة للأب والأبناء المشتقين فقط.', table: { headers: ['المحدد', 'نطاق الرؤية'], rows: [['الافتراضي (بدون محدد)', 'على مستوى الصف فقط (مثل private)'], ['public', 'متاح في كل صفوف المشروع'], ['private', 'متاح داخل جسم نفس الصف فقط'], ['protected', 'داخل الصف الأساسي والصفوف الأبناء التي ترث منه']] } },
+      { id: 'l1_3', lec: 1, title: 'الباني (Constructor) والتحميل الزائد (Overloading)', en: 'Constructors', analogy: 'لماذا طُبع 0  0 بدون باني؟ لأن الكائن وُلد فارغاً! الباني هو موظف الاستقبال الذي يعبّئ بيانات الكائن لحظة كتابة new.', points: ['يحمل نفس اسم الصف تماماً، بدون نمط إرجاع، و<strong>لا يقبل الكلمة void</strong>.', '<strong>التحميل الزائد (Overloading):</strong> وجود أكثر من باني في نفس الصف (افتراضي + بوسطاء).'], code: `<span class="kw">public</span> <span class="tp">Student</span>() { id = <span class="num">1</span>; name = <span class="str">"a"</span>; avg = <span class="num">77</span>; }\n<span class="kw">public</span> <span class="tp">Student</span>(<span class="kw">int</span> i, <span class="kw">string</span> n, <span class="kw">float</span> a) { id = i; name = n; avg = a; }` },
+      { id: 'l2_1', lec: 2, title: 'الخصائص (Properties) — بوابة get و set', en: 'Safe Access to Private Fields', analogy: 'مثل الحساب البنكي: الرصيد (private) داخل الخزنة، ونافذة الخدمة (Property) تقرأ عبر get وتعدّل بشروط صارمة عبر set (مثلاً ترفض ساعة 25 وتحفظ 0).', code: `<span class="kw">public int</span> Hour {\n  <span class="kw">get</span> { <span class="kw">return</span> hour; }\n  <span class="kw">set</span> { <span class="kw">if</span> (value >= <span class="num">0</span> && value &lt; <span class="num">24</span>) hour = value; <span class="kw">else</span> hour = <span class="num">0</span>; }\n}` },
+      { id: 'l2_2', lec: 2, title: 'مصفوفة الكائنات (Array of Objects) + حل الوظيفة', en: 'Time[] & Homework', analogy: 'بدلاً من تعريف 100 متغير مستقل، نحجز مصفوفة <span class="font-code">Time[] obarray = new Time[3]</span> ونصل للكائن الثاني عبر <span class="font-code">obarray[1]</span>.', qa: '<strong>حل وظيفة المحاضرة 2:</strong> نضيف خاصيتين <span class="font-code">Min</span> و <span class="font-code">Sec</span> في صف <span class="font-code">Time</span> بشرط <span class="font-code">value >= 0 && value &lt; 60</span> لنتمكن من تعديل الدقائق والثواني بأمان.' },
+      { id: 'l3_1', lec: 3, title: 'الفرق الجوهري: Instance مقابل Static', en: 'Object Level vs Class Level', analogy: 'كل طالب له اسمه الخاص (Instance — نسخة لكل كائن)، لكن الجميع يتشاركون اسم المدرسة (Static — لوحة واحدة مشتركة للصف كله).', table: { headers: ['وجه المقارنة', 'العادي (Instance)', 'الساكن (Static)'], rows: [['من يمتلكه؟', 'الكائن (Object)', 'الصف (Class) نفسه'], ['متى يُنشأ؟', 'عند new', 'عند أول استخدام/تحميل للصف'], ['العدد بالذاكرة', 'نسخة مستقلة لكل كائن', 'نسخة واحدة مشتركة للجميع'], ['طريقة الوصول', 'objectName.var', 'ClassName.var']] }, qa: '<strong>تنبيه امتحاني:</strong> في مثال Counter بالمحاضرة 3، الباني الصحيح في C# يُكتب بدون void (<span class="font-code">public Counter()</span>) لتكون النتيجة: c1(1,1)، c2(2,1)، c3(3,1).' },
+      { id: 'l3_2', lec: 3, title: 'أفضل الاستخدامات وتحذير Memory Leaks + مسألة Product', en: 'Best Practices & Product Tax', points: ['<strong>نستخدم static لـ:</strong> العدادات العامة (<span class="font-code">studentCount</span>)، الإعدادات المشتركة (<span class="font-code">taxRate</span>)، وصفوف المساعدة (<span class="font-code">Math</span>).', '<strong>تحذير الذاكرة:</strong> المتغير الساكن يبقى طوال عمر التطبيق، لذا تخزين كائنات كبيرة فيه قد يسبب تسريب ذاكرة (Memory Leaks).'], code: `<span class="kw">public static double</span> taxRate = <span class="num">10</span>;\n<span class="kw">public double</span> CalculateFinalPrice() { <span class="kw">return</span> price + (price * taxRate / <span class="num">100</span>); }\n<span class="cm">// تغيير Product.taxRate = 15 يحدّث Laptop (1150) و Printer (575) فوراً!</span>` },
+      { id: 'l4_1', lec: 4, title: 'الوراثة (Inheritance) وعلاقة Is-a وقواعد C#', en: 'Base → Derived Class', analogy: 'بدلاً من تكرار الاسم والرقم والعنوان في كل صف، نعرّفها في Person ويرثها Student بعلامة النقطتين فقط (:).', points: ['تهدف لإعادة استخدام الكود وتجنب التكرار، وتتحقق بعلاقة <strong>Is-a</strong> (الطالب هو شخص).', 'الصف <span class="font-code">Object</span> هو الأب لجميع صفوف C#، و<strong>لا توجد وراثة متعددة للصفوف في C# و Java</strong>.'], qa: '<strong>سؤال المحاضرة 4:</strong> لماذا لم تظهر <span class="font-code">avrg</span> عند استدعاء <span class="font-code">obs1.print()</span>؟ لأن الدالة معرّفة في الأب فقط ولا تعرف متغيرات الابن.' },
+      { id: 'l4_2', lec: 4, title: 'البواني (: base) والدوال الوهمية (virtual / override)', en: 'Base Constructor & Overriding', analogy: 'يُبنى الطابق الأول (باني الأب عبر : base) أولاً قبل الطابق الثاني (الابن). ولإعادة تعريف دالة الأب نضع virtual في الأب و override في الابن.', code: `<span class="kw">class</span> <span class="tp">Person</span> { <span class="kw">public virtual void</span> print() { ... } }\n<span class="kw">class</span> <span class="tp">Student</span> : <span class="tp">Person</span> {\n  <span class="kw">public</span> <span class="tp">Student</span>(<span class="kw">int</span> i, <span class="kw">string</span> n, <span class="kw">string</span> a, <span class="kw">double</span> av) : <span class="kw">base</span>(i, n, a) { average = av; }\n  <span class="kw">public override void</span> print() { <span class="kw">base</span>.print(); Console.WriteLine(average); }\n}` }
+    ];
+
+    const QUIZ = [
+      { lec: 1, q: 'ما العلاقة الصحيحة بين الصف (Class) والكائن (Object)؟', opts: ['الصف قالب برمجي والكائن نسخة حقيقية منه', 'الكائن هو القالب والصف هو النسخة', 'لا فرق بينهما', 'الصف لا يملك دوال'], ans: 0, exp: 'الصف (Class) هو القالب، والكائن (Object) هو نسخة مستقلة منه تُبنى بـ new.' },
+      { lec: 1, q: 'أي شرط صحيح بخصوص الباني (Constructor) في C#؟', opts: ['يجب أن يُسبق بـ void', 'يحمل نفس اسم الصف ولا يقبل void ولا نمط إرجاع', 'يعيد int دائماً', 'يُمنع وجود أكثر من باني'], ans: 1, exp: 'الباني يحمل نفس اسم الصف، بدون نمط إرجاع وبدون void.' },
+      { lec: 1, q: 'أي محدد وصول يسمح بالوصول داخل الصف والصفوف الأبناء فقط؟', opts: ['public', 'private', 'protected', 'default'], ans: 2, exp: 'protected متاح داخل الصف الأساسي والصفوف المشتقة (الأبناء) فقط.' },
+      { lec: 1, q: 'ماذا يحدث لقيم المتغيرات المحلية (Local Variables) بعد انتهاء الدالة؟', opts: ['تبقى طوال عمر التطبيق', 'تضيع قيمها فور انتهاء الدالة', 'تتحول إلى static', 'تنتقل للابن'], ans: 1, exp: 'المتغيرات المحلية تعمل ضمن جسم الطريقة فقط وتضيع بانتهائها.' },
+      { lec: 1, q: 'وجود أكثر من باني في نفس الصف يُسمى:', opts: ['Overriding', 'Constructors Overloading', 'Inheritance', 'Encapsulation'], ans: 1, exp: 'التحميل الزائد للبواني (Constructors Overloading).' },
+      { lec: 2, q: 'ما وظيفة الخصائص (Properties) في C#؟', opts: ['حذف الكائنات', 'الوصول الآمن للمتغيرات الخاصة private للقراءة get والتعديل set', 'الوراثة المتعددة', 'استبدال Main'], ans: 1, exp: 'الخصائص تسمح بالتعامل الآمن مع المتغيرات الخاصة مع شروط تحقق.' },
+      { lec: 2, q: 'في صف Time مع الشرط (value >= 0 && value < 24)، إذا كتبنا t.Hour = 25، ما القيمة المخزنة؟', opts: ['25', '24', '0', 'خطأ ترجمة'], ans: 2, exp: 'لأن 25 خارج النطاق، يُنفّذ فرع else وتُحفظ القيمة 0.' },
+      { lec: 2, q: 'في مصفوفة Time[] obarray = new Time[3]، كيف نصل لساعة الكائن الثاني؟', opts: ['obarray[2].H', 'obarray[1].H', 'obarray[0].H', 'Time.H[1]'], ans: 1, exp: 'الفهرسة تبدأ من 0، لذا الكائن الثاني في الموضع 1.' },
+      { lec: 2, q: 'ما الأمر المستخدم لإرجاع (قراءة) قيمة المتغير داخل الخاصية؟', opts: ['set', 'get', 'value', 'base'], ans: 1, exp: 'الأمر get يُرجع القيمة، و set يعدّلها.' },
+      { lec: 2, q: 'لحل وظيفة المحاضرة 2 (خاصية Min للدقائق)، ما الشرط الصحيح؟', opts: ['value >= 0 && value < 24', 'value >= 0 && value < 60', 'value > 60', 'لا يحتاج شرطاً'], ans: 1, exp: 'الدقائق والثواني تقع ضمن المجال 0 إلى 59.' },
+      { lec: 3, q: 'كم نسخة في الذاكرة للمتغير الساكن (static) عند إنشاء 10 كائنات؟', opts: ['10 نسخ', 'نسخة واحدة فقط مشتركة للجميع', 'نسختان', 'صفر'], ans: 1, exp: 'المتغير الساكن ينتمي للصف (Class Level) وله نسخة واحدة مشتركة.' },
+      { lec: 3, q: 'كيف نصل للمتغير الساكن school في صف student؟', opts: ['s1.school', 'student.school', 'this.school', 'new student.school'], ans: 1, exp: 'يتم الوصول عبر اسم الصف مباشرة: ClassName.variable.' },
+      { lec: 3, q: 'في مثال Counter، بعد إنشاء 3 كائنات (c1, c2, c3)، ما قيم c3؟', opts: ['Static: 3, Instance: 3', 'Static: 3, Instance: 1', 'Static: 1, Instance: 3', 'Static: 1, Instance: 1'], ans: 1, exp: 'الساكن مشترك فيصل إلى 3، والعادي مستقل لكل كائن فيبقى 1.' },
+      { lec: 3, q: 'في مسألة Product: سعر Laptop = 1000. عند تغيير Product.taxRate إلى 15%، كم يصبح سعره النهائي؟', opts: ['1100', '1150 فوراً دون إنشاء كائن جديد', '1015', '1500'], ans: 1, exp: 'لأن taxRate ساكن ومشترك، ينعكس التعديل فوراً على كل الكائنات: 1000 + 150 = 1150.' },
+      { lec: 3, q: 'ما الخطر الشائع عند تخزين كائنات ضخمة داخل متغير static؟', opts: ['تسريب الذاكرة (Memory Leaks)', 'منع الوراثة', 'تصفير العداد', 'حذف الكائنات'], ans: 0, exp: 'المتغيرات الساكنة تبقى طوال عمر التطبيق (Application Lifetime).' },
+      { lec: 4, q: 'ما الصف الأب الأعلى لجميع الصفوف في لغة C#؟', opts: ['Program', 'Object', 'Base', 'System'], ans: 1, exp: 'الصف Object هو الأب لجميع صفوف C#.' },
+      { lec: 4, q: 'هل تدعم C# الوراثة المتعددة للصفوف؟', opts: ['نعم مثل C++', 'لا، مُنعت في C# و Java', 'نعم بوجود static', 'فقط في Main'], ans: 1, exp: 'مُنعت الوراثة المتعددة للصفوف في C# و Java.' },
+      { lec: 4, q: 'عند بناء كائن من صف مشتق (الابن)، أي باني يُنفّذ أولاً؟', opts: ['الابن ثم الأب', 'الأب أولاً ثم الابن', 'الابن فقط', 'عشوائياً'], ans: 1, exp: 'يُستدعى باني الأب (عبر : base أو ضمنياً) قبل باني الابن.' },
+      { lec: 4, q: 'لإعادة تعريف دالة من الأب داخل الابن نستخدم:', opts: ['static و new', 'virtual في الأب و override في الابن', 'private و public', 'get و set'], ans: 1, exp: 'virtual تسمح بالتعديل في الأب، و override تعيد التعريف في الابن.' },
+      { lec: 4, q: 'عند استدعاء obs1.print() الموروثة من الأب بدون override، ماذا تطبع؟', opts: ['بيانات الأب والابن', 'بيانات الأب فقط', 'لا تطبع شيئاً', 'خطأ تشغيل'], ans: 1, exp: 'الدالة المعرّفة في الأب لا تعرف متغيرات الابن الجديدة.' }
+    ];
+
+    const GLOSSARY = [
+      { lec: 1, term: 'Class', ar: 'الصف (القالب)', desc: 'قالب برمجي يضم الواصفات والدوال لإنشاء كائنات منه.' },
+      { lec: 1, term: 'Object', ar: 'الكائن / الغرض', desc: 'نسخة مستقلة من الصف تُنشأ بـ new ولها بياناتها الخاصة.' },
+      { lec: 1, term: 'Attributes', ar: 'الواصفات', desc: 'المتغيرات التي تصف خصائص الكائن مثل الاسم والرقم والمعدل.' },
+      { lec: 1, term: 'Method', ar: 'الطريقة / الدالة', desc: 'تابع ينفذ سلوكاً محدداً داخل الصف ويخفي التعقيد.' },
+      { lec: 1, term: 'Constructor', ar: 'الباني', desc: 'تابع بنفس اسم الصف بدون void يهيئ الكائن لحظة إنشائه.' },
+      { lec: 1, term: 'Constructors Overloading', ar: 'التحميل الزائد للبواني', desc: 'وجود أكثر من باني في الصف باختلاف الوسطاء.' },
+      { lec: 1, term: 'Access Modifiers', ar: 'محددات الوصول', desc: 'قواعد الرؤية: public، private، protected.' },
+      { lec: 2, term: 'Property (get / set)', ar: 'الخاصية', desc: 'بوابة عامة آمنة لقراءة وتعديل المتغيرات الخاصة private.' },
+      { lec: 2, term: 'Array of Objects', ar: 'مصفوفة الكائنات', desc: 'مصفوفة تخزّن عدة كائنات من نفس الصف مثل Time[].' },
+      { lec: 3, term: 'Instance Variable', ar: 'المتغير العادي', desc: 'نسخة مستقلة في الذاكرة لكل كائن على حدة.' },
+      { lec: 3, term: 'Static Variable', ar: 'المتغير الساكن', desc: 'نسخة واحدة مشتركة على مستوى الصف بين جميع الكائنات.' },
+      { lec: 3, term: 'Memory Leak', ar: 'تسريب الذاكرة', desc: 'بقاء كائنات ضخمة في الذاكرة طوال عمر التطبيق.' },
+      { lec: 4, term: 'Inheritance', ar: 'الوراثة', desc: 'اشتقاق صف ابن من صف أب لإعادة استخدام الكود وتجنب التكرار.' },
+      { lec: 4, term: 'Is-a Relationship', ar: 'علاقة (هو)', desc: 'شرط الوراثة مثل: Student is a Person.' },
+      { lec: 4, term: 'base Keyword', ar: 'الكلمة base', desc: 'تُستخدم في الابن لاستدعاء باني الأب أو دواله.' },
+      { lec: 4, term: 'virtual / override', ar: 'الدوال الوهمية', desc: 'virtual في الأب و override في الابن لإعادة تعريف السلوك.' }
+    ];
+
+    let store = { done: {}, best: null, xp: 0 };
+    try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s) store = Object.assign(store, s); } catch (e) {}
+    function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
+
+    const appState = { lang: 'ar', page: 'home', lecFilter: 'all' };
+    let l1Objs = [{ id: 254, name: 'asa', avg: 66, kind: 'بوسطاء' }];
+    let l2Arr = [{ h: 12, m: 10, s: 0 }, { h: 13, m: 20, s: 1 }];
+    let l3Counters = [];
+    let qList = [], qIdx = 0, qScore = 0, qMissed = [], qDone = false;
+    let fcIdx = 0;
+
+    function updateDash() {
+      const doneCnt = Object.values(store.done).filter(Boolean).length;
+      const pct = Math.round((doneCnt / LESSONS.length) * 100);
+      document.getElementById('st-mastery').textContent = pct + '%';
+      document.getElementById('st-bar').style.width = pct + '%';
+      document.getElementById('st-done').textContent = `${doneCnt} / ${LESSONS.length}`;
+      document.getElementById('st-xp').textContent = store.xp + ' XP';
+      document.getElementById('st-best').textContent = store.best !== null ? store.best + '%' : '—';
+
+      document.getElementById('dash-units').innerHTML = UNITS.map(u => {
+        const ul = LESSONS.filter(l => l.lec === u.id);
+        const ud = ul.filter(l => store.done[l.id]).length;
+        const up = Math.round((ud / ul.length) * 100);
+        return `
+          <div class="panel panel-navy" style="padding:15px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="pill">${u.tag}</span>
+              <span class="font-code" style="font-size:12px; color:var(--emerald);">${up}%</span>
+            </div>
+            <h3 style="margin:0; font-size:14.5px; color:var(--gold-light);">${u.title}</h3>
+            <div class="font-code" style="font-size:11px; color:var(--text-dim);">${u.en}</div>
+            <p style="margin:0; font-size:12px; color:var(--text-muted); flex:1;">${u.desc}</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:${up}%"></div></div>
+            <div style="display:flex; gap:6px; margin-top:4px;">
+              <button class="btn-primary" style="flex:1; justify-content:center; padding:6px 10px; font-size:11.5px;" onclick="openLecture(${u.id})">شرح</button>
+              <button class="btn-outline" style="flex:1; justify-content:center; padding:6px 10px; font-size:11.5px;" onclick="switchPage('quiz'); startQuiz(${u.id});">اختبار</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function setLecFilter(f) {
+      appState.lecFilter = f;
+      document.querySelectorAll('#lec-filter-bar button').forEach(b => b.classList.toggle('active', String(b.dataset.lf) === String(f)));
+      document.querySelectorAll('[data-lec-nav]').forEach(b => b.classList.toggle('active', String(b.dataset.lecNav) === String(f)));
+      renderLectures();
+    }
+
+    function openLecture(n) { switchPage('lectures'); setLecFilter(n); }
+
+    function renderLectures() {
+      const q = (document.getElementById('lec-search').value || '').trim().toLowerCase();
+      const list = LESSONS.filter(l => (appState.lecFilter === 'all' || l.lec === appState.lecFilter) && (!q || l.title.toLowerCase().includes(q) || l.en.toLowerCase().includes(q) || (l.analogy || '').toLowerCase().includes(q)));
+      document.getElementById('lectures-list').innerHTML = list.map(l => {
+        const ok = !!store.done[l.id];
+        let html = '';
+        if (l.analogy) html += `<div class="analogy-box"><strong>💡 التشبيه الواقعي:</strong> ${l.analogy}</div>`;
+        if (l.points) html += `<ul style="padding-inline-start:20px; margin:10px 0 0; display:flex; flex-direction:column; gap:6px; font-size:13.5px;">${l.points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+        if (l.table) html += `<div class="ref-table-wrap"><table class="ref-table"><thead><tr>${l.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${l.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        if (l.qa) html += `<div class="qa-box">🎯 ${l.qa}</div>`;
+        if (l.code) html += `<div class="code-box"><pre style="margin:0; font-family:inherit;">${l.code}</pre></div>`;
+        return `
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:4px;">
+                  <span class="pill">المحاضرة ${l.lec}</span>
+                  <span class="font-code" style="font-size:11.5px; color:var(--text-dim);">${l.en}</span>
+                </div>
+                <h3 class="panel-title">${l.title}</h3>
+              </div>
+              <button class="btn-outline ${ok ? 'active' : ''}" onclick="toggleDone('${l.id}')">${ok ? '✓ تم الفهم (+20 XP)' : 'تحديد كمفهوم'}</button>
+            </div>
+            ${html}
+          </article>`;
+      }).join('') || `<div class="panel">لا توجد نتائج مطابقة للبحث.</div>`;
+    }
+
+    function toggleDone(id) {
+      store.done[id] = !store.done[id];
+      store.xp = Math.max(0, store.xp + (store.done[id] ? 20 : -20));
+      saveStore(); updateDash(); renderLectures();
+    }
+
+    // Labs
+    function l1Render() {
+      document.getElementById('l1-mem').innerHTML = l1Objs.map((o, i) => `
+        <div class="mem-card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong class="font-code" style="color:var(--gold);">Student obj${i + 1}</strong>
+            <span class="pill ${o.avg >= 60 ? 'pill-emerald' : 'pill-burgundy'}">${o.avg >= 60 ? 'ناجح ✓' : 'راسب ✗'}</span>
+          </div>
+          <div class="mem-line"><span>id</span><span class="font-code">${o.id}</span></div>
+          <div class="mem-line"><span>name</span><span class="font-code">"${o.name}"</span></div>
+          <div class="mem-line"><span>avg</span><span class="font-code">${o.avg}</span></div>
+          <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">الباني: ${o.kind}</div>
+        </div>`).join('');
+    }
+    function l1Add(param) {
+      if (param) l1Objs.push({ id: parseInt(document.getElementById('l1-id').value, 10) || 0, name: document.getElementById('l1-name').value || 'Student', avg: parseFloat(document.getElementById('l1-avg').value) || 0, kind: 'بوسطاء' });
+      else l1Objs.push({ id: 1, name: 'a', avg: 77, kind: 'افتراضي ()' });
+      l1Render();
+    }
+    function l2Test() {
+      const v = parseInt(document.getElementById('l2-hr').value, 10);
+      const ok = !isNaN(v) && v >= 0 && v < 24;
+      const el = document.getElementById('l2-res');
+      el.className = ok ? 'analogy-box' : 'qa-box';
+      el.style.margin = '0';
+      el.innerHTML = ok ? `✅ مقبول في set: القيمة <span class="font-code">${v}</span> صحيحة ← تم حفظ <span class="font-code">hour = ${v}</span>.` : `⛔ مرفوض في set: القيمة <span class="font-code">${isNaN(v) ? '؟' : v}</span> خارج النطاق [0..23] ← تم الحفظ <span class="font-code">hour = 0</span>.`;
+    }
+    function l2RenderArr() {
+      document.getElementById('l2-arr').innerHTML = l2Arr.map((t, i) => `
+        <div class="mem-card">
+          <strong class="font-code" style="color:var(--cyan);">obarray[${i}]</strong>
+          <div class="mem-line" style="margin-top:6px;"><span>print()</span><span class="font-code">${t.h}:${t.m}:${t.s}</span></div>
+          <div class="mem-line"><span>Hour</span><span class="font-code" style="color:var(--emerald);">${t.h}</span></div>
+        </div>`).join('');
+    }
+    function l2Push() {
+      const v = parseInt(document.getElementById('l2-hr').value, 10);
+      l2Arr.push({ h: (!isNaN(v) && v >= 0 && v < 24) ? v : 0, m: Math.floor(Math.random() * 60), s: Math.floor(Math.random() * 60) });
+      l2RenderArr();
+    }
+    function l3RenderTax() {
+      const tax = parseFloat(document.getElementById('l3-tax').value);
+      document.getElementById('l3-tax-lbl').textContent = tax + '%';
+      const prods = [{ n: 'Laptop', p: 1000 }, { n: 'Printer', p: 500 }];
+      document.getElementById('l3-prods').innerHTML = `
+        <div class="mem-card static-mem">
+          <div style="font-size:11px; color:#FCD34D; font-weight:700;">★ ذاكرة الصف (Static — مشترك)</div>
+          <div class="mem-line" style="margin-top:6px;"><span>Product.taxRate</span><span class="font-code" style="color:#FBBF24; font-size:16px;">${tax}%</span></div>
+        </div>` + prods.map((x, i) => `
+        <div class="mem-card">
+          <strong class="font-code" style="color:var(--gold);">p${i + 1}: ${x.n}</strong>
+          <div class="mem-line" style="margin-top:6px;"><span>قبل الضريبة</span><span class="font-code">${x.p}</span></div>
+          <div class="mem-line"><span>بعد الضريبة</span><span class="font-code" style="color:var(--emerald); font-weight:800;">${(x.p + x.p * tax / 100).toFixed(0)}</span></div>
+        </div>`).join('');
+    }
+    function l3RenderCnt() {
+      document.getElementById('l3-cnt-badge').textContent = `Counter.staticCount = ${l3Counters.length}`;
+      document.getElementById('l3-cnts').innerHTML = l3Counters.map(c => `
+        <div class="mem-card">
+          <strong class="font-code" style="color:var(--cyan);">Counter c${c.id}</strong>
+          <div class="mem-line" style="margin-top:4px;"><span>Static (مشترك)</span><span class="font-code" style="color:#FBBF24;">${l3Counters.length}</span></div>
+          <div class="mem-line"><span>Instance (مستقل)</span><span class="font-code" style="color:var(--emerald);">1</span></div>
+        </div>`).join('');
+    }
+    function l4Run(m) {
+      document.getElementById('l4-b1').classList.toggle('active', m === 'inherited');
+      document.getElementById('l4-b2').classList.toggle('active', m === 'override');
+      document.getElementById('l4-out').innerHTML = m === 'inherited'
+        ? `<div class="mem-card"><strong style="color:var(--gold);">ترتيب البواني:</strong><div class="font-code" style="margin-top:6px;">1. Person() → 2. Student()</div></div><div class="mem-card" style="border-color:var(--crimson);"><strong style="color:#FDA4AF;">ناتج obs1.print():</strong><div class="font-code" style="margin-top:6px;">Ahmad 12132 Homs</div><div style="font-size:11.5px; color:#FDA4AF; margin-top:4px;">لم تظهر avrg لأن الدالة من الأب فقط.</div></div>`
+        : `<div class="mem-card"><strong style="color:var(--emerald);">استدعاء : base(7,"abc","damas")</strong><div class="font-code" style="margin-top:6px;">1. Person(...) → 2. average = 88.5</div></div><div class="mem-card" style="border-color:var(--emerald);"><strong style="color:var(--emerald);">ناتج s.print() (override):</strong><div class="font-code" style="margin-top:6px;">7 abc damas<br/>88.5</div></div>`;
+    }
+
+    // Quiz
+    function startQuiz(f, custom = null) {
+      document.querySelectorAll('#q-filter-bar button').forEach(b => b.classList.toggle('active', String(b.dataset.qf) === String(f)));
+      qList = custom || (f === 'all' ? [...QUIZ] : QUIZ.filter(x => x.lec === f));
+      qIdx = 0; qScore = 0; qMissed = []; qDone = false;
+      renderQ();
+    }
+    function renderQ() {
+      const st = document.getElementById('q-stage');
+      if (qIdx >= qList.length) {
+        const pct = Math.round((qScore / qList.length) * 100);
+        if (store.best === null || pct > store.best) { store.best = pct; store.xp += 40; saveStore(); updateDash(); }
+        document.getElementById('q-badge').textContent = 'اكتمل';
+        st.innerHTML = `<div style="text-align:center; padding:18px;"><div class="stat-num" style="font-size:40px; color:${pct >= 70 ? 'var(--emerald)' : 'var(--amber)'};">${pct}%</div><p style="margin:8px 0;">أجبت بشكل صحيح على ${qScore} من ${qList.length}</p><div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">${qMissed.length ? `<button class="btn-primary" onclick="startQuiz('missed', [...qMissed])">إعادة الخاطئة (${qMissed.length})</button>` : ''}<button class="btn-outline" onclick="startQuiz('all')">اختبار جديد</button></div></div>`;
+        return;
+      }
+      const item = qList[qIdx]; qDone = false;
+      document.getElementById('q-badge').textContent = `${qIdx + 1} / ${qList.length}`;
+      st.innerHTML = `<span class="pill" style="margin-bottom:8px;">المحاضرة ${item.lec}</span><h3 style="margin:4px 0 12px; font-size:16.5px;">${item.q}</h3><div style="display:flex; flex-direction:column; gap:8px;" id="q-opts">${item.opts.map((o, i) => `<button class="quiz-opt" onclick="ansQ(${i})"><span class="pill font-code">${String.fromCharCode(65 + i)}</span><span>${o}</span></button>`).join('')}</div><div id="q-fb" style="margin-top:12px;"></div>`;
+    }
+    function ansQ(i) {
+      if (qDone) return; qDone = true;
+      const item = qList[qIdx];
+      document.querySelectorAll('#q-opts .quiz-opt').forEach((b, idx) => { b.disabled = true; if (idx === item.ans) b.classList.add('correct'); else if (idx === i) b.classList.add('wrong'); });
+      const ok = i === item.ans;
+      if (ok) { qScore++; store.xp += 10; saveStore(); updateDash(); } else qMissed.push(item);
+      document.getElementById('q-fb').innerHTML = `<div class="${ok ? 'analogy-box' : 'qa-box'}" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;"><div><strong>${ok ? '✅ صحيح!' : '❌ غير دقيق:'}</strong> ${item.exp}</div><button class="btn-primary" onclick="qIdx++; renderQ();">${qIdx + 1 < qList.length ? 'التالي' : 'النتيجة'}</button></div>`;
+    }
+
+    // Flashcards & Glossary
+    function renderCard() {
+      const g = GLOSSARY[fcIdx];
+      document.getElementById('fc-el').classList.remove('flipped');
+      document.getElementById('fc-cnt').textContent = `${fcIdx + 1} / ${GLOSSARY.length}`;
+      document.getElementById('fc-lec').textContent = `المحاضرة ${g.lec}`;
+      document.getElementById('fc-term').textContent = g.term;
+      document.getElementById('fc-ar').textContent = g.ar;
+      document.getElementById('fc-desc').textContent = g.desc;
+    }
+    function flipCard() { document.getElementById('fc-el').classList.toggle('flipped'); }
+    function nextCard() { fcIdx = (fcIdx + 1) % GLOSSARY.length; renderCard(); }
+    function prevCard() { fcIdx = (fcIdx - 1 + GLOSSARY.length) % GLOSSARY.length; renderCard(); }
+    function renderGlossary() {
+      const q = (document.getElementById('gl-search').value || '').trim().toLowerCase();
+      document.getElementById('gl-grid').innerHTML = GLOSSARY.filter(g => !q || g.term.toLowerCase().includes(q) || g.ar.includes(q) || g.desc.includes(q)).map(g => `
+        <div class="panel panel-navy" style="padding:14px;">
+          <div style="display:flex; justify-content:space-between;"><strong class="font-code" style="color:var(--gold);">${g.term}</strong><span class="pill">م${g.lec}</span></div>
+          <div style="font-weight:700; color:var(--emerald); margin:4px 0;">${g.ar}</div>
+          <div style="font-size:12.5px; color:var(--text-muted);">${g.desc}</div>
+        </div>`).join('');
+    }
+
+    // Shell & Bilingual
+    function renderFooterSocial() {
+      const isAr = appState.lang === 'ar';
+      document.getElementById('footer-social-links').innerHTML = SOCIAL_LINKS.map(s => {
+        const txt = s.cta ? (isAr ? s.labelAr : s.labelEn) : '';
+        return `<a href="${s.url}" target="_blank" rel="noopener noreferrer" title="${s.title}" class="social-link ${s.cta ? 'portfolio-cta' : 'icon-only'}">${s.icon}${txt ? `<span>${txt}</span>` : ''}</a>`;
+      }).join('');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('v11-sidebar').classList.remove('mobile-open');
+      document.getElementById('sb-backdrop').classList.remove('open');
+      document.body.classList.remove('drawer-locked');
+    }
+    function switchPage(pageId) {
+      appState.page = pageId;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.toggle('hidden', el.id !== `page-${pageId}`));
+      document.querySelectorAll('.sb-item[data-page]').forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageId));
+      document.getElementById('acc-btn-1').classList.toggle('active', pageId === 'lectures');
+      const t = I18N[appState.lang];
+      const map = { home: t.navHome, lectures: t.navLectures, labs: t.navLabs, quiz: t.navQuiz, flashcards: t.navCards };
+      document.getElementById('ui-mobile-active-page').textContent = map[pageId] || '';
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function applyLang() {
+      const t = I18N[appState.lang];
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = appState.lang;
+      document.getElementById('btn-lang-toggle').textContent = t.langToggle;
+      document.getElementById('btn-mobile-lang').textContent = t.langToggle;
+      document.getElementById('btn-sb-collapsed-lang').textContent = t.langToggle;
+      document.getElementById('ui-ws-name').textContent = t.wsName;
+      document.getElementById('ui-footer-credit').textContent = t.footerCredit;
+      document.querySelectorAll('[data-i18n]').forEach(el => { if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
+      renderFooterSocial();
+      switchPage(appState.page);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const sb = document.getElementById('v11-sidebar');
+      const bd = document.getElementById('sb-backdrop');
+      document.querySelectorAll('.sb-item[data-page]').forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.page)));
+      const toggleLang = () => { appState.lang = appState.lang === 'ar' ? 'en' : 'ar'; applyLang(); };
+      document.getElementById('btn-lang-toggle').addEventListener('click', toggleLang);
+      document.getElementById('btn-mobile-lang').addEventListener('click', toggleLang);
+      document.getElementById('btn-sb-collapsed-lang').addEventListener('click', toggleLang);
+      document.getElementById('btn-sb-collapse').addEventListener('click', () => { if (window.innerWidth < 1024) closeMobileSidebar(); else sb.classList.toggle('collapsed'); });
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => { sb.classList.add('mobile-open'); bd.classList.add('open'); document.body.classList.add('drawer-locked'); });
+      bd.addEventListener('click', closeMobileSidebar);
+      const accBtn = document.getElementById('acc-btn-1'), accMenu = document.getElementById('acc-menu-1');
+      accBtn.addEventListener('click', () => {
+        if (sb.classList.contains('collapsed') && window.innerWidth >= 1024) { sb.classList.remove('collapsed'); accBtn.classList.add('acc-open'); accMenu.classList.remove('closed'); return; }
+        accBtn.classList.toggle('acc-open'); accMenu.classList.toggle('closed');
+      });
+      window.addEventListener('keydown', e => {
+        if (e.code === 'Space' && appState.page === 'flashcards' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); flipCard(); }
+      });
+
+      updateDash(); renderLectures(); l1Render(); l2RenderArr(); l3RenderTax(); l3RenderCnt(); l4Run('override'); startQuiz('all'); renderCard(); renderGlossary(); applyLang();
+    });
+  </script>
+</body>
+</html>
