@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#cfd6df" />
+  <meta name="description" content="منصة الاتصالات الرقمية التفاعلية — جامعة حمص | المعهد التقاني للحاسوب — تطوير ALTALLA SE" />
+  <title>منصة الاتصالات الرقمية التفاعلية | ALTALLA SE</title>
+
+  <!-- Progressive Web Fonts (Offline-Safe with Local Fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #cfd6df;
+      --liquid-shell-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.10) 44%, rgba(224, 242, 254, 0.14) 76%, rgba(255, 255, 255, 0.28) 100%);
+      --liquid-light-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.22) 48%, rgba(255, 255, 255, 0.38) 100%);
+      --liquid-soft-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.14) 54%, rgba(255, 255, 255, 0.26) 100%);
+      --liquid-dark-bg: linear-gradient(145deg, rgba(18, 24, 36, 0.78) 0%, rgba(10, 14, 22, 0.68) 52%, rgba(24, 34, 48, 0.74) 100%);
+      --liquid-dark-pill: linear-gradient(180deg, rgba(30, 38, 52, 0.90) 0%, rgba(14, 18, 28, 0.84) 55%, rgba(24, 32, 46, 0.88) 100%);
+
+      --rim-top: rgba(255, 255, 255, 0.94);
+      --rim-left: rgba(255, 255, 255, 0.68);
+      --rim-right: rgba(255, 255, 255, 0.30);
+      --rim-bottom: rgba(255, 255, 255, 0.44);
+      --dark-rim-top: rgba(255, 255, 255, 0.48);
+      --dark-rim-left: rgba(255, 255, 255, 0.28);
+      --dark-rim-rest: rgba(255, 255, 255, 0.14);
+
+      --bevel-light:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -2px 8px rgba(255, 255, 255, 0.26),
+        inset 2px 0 6px rgba(186, 230, 253, 0.24),
+        inset -2px 0 6px rgba(224, 231, 255, 0.20);
+      --bevel-dark:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+        inset 0 -2px 10px rgba(103, 232, 249, 0.12),
+        inset 1.5px 0 5px rgba(167, 243, 208, 0.16);
+
+      --text-main: #0f131a;
+      --text-muted: #333c48;
+      --text-light: #525d6b;
+      --tip-bg: rgba(255, 255, 255, 0.48);
+      --tip-border: rgba(255, 255, 255, 0.82);
+      --tip-text: #141b24;
+      --dashed-border: rgba(16, 20, 28, 0.20);
+      --surface-sub: rgba(255, 255, 255, 0.44);
+      --surface-sub-border: rgba(15, 23, 42, 0.10);
+
+      --accent-emerald: #059669;
+      --accent-cyan: #0284c7;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-violet: #7c3aed;
+
+      --scope-bg: #070d17;
+      --scope-grid: rgba(148, 163, 184, 0.14);
+      --scope-axis: rgba(226, 232, 240, 0.34);
+
+      --radius-shell: 36px;
+      --radius-card: 26px;
+      --radius-sm: 18px;
+      --shadow-shell: 0 30px 72px rgba(10, 16, 28, 0.18), 0 4px 14px rgba(10, 16, 28, 0.08);
+      --shadow-card: 0 14px 34px rgba(10, 16, 28, 0.10), 0 2px 6px rgba(10, 16, 28, 0.05);
+      --shadow-dark: 0 20px 44px rgba(4, 8, 16, 0.30), 0 4px 12px rgba(4, 8, 16, 0.16);
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+      --spring-liquid: cubic-bezier(0.34, 1.38, 0.62, 1);
+      --dur-cinematic: 600ms;
+      --dur-sheen: 940ms;
+
+      --font-display: 'Thmanyah Display', 'Thmanyah Serif Display', 'Thmanyah Sans', 'IBM Plex Sans Arabic', Georgia, serif;
+      --font-ar: 'IBM Plex Sans Arabic', 'Thmanyah Sans', 'Segoe UI', Tahoma, -apple-system, sans-serif;
+      --font-en: 'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-code: 'IBM Plex Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @font-face {
+      font-family: 'Thmanyah Display';
+      src: local('Thmanyah Serif Display'), local('ThmanyahSerifDisplay-Bold'), local('Thmanyah Sans Bold'), local('Thmanyah'), local('ثمانية');
+      font-weight: 400 900; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Thmanyah Sans';
+      src: local('Thmanyah Sans'), local('ThmanyahSans-Regular'), local('ThmanyahSans-Bold'), local('Thmanyah'), local('ثمانية');
+      font-weight: 300 800; font-style: normal; font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0; }
+    html, body { width: 100%; max-width: 100%; min-height: 100dvh; font-family: var(--font-ar); background: var(--bg-canvas); color: var(--text-main); overflow-x: clip; scroll-behavior: smooth; }
+    html[dir="rtl"] * { letter-spacing: 0; }
+    html[dir="ltr"] body { font-family: var(--font-en); }
+    body { display: flex; flex-direction: column; position: relative; line-height: 1.65; }
+    body.drawer-locked { overflow: hidden !important; touch-action: none; }
+    body.bg-paused .liquid-blob, body.bg-paused .glass-orb { animation-play-state: paused !important; }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; user-select: none; touch-action: manipulation; }
+    button:active { transform: scale(0.96); }
+    .font-code { font-family: var(--font-code); direction: ltr; unicode-bidi: embed; }
+    .font-en { font-family: var(--font-en); direction: ltr; unicode-bidi: embed; }
+    .hidden { display: none !important; }
+    .greeting, .card-title, .dhikr-verse, .section-h { font-family: var(--font-display); }
+
+    /* Backdrop Art */
+    .backdrop-art {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict;
+      background:
+        radial-gradient(circle at 12% 14%, #ffffff 0%, transparent 42%),
+        radial-gradient(circle at 86% 18%, #b9d7ea 0%, transparent 44%),
+        radial-gradient(circle at 76% 86%, #d9e4f0 0%, transparent 46%),
+        radial-gradient(circle at 18% 84%, #9bb2c9 0%, transparent 46%),
+        linear-gradient(140deg, #e5ecf4 0%, #c5d0dc 50%, #99a7b8 100%);
+    }
+    .backdrop-art::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, 0.055) 1px, transparent 1px); background-size: 46px 46px; mask-image: radial-gradient(circle at center, black 42%, transparent 94%); -webkit-mask-image: radial-gradient(circle at center, black 42%, transparent 94%); }
+    .backdrop-art::after { content: ""; position: absolute; width: 150%; height: 2.5px; top: 46%; left: -25%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), rgba(56, 189, 248, 0.42), rgba(255, 255, 255, 0.78), transparent); transform: rotate(-16deg); }
+
+    .liquid-blob { position: absolute; border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%; will-change: transform; transform: translateZ(0); }
+    .blob-1 { width: 780px; height: 480px; top: -140px; inset-inline-start: -120px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(186, 230, 253, 0.50) 52%, rgba(30, 41, 59, 0.24) 100%); animation: liquidFlow1 24s ease-in-out infinite alternate; }
+    .blob-2 { width: 920px; height: 540px; bottom: -190px; inset-inline-end: -160px; background: linear-gradient(315deg, rgba(15, 23, 42, 0.42) 0%, rgba(148, 163, 184, 0.42) 48%, rgba(255, 255, 255, 0.92) 100%); animation: liquidFlow2 28s ease-in-out infinite alternate; }
+    .blob-3 { width: 480px; height: 480px; top: 10%; inset-inline-end: 13%; border-radius: 50%; background: radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.98) 0%, rgba(186, 230, 253, 0.56) 40%, rgba(51, 65, 85, 0.34) 100%); }
+    .glass-orb { position: absolute; border-radius: 50%; will-change: transform; transform: translateZ(0); animation: orbDrift 22s ease-in-out infinite alternate; }
+    .glass-orb-dark { width: 260px; height: 260px; top: 46%; inset-inline-start: 9%; background: radial-gradient(circle at 28% 24%, #ffffff 0%, #7dd3fc 20%, #1e293b 62%, #070b14 100%); }
+    .glass-orb-pearl { width: 196px; height: 196px; bottom: 11%; inset-inline-end: 33%; background: radial-gradient(circle at 28% 24%, #ffffff 0%, #e0f2fe 36%, #94a3b8 74%, #334155 100%); animation-delay: -8s; }
+    .glass-orbit-ring { position: absolute; width: 580px; height: 580px; top: 20%; left: 50%; transform: translateX(-50%) rotateX(68deg) rotateY(-14deg); border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.65); }
+
+    @keyframes liquidFlow1 { 0% { transform: translate3d(0, 0, 0) rotate(-16deg) scale(1); } 100% { transform: translate3d(28px, 18px, 0) rotate(-8deg) scale(1.04); } }
+    @keyframes liquidFlow2 { 0% { transform: translate3d(0, 0, 0) rotate(-14deg) scale(1); } 100% { transform: translate3d(-24px, -18px, 0) rotate(-7deg) scale(1.03); } }
+    @keyframes orbDrift { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(16px, -22px, 0); } }
+    @keyframes viewFade { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+    .glass-surface { --mx: 50%; --my: 0%; position: relative; overflow: hidden; }
+    .glass-surface::before { content: ""; position: absolute; inset: 0; width: 60%; border-radius: inherit; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.44) 46%, rgba(186, 230, 253, 0.16) 68%, transparent 100%); opacity: 0; transform: translate3d(-145%, 0, 0) skewX(-22deg); pointer-events: none; z-index: 0; }
+    .glass-surface > * { position: relative; z-index: 1; }
+    @media (hover: hover) and (pointer: fine) {
+      .glass-surface::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(250px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.30), rgba(186, 230, 253, 0.09) 42%, transparent 70%); opacity: 0; transition: opacity 0.24s ease; pointer-events: none; z-index: 0; }
+      .glass-surface:hover::after { opacity: 1; }
+    }
+
+    /* Intro */
+    .altalla-intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, rgba(232, 240, 248, 0.72), rgba(164, 178, 194, 0.84)); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); transition: opacity 0.52s var(--ease-cinematic), transform 0.56s var(--ease-cinematic); cursor: pointer; }
+    .altalla-intro.intro-exit { opacity: 0; transform: scale(1.045); pointer-events: none; }
+    .intro-card { position: relative; overflow: hidden; padding: 30px 42px; border-radius: 32px; background: linear-gradient(145deg, rgba(18, 24, 34, 0.82) 0%, rgba(10, 14, 22, 0.70) 100%); border-top: 1.5px solid rgba(255, 255, 255, 0.54); border-left: 1.5px solid rgba(255, 255, 255, 0.30); border-right: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 30px 72px rgba(4, 10, 18, 0.44), var(--bevel-dark); display: flex; flex-direction: column; align-items: center; gap: 14px; color: #ffffff; animation: introBadgeIn 0.52s var(--ease-cinematic) both; }
+    .intro-card::before { content: ""; position: absolute; inset-block: 0; left: 0; width: 55%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.30), transparent); transform: translate3d(-150%, 0, 0) skewX(-22deg); animation: glassSheenSweep 0.85s var(--ease-cinematic) 0.12s both; pointer-events: none; }
+    .intro-emblem { width: 68px; height: 52px; border-radius: 18px; padding: 6px; background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(56, 189, 248, 0.22)); border: 1px solid rgba(167, 243, 208, 0.48); display: grid; place-items: center; }
+    .intro-emblem svg { width: 100%; height: 100%; display: block; }
+    .intro-title { font-family: var(--font-code); font-size: 18px; font-weight: 800; letter-spacing: 0.06em; }
+    .intro-sub { font-size: 13px; color: rgba(255, 255, 255, 0.82); margin-top: -6px; }
+    .intro-bar { width: 170px; height: 3.5px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+    .intro-bar-fill { height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #6ee7b7, #67e8f9, #ffffff); transform-origin: left center; transform: scaleX(0); animation: introProgress 0.72s var(--ease-cinematic) 0.05s forwards; }
+
+    @keyframes introBadgeIn { from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.92); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes introProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes bannerDrop { from { opacity: 0; transform: translate3d(0, -100%, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes shellFocusIn { from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.978); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes sidebarFocusIn { from { opacity: 0; transform: translate3d(24px, 0, 0) scale(0.98); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes glassFocusIn { 0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.952); } 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes glassSheenSweep { 0% { opacity: 0; transform: translate3d(-145%, 0, 0) skewX(-22deg); } 22% { opacity: 1; } 78% { opacity: 0.9; } 100% { opacity: 0; transform: translate3d(245%, 0, 0) skewX(-22deg); } }
+
+    body.intro-active .dhikr-banner { opacity: 0; transform: translate3d(0, -100%, 0); }
+    body.intro-active .app-shell { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.975); }
+    body.intro-active .topbar, body.intro-active .altalla-footer { opacity: 0; transform: translate3d(0, 16px, 0); }
+    @media (min-width: 1024px) { body.intro-active .glass-sidebar { opacity: 0; transform: translate3d(26px, 0, 0) scale(0.98); } }
+    body.app-entering .dhikr-banner { animation: bannerDrop 0.56s var(--ease-cinematic) both; }
+    body.app-entering .app-shell { animation: shellFocusIn 0.64s var(--ease-cinematic) 0.04s both; }
+    @media (min-width: 1024px) { body.app-entering .glass-sidebar { animation: sidebarFocusIn 0.62s var(--ease-cinematic) 0.10s both; } }
+    body.app-entering .topbar { animation: glassFocusIn 0.56s var(--ease-cinematic) 0.16s both; }
+    body.app-entering .altalla-footer { animation: glassFocusIn 0.62s var(--ease-cinematic) 0.36s both; }
+
+    .anim-in { animation: glassFocusIn var(--dur-cinematic) var(--ease-cinematic) var(--stagger, 0ms) both; will-change: transform, opacity; }
+    .glass-surface.anim-in::before { will-change: transform, opacity; animation: glassSheenSweep var(--dur-sheen) var(--ease-cinematic) calc(var(--stagger, 0ms) + 110ms) both; }
+
+    /* Dhikr Banner */
+    .dhikr-banner { position: relative; z-index: 30; width: 100%; background: linear-gradient(90deg, rgba(14, 18, 26, 0.72), rgba(26, 32, 44, 0.60), rgba(14, 18, 26, 0.72)); backdrop-filter: blur(14px) saturate(175%); -webkit-backdrop-filter: blur(14px) saturate(175%); border-bottom: 1px solid rgba(255, 255, 255, 0.34); padding: 7px 12px; text-align: center; }
+    .dhikr-inner { max-width: 1340px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .dhikr-ornament { color: rgba(167, 243, 208, 0.85); font-size: 12px; }
+    .dhikr-verse { font-size: 13px; font-weight: 700; color: #ffffff; }
+
+    /* Shell */
+    .page-frame { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 1380px; margin: 0 auto; padding: 18px 16px 26px; display: flex; flex-direction: column; gap: 18px; }
+    .app-shell { width: 100%; background: var(--liquid-shell-bg); backdrop-filter: blur(18px) saturate(190%) brightness(1.05); -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.05); border-top: 1.5px solid var(--rim-top); border-left: 1.5px solid var(--rim-left); border-right: 1px solid var(--rim-right); border-bottom: 1.5px solid var(--rim-bottom); border-radius: var(--radius-shell); box-shadow: var(--shadow-shell), var(--bevel-light); padding: 20px; display: flex; gap: 22px; min-height: 760px; position: relative; }
+    @media (max-width: 767px) { .page-frame { padding: 10px 8px 18px; } .app-shell { padding: 12px; border-radius: 24px; backdrop-filter: blur(10px) saturate(165%); -webkit-backdrop-filter: blur(10px) saturate(165%); } }
+
+    .altalla-logo-box { width: 44px; height: 32px; border-radius: 11px; background: rgba(14, 18, 26, 0.84); border: 1px solid rgba(255, 255, 255, 0.36); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .altalla-logo-box svg { width: 100%; height: 100%; display: block; }
+
+    /* Sidebar */
+    .sb-backdrop { position: fixed; inset: 0; background: rgba(10, 14, 22, 0.44); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 65; opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+    .sb-backdrop.open { opacity: 1; pointer-events: auto; }
+    @media (min-width: 1024px) { .sb-backdrop { display: none !important; } }
+
+    .glass-sidebar { width: 276px; flex-shrink: 0; align-self: flex-start; position: sticky; top: 16px; min-height: 700px; max-height: calc(100dvh - 32px); background: linear-gradient(148deg, rgba(14, 20, 32, 0.78) 0%, rgba(8, 12, 20, 0.66) 52%, rgba(20, 28, 42, 0.74) 100%); backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%); border-top: 1.5px solid var(--dark-rim-top); border-left: 1.5px solid var(--dark-rim-left); border-right: 1px solid var(--dark-rim-rest); border-bottom: 1.5px solid rgba(255, 255, 255, 0.20); border-radius: 26px; padding: 14px 12px; color: #ffffff; display: flex; flex-direction: column; box-shadow: 0 24px 58px rgba(4, 10, 20, 0.38), var(--bevel-dark); transition: width 0.34s var(--ease-out), transform 0.30s var(--ease-out); z-index: 70; user-select: none; }
+    .glass-sidebar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 36%, transparent 62%, rgba(56, 189, 248, 0.10) 100%); pointer-events: none; z-index: 0; }
+    .glass-sidebar > * { position: relative; z-index: 2; }
+
+    .sb-edge-toggle { display: none; }
+    @media (min-width: 1024px) {
+      .glass-sidebar > .sb-edge-toggle { position: absolute; top: 22px; inset-inline-end: -16px; z-index: 85; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.44); background: linear-gradient(145deg, rgba(22, 32, 48, 0.92), rgba(10, 16, 26, 0.88)); color: #67e8f9; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), 0 0 0 3px rgba(255, 255, 255, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 0.48); transition: transform 0.24s var(--spring-liquid), border-color 0.2s ease, color 0.2s ease; }
+      .sb-edge-toggle:hover { transform: scale(1.12); border-color: rgba(167, 243, 208, 0.85); color: #a7f3d0; }
+      .sb-edge-toggle svg { transition: transform 0.34s var(--spring-liquid); }
+      .glass-sidebar.collapsed .sb-edge-toggle svg { transform: rotate(180deg); }
+      .glass-sidebar.collapsed { width: 72px; padding-inline: 10px; overflow: visible; }
+    }
+    @media (max-width: 1023px) {
+      .glass-sidebar { position: fixed; top: 12px; bottom: 12px; inset-inline-start: 12px; width: 280px; min-height: 0; max-height: none; background: linear-gradient(145deg, rgba(14, 18, 28, 0.92) 0%, rgba(8, 12, 20, 0.88) 100%); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); transform: translate3d(125%, 0, 0); overflow-y: auto; will-change: transform; }
+      .glass-sidebar.mobile-open { transform: translate3d(0, 0, 0) !important; }
+    }
+
+    .sb-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .sb-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #ffffff; min-width: 0; overflow: hidden; }
+    .sb-brand-emblem { width: 40px; height: 40px; border-radius: 14px; flex-shrink: 0; padding: 4px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(145deg, rgba(52, 211, 153, 0.32), rgba(56, 189, 248, 0.22)); border: 1px solid rgba(167, 243, 208, 0.44); }
+    .sb-brand-emblem svg { width: 100%; height: 100%; display: block; }
+    .sb-brand-text { min-width: 0; overflow: hidden; transition: opacity 0.2s var(--ease-out); }
+    .sb-brand-title { font-family: var(--font-code); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+    .sb-brand-sub { font-size: 11px; color: rgba(255, 255, 255, 0.68); white-space: nowrap; }
+    .sb-mob-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.12); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; }
+    @media (min-width: 1024px) { .sb-mob-close { display: none; } }
+
+    .sb-search-wrap { margin-top: 12px; }
+    .sb-search-box { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(2, 8, 18, 0.34); transition: border-color 0.18s ease, background-color 0.18s ease; }
+    .sb-search-box:focus-within { border-color: rgba(103, 232, 249, 0.62); background: rgba(2, 8, 18, 0.48); }
+    .sb-search-ico { color: rgba(255, 255, 255, 0.64); flex-shrink: 0; display: inline-flex; }
+    .sb-search-input { width: 100%; min-width: 0; border: none; background: transparent; color: #ffffff; font-size: 12.5px; outline: none; }
+    .sb-search-input::placeholder { color: rgba(255, 255, 255, 0.48); }
+    .sb-kbd { flex-shrink: 0; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.20); background: rgba(255, 255, 255, 0.12); font-family: var(--font-code); font-size: 10px; font-weight: 600; color: rgba(255, 255, 255, 0.80); direction: ltr; }
+
+    .sb-body { flex: 1; margin-top: 14px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+    .sb-body::-webkit-scrollbar { display: none; }
+    .sb-nav { position: relative; display: flex; flex-direction: column; gap: 4px; }
+    .sb-active-pill { position: absolute; inset-inline: 0; top: 0; height: 42px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.36); border-top-color: rgba(255, 255, 255, 0.62); background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(56, 189, 248, 0.16) 48%, rgba(52, 211, 153, 0.20) 100%); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1.5px 1px rgba(255, 255, 255, 0.56); pointer-events: none; z-index: 0; will-change: transform; transition: transform 0.40s var(--spring-liquid), opacity 0.18s ease; }
+    .sb-divider { height: 1px; background: rgba(255, 255, 255, 0.12); margin: 10px 6px; }
+    .sb-section-head { padding: 4px 12px 4px; font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, 0.48); }
+
+    .sb-item { position: relative; z-index: 1; height: 42px; width: 100%; border: 1px solid transparent; background: transparent; color: rgba(255, 255, 255, 0.78); border-radius: 999px; padding: 0 12px; display: flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 600; text-align: start; transition: background-color 0.18s ease, color 0.18s ease; }
+    .sb-item:hover:not(.active) { background-color: rgba(255, 255, 255, 0.11); color: #ffffff; }
+    .sb-item.active { color: #ffffff; }
+    .sb-ico { width: 18px; height: 18px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.74); transition: color 0.18s ease; }
+    .sb-item.active .sb-ico { color: #a7f3d0; }
+    .sb-item:hover:not(.active) .sb-ico { color: #67e8f9; }
+    .sb-stagger { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; white-space: nowrap; overflow: hidden; opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.20s var(--ease-out) var(--d, 0ms), transform 0.24s var(--ease-out) var(--d, 0ms); }
+    .sb-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sb-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24); color: rgba(255, 255, 255, 0.92); font-family: var(--font-code); }
+    .sb-badge.live { background: rgba(52, 211, 153, 0.24); border-color: rgba(167, 243, 208, 0.44); color: #d1fae5; }
+    .sb-badge.hot { background: rgba(245, 158, 11, 0.26); border-color: rgba(253, 224, 71, 0.45); color: #fef08a; }
+
+    .sb-footer { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-direction: column; gap: 10px; }
+    .sb-cta-btn { height: 40px; width: 100%; border-radius: 999px; border: 1px solid rgba(167, 243, 208, 0.44); border-top-color: rgba(255, 255, 255, 0.62); background: linear-gradient(180deg, rgba(52, 211, 153, 0.36) 0%, rgba(20, 184, 166, 0.26) 52%, rgba(6, 182, 212, 0.36) 100%); color: #ffffff; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 600; transition: transform 0.22s var(--spring-liquid), border-color 0.18s ease; }
+    .sb-cta-btn:hover { border-color: rgba(167, 243, 208, 0.80); transform: translate3d(0, -1px, 0) scale(1.015); }
+    .sb-cta-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sb-cta-arrow { flex-shrink: 0; color: rgba(255, 255, 255, 0.82); transform: rotate(180deg); }
+
+    .sb-profile { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .sb-avatar-wrap { position: relative; width: 36px; height: 36px; flex-shrink: 0; }
+    .sb-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #34d399, #14b8a6, #38bdf8); border: 1.5px solid rgba(255, 255, 255, 0.48); color: #05131c; font-family: var(--font-code); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    .sb-online-dot { position: absolute; inset-inline-end: 0; bottom: 0; width: 10px; height: 10px; border-radius: 50%; background: #34d399; border: 2px solid #0d141d; }
+    .sb-prof-info { min-width: 0; overflow: hidden; }
+    .sb-prof-name { font-size: 12px; font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .sb-prof-role { font-size: 10.5px; color: rgba(255, 255, 255, 0.62); white-space: nowrap; }
+
+    @media (min-width: 1024px) {
+      .glass-sidebar.collapsed .sb-body { overflow: visible; }
+      .glass-sidebar.collapsed .sb-header, .glass-sidebar.collapsed .sb-brand { justify-content: center; gap: 0; padding-inline: 0; }
+      .glass-sidebar.collapsed .sb-brand-text { opacity: 0; width: 0; pointer-events: none; }
+      .glass-sidebar.collapsed .sb-search-box { justify-content: center; padding: 0; background: rgba(255, 255, 255, 0.10); cursor: pointer; }
+      .glass-sidebar.collapsed .sb-search-ico { color: #67e8f9; }
+      .glass-sidebar.collapsed .sb-search-input, .glass-sidebar.collapsed .sb-kbd,
+      .glass-sidebar.collapsed .sb-cta-text, .glass-sidebar.collapsed .sb-cta-arrow,
+      .glass-sidebar.collapsed .sb-prof-info, .glass-sidebar.collapsed .sb-section-head { display: none; }
+      .glass-sidebar.collapsed .sb-item, .glass-sidebar.collapsed .sb-cta-btn, .glass-sidebar.collapsed .sb-profile { justify-content: center; padding-inline: 0; gap: 0; }
+      .glass-sidebar.collapsed .sb-stagger { opacity: 0; max-width: 0; flex: 0; pointer-events: none; transition-delay: 0ms; }
+      .glass-sidebar.collapsed .sb-item::after { content: attr(data-tooltip); position: absolute; inset-inline-start: calc(100% + 14px); top: 50%; transform: translate3d(0, -50%, 0) scale(0.95); background: rgba(10, 16, 26, 0.94); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.14s ease, transform 0.18s var(--spring-liquid); z-index: 95; }
+      .glass-sidebar.collapsed .sb-item:hover::after { opacity: 1; transform: translate3d(0, -50%, 0) scale(1); }
+    }
+
+    /* Main Stage */
+    .main-stage { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn { display: inline-flex; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.46); background: var(--liquid-dark-pill); color: #ffffff; align-items: center; justify-content: center; }
+    @media (min-width: 1024px) { .mobile-menu-btn { display: none; } }
+
+    .greeting { font-size: 22px; font-weight: 800; line-height: 1.3; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.65); }
+    .greeting-sub { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .topbar-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+    .btn-pill-dark { position: relative; overflow: hidden; background: var(--liquid-dark-pill); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.36); border-top-color: rgba(255, 255, 255, 0.64); border-radius: 999px; padding: 9px 18px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 10px 24px rgba(6, 12, 22, 0.22), inset 0 1.5px 1px rgba(255, 255, 255, 0.48); transition: transform 0.24s var(--spring-liquid), border-color 0.2s ease; }
+    .btn-pill-dark:hover { transform: translate3d(0, -1px, 0) scale(1.025); }
+    .btn-pill-outline { background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(255, 255, 255, 0.48) 100%); color: var(--text-main); border: 1px solid rgba(255, 255, 255, 0.84); border-top-color: #ffffff; border-radius: 999px; padding: 8px 16px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 6px 16px rgba(10, 16, 28, 0.08), var(--bevel-light); transition: transform 0.24s var(--spring-liquid), background-color 0.18s ease, color 0.18s ease; }
+    .btn-pill-outline:hover, .btn-pill-outline.active { background: var(--liquid-dark-pill); color: #ffffff; border-color: rgba(167, 243, 208, 0.55); transform: translate3d(0, -1px, 0) scale(1.02); }
+    .icon-circle { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.28) 55%, rgba(255, 255, 255, 0.46) 100%); border: 1px solid rgba(255, 255, 255, 0.88); border-top-color: #ffffff; color: var(--text-main); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(10, 16, 28, 0.09), var(--bevel-light); transition: transform 0.24s var(--spring-liquid), background-color 0.18s ease; }
+    .icon-circle:hover { background-color: rgba(255, 255, 255, 0.84); transform: translate3d(0, -1px, 0) scale(1.06); }
+
+    .theme-toggle-btn { position: relative; overflow: hidden; }
+    .theme-toggle-btn .ico-sun, .theme-toggle-btn .ico-moon { position: absolute; transition: transform 0.38s var(--spring-liquid), opacity 0.24s ease; }
+    .theme-toggle-btn .ico-sun { opacity: 0; transform: rotate(-75deg) scale(0.5); }
+    .theme-toggle-btn .ico-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+    html[data-theme="dark"] .theme-toggle-btn .ico-sun { opacity: 1; transform: rotate(0deg) scale(1); color: #fde68a; }
+    html[data-theme="dark"] .theme-toggle-btn .ico-moon { opacity: 0; transform: rotate(75deg) scale(0.5); }
+
+    /* Views & Grids */
+    .page-view { animation: viewFade 0.28s var(--ease-out) both; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    @media (max-width: 1120px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid-4 { grid-template-columns: 1fr; } }
+
+    .card { border-radius: var(--radius-card); padding: 20px; position: relative; contain: layout style; transition: transform 0.26s var(--spring-liquid); }
+    .card-hover:hover { transform: translate3d(0, -3px, 0); }
+    .card-dark { background: var(--liquid-dark-bg); color: #ffffff; border-top: 1.5px solid var(--dark-rim-top); border-left: 1.5px solid var(--dark-rim-left); border-right: 1px solid var(--dark-rim-rest); border-bottom: 1.5px solid rgba(255, 255, 255, 0.20); box-shadow: var(--shadow-dark), var(--bevel-dark); }
+    .card-white { background: var(--liquid-light-bg); border-top: 1.5px solid var(--rim-top); border-left: 1.5px solid var(--rim-left); border-right: 1px solid var(--rim-right); border-bottom: 1.5px solid var(--rim-bottom); box-shadow: var(--shadow-card), var(--bevel-light); }
+    .card-glass { background: var(--liquid-soft-bg); border-top: 1.5px solid var(--rim-top); border-left: 1.5px solid var(--rim-left); border-right: 1px solid var(--rim-right); border-bottom: 1.5px solid var(--rim-bottom); box-shadow: var(--shadow-card), var(--bevel-light); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 16.5px; font-weight: 800; }
+
+    .pill-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--tip-bg); border: 1px solid var(--tip-border); color: var(--tip-text); width: fit-content; }
+    .pill-tag.emerald { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.38); color: #047857; }
+    .pill-tag.cyan { background: rgba(6, 182, 212, 0.16); border-color: rgba(6, 182, 212, 0.38); color: #0369a1; }
+    .pill-tag.amber { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.42); color: #b45309; }
+    .pill-tag.rose { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.40); color: #be123c; }
+    .card-dark .pill-tag { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #e2e8f0; }
+    .card-dark .pill-tag.emerald { background: rgba(52, 211, 153, 0.22); border-color: rgba(110, 231, 183, 0.45); color: #a7f3d0; }
+    .card-dark .pill-tag.amber { background: rgba(251, 191, 36, 0.22); border-color: rgba(253, 224, 71, 0.45); color: #fde68a; }
+    .card-dark .pill-tag.rose { background: rgba(251, 113, 133, 0.24); border-color: rgba(253, 164, 175, 0.45); color: #fecdd3; }
+
+    /* Stat & Progress */
+    .stat-num { font-family: var(--font-code); font-size: 28px; font-weight: 700; line-height: 1.15; }
+    .stat-lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+    .card-dark .stat-lbl { color: rgba(226, 232, 240, 0.72); }
+    .prog-track { width: 100%; height: 9px; border-radius: 99px; background: rgba(15, 23, 42, 0.12); overflow: hidden; margin-top: 10px; }
+    .card-dark .prog-track { background: rgba(255, 255, 255, 0.14); }
+    .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10b981, #06b6d4); transition: width 0.5s var(--ease-out); }
+
+    /* Tabs & Pills */
+    .tab-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mode-pills { display: flex; gap: 6px; flex-wrap: wrap; padding: 5px; border-radius: 999px; background: var(--surface-sub); border: 1px solid var(--surface-sub-border); width: fit-content; max-width: 100%; }
+    .mode-pill { border: none; background: transparent; color: var(--text-muted); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; transition: all 0.2s ease; }
+    .mode-pill.active { background: var(--liquid-dark-pill); color: #ffffff; box-shadow: 0 4px 12px rgba(6, 12, 22, 0.22); }
+
+    /* Content Boxes */
+    .sub-box { background: var(--surface-sub); border: 1px solid var(--surface-sub-border); border-radius: 18px; padding: 14px 16px; }
+    .analogy-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(6, 182, 212, 0.09)); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 18px; padding: 14px 16px; }
+    .warn-box { background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(244, 63, 94, 0.08)); border: 1px solid rgba(245, 158, 11, 0.34); border-radius: 18px; padding: 13px 16px; font-size: 13px; }
+    .formula-bar { font-family: var(--font-code); direction: ltr; text-align: center; padding: 10px 14px; border-radius: 14px; background: rgba(7, 13, 23, 0.88); color: #67e8f9; font-size: 13.5px; font-weight: 600; border: 1px solid rgba(103, 232, 249, 0.28); }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--surface-sub-border); }
+    .glass-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface-sub); }
+    .glass-table th, .glass-table td { padding: 11px 14px; text-align: right; border-bottom: 1px solid var(--surface-sub-border); vertical-align: top; }
+    .glass-table th { background: rgba(15, 23, 42, 0.08); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+    .glass-table tr:last-child td { border-bottom: none; }
+
+    /* Oscilloscope / Canvas */
+    .scope-wrap { background: var(--scope-bg); border-radius: 20px; padding: 14px; border: 1px solid rgba(103, 232, 249, 0.24); box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.65); }
+    .scope-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; color: #e2e8f0; font-size: 12.5px; }
+    .scope-canvas { width: 100%; display: block; border-radius: 12px; background: #050a12; }
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+    .ctrl-item { background: var(--surface-sub); border: 1px solid var(--surface-sub-border); border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; }
+    .ctrl-val { font-family: var(--font-code); font-size: 12px; color: var(--accent-cyan); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: #06b6d4; cursor: pointer; }
+
+    /* Interactive Block Diagram SVG */
+    .block-svg-wrap { background: var(--scope-bg); border-radius: 20px; padding: 14px; border: 1px solid rgba(167, 243, 208, 0.26); overflow-x: auto; }
+    .bd-node { cursor: pointer; transition: filter 0.2s ease, transform 0.2s ease; }
+    .bd-node:hover { filter: drop-shadow(0 0 10px rgba(103, 232, 249, 0.75)); }
+    .bd-node.selected rect, .bd-node.selected circle, .bd-node.selected polygon { stroke: #34d399 !important; stroke-width: 3 !important; fill: rgba(16, 185, 129, 0.22) !important; }
+
+    /* Quiz */
+    .q-option { width: 100%; text-align: right; padding: 13px 16px; border-radius: 16px; border: 1.5px solid var(--surface-sub-border); background: var(--surface-sub); color: var(--text-main); font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: all 0.2s var(--spring-liquid); }
+    .q-option:hover:not(:disabled) { border-color: rgba(6, 182, 212, 0.55); transform: translate3d(-2px, 0, 0); }
+    .q-option.correct { background: rgba(16, 185, 129, 0.18) !important; border-color: #10b981 !important; color: #065f46; }
+    .q-option.wrong { background: rgba(244, 63, 94, 0.16) !important; border-color: #f43f5e !important; color: #9f1239; }
+    .q-badge-ltr { width: 28px; height: 28px; border-radius: 50%; background: rgba(15, 23, 42, 0.10); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0; }
+    .q-option.correct .q-badge-ltr { background: #10b981; color: #ffffff; }
+    .q-option.wrong .q-badge-ltr { background: #f43f5e; color: #ffffff; }
+
+    /* Flashcards */
+    .flash-scene { perspective: 1200px; width: 100%; max-width: 620px; margin: 0 auto; height: 260px; cursor: pointer; }
+    .flash-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.58s var(--spring-liquid); }
+    .flash-card.flipped { transform: rotateY(180deg); }
+    .flash-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; }
+    .flash-front { background: var(--liquid-dark-bg); color: #ffffff; border: 1.5px solid var(--dark-rim-top); box-shadow: var(--shadow-dark), var(--bevel-dark); }
+    .flash-back { background: var(--liquid-light-bg); color: var(--text-main); border: 1.5px solid var(--rim-top); box-shadow: var(--shadow-card), var(--bevel-light); transform: rotateY(180deg); }
+
+    /* Footer */
+    .altalla-footer { background: var(--liquid-dark-bg); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); color: #f0f2f5; border-radius: 28px; border-top: 1.5px solid var(--dark-rim-top); border-left: 1.5px solid var(--dark-rim-left); border-right: 1px solid var(--dark-rim-rest); border-bottom: 1.5px solid rgba(255, 255, 255, 0.20); padding: 18px 24px; box-shadow: var(--shadow-dark), var(--bevel-dark); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-divider { width: 2px; height: 32px; border-radius: 99px; background: linear-gradient(to bottom, #ffffff, rgba(255,255,255,0.22)); }
+    .sig-badge { display: inline-block; padding: 4px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.34); color: #ffffff; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; }
+    .social-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .social-link { height: 36px; padding: 0 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.26); color: #f4f5f6; text-decoration: none; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.22s var(--spring-liquid), background-color 0.18s ease, color 0.18s ease; }
+    .social-link.icon-only { width: 36px; padding: 0; }
+    .social-link.cta { background: rgba(255, 255, 255, 0.90); color: #0f131a; border-color: #ffffff; }
+    .social-link:hover { transform: translate3d(0, -2px, 0) scale(1.04); background: #ffffff; color: #0f131a; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translate3d(-50%, 20px, 0); background: var(--liquid-dark-pill); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.40); color: #ffffff; padding: 10px 22px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: transform 0.26s var(--spring-liquid), opacity 0.22s ease; z-index: 200; }
+    .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
+
+    /* Dark Theme */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #05080f;
+      --liquid-shell-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.095) 0%, rgba(10, 15, 24, 0.46) 48%, rgba(56, 189, 248, 0.06) 78%, rgba(255, 255, 255, 0.065) 100%);
+      --liquid-light-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(103, 232, 249, 0.06) 100%);
+      --liquid-soft-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.05) 100%);
+      --liquid-dark-bg: linear-gradient(145deg, rgba(8, 12, 20, 0.84) 0%, rgba(4, 7, 14, 0.72) 52%, rgba(16, 24, 36, 0.78) 100%);
+      --liquid-dark-pill: linear-gradient(180deg, rgba(52, 211, 153, 0.36) 0%, rgba(6, 182, 212, 0.28) 55%, rgba(16, 185, 129, 0.34) 100%);
+      --rim-top: rgba(255, 255, 255, 0.34); --rim-left: rgba(255, 255, 255, 0.20); --rim-right: rgba(255, 255, 255, 0.09); --rim-bottom: rgba(103, 232, 249, 0.20);
+      --dark-rim-top: rgba(167, 243, 208, 0.34); --dark-rim-left: rgba(103, 232, 249, 0.22); --dark-rim-rest: rgba(255, 255, 255, 0.11);
+      --bevel-light: inset 0 1.5px 1px rgba(255, 255, 255, 0.34), inset 0 -2px 8px rgba(103, 232, 249, 0.10), inset 1.5px 0 5px rgba(167, 243, 208, 0.12);
+      --bevel-dark: inset 0 1.5px 1px rgba(255, 255, 255, 0.30), inset 0 -2px 10px rgba(56, 189, 248, 0.14), inset 1.5px 0 5px rgba(110, 231, 183, 0.16);
+      --text-main: #f3f7fc; --text-muted: rgba(226, 232, 240, 0.76); --text-light: rgba(203, 213, 225, 0.58);
+      --tip-bg: rgba(255, 255, 255, 0.09); --tip-border: rgba(255, 255, 255, 0.20); --tip-text: #e2e8f0; --dashed-border: rgba(255, 255, 255, 0.20);
+      --surface-sub: rgba(255, 255, 255, 0.055); --surface-sub-border: rgba(255, 255, 255, 0.12);
+      --shadow-shell: 0 34px 80px rgba(0, 0, 0, 0.62); --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.40); --shadow-dark: 0 22px 48px rgba(0, 0, 0, 0.56);
+    }
+    html[data-theme="dark"] .backdrop-art { background: radial-gradient(circle at 14% 16%, rgba(16, 185, 129, 0.28) 0%, transparent 44%), radial-gradient(circle at 86% 20%, rgba(6, 182, 212, 0.26) 0%, transparent 46%), radial-gradient(circle at 74% 84%, rgba(56, 189, 248, 0.20) 0%, transparent 48%), linear-gradient(145deg, #03060c 0%, #09101c 52%, #040811 100%); }
+    html[data-theme="dark"] .backdrop-art::before { background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px); }
+    html[data-theme="dark"] .blob-1 { background: linear-gradient(135deg, rgba(110, 231, 183, 0.24) 0%, rgba(30, 41, 59, 0.36) 55%, rgba(8, 12, 20, 0.18) 100%); }
+    html[data-theme="dark"] .blob-2 { background: linear-gradient(315deg, rgba(34, 211, 238, 0.22) 0%, rgba(20, 28, 42, 0.42) 55%, rgba(255, 255, 255, 0.08) 100%); }
+    html[data-theme="dark"] .blob-3 { background: radial-gradient(circle at 28% 26%, rgba(167, 243, 208, 0.26) 0%, rgba(30, 41, 59, 0.42) 48%, rgba(6, 10, 18, 0.56) 100%); }
+    html[data-theme="dark"] .glass-orb-dark { background: radial-gradient(circle at 28% 24%, #a7f3d0 0%, #0d9488 26%, #0c1d2e 66%, #030712 100%); opacity: 0.84; }
+    html[data-theme="dark"] .glass-orb-pearl { background: radial-gradient(circle at 28% 24%, #e0f2fe 0%, #38bdf8 30%, #1e3a5f 70%, #050b14 100%); opacity: 0.78; }
+    html[data-theme="dark"] .altalla-intro { background: radial-gradient(circle at 50% 42%, rgba(12, 18, 28, 0.86), rgba(4, 7, 12, 0.94)); }
+    html[data-theme="dark"] .greeting { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
+    html[data-theme="dark"] .btn-pill-outline, html[data-theme="dark"] .icon-circle { background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.10) 100%); border-color: rgba(255, 255, 255, 0.24); border-top-color: rgba(255, 255, 255, 0.40); color: #f3f7fc; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30), var(--bevel-light); }
+    html[data-theme="dark"] .btn-pill-outline:hover, html[data-theme="dark"] .btn-pill-outline.active, html[data-theme="dark"] .icon-circle:hover { background: rgba(52, 211, 153, 0.22); border-color: rgba(110, 231, 183, 0.58); color: #ffffff; }
+    html[data-theme="dark"] .pill-tag.emerald { color: #6ee7b7; }
+    html[data-theme="dark"] .pill-tag.cyan { color: #67e8f9; }
+    html[data-theme="dark"] .pill-tag.amber { color: #fcd34d; }
+    html[data-theme="dark"] .pill-tag.rose { color: #fda4af; }
+    html[data-theme="dark"] .q-option.correct { color: #a7f3d0; }
+    html[data-theme="dark"] .q-option.wrong { color: #fecdd3; }
+    html[data-theme="dark"] .glass-table th { background: rgba(255, 255, 255, 0.08); }
+
+    /* Adaptive Lite Mode — Weak Devices Only */
+    html[data-perf="lite"] {
+      --dur-cinematic: 320ms;
+      --bevel-light: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+      --bevel-dark: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      --shadow-shell: 0 16px 36px rgba(10, 16, 28, 0.14);
+      --shadow-card: 0 8px 18px rgba(10, 16, 28, 0.08);
+      --shadow-dark: 0 12px 24px rgba(4, 8, 16, 0.24);
+    }
+    html[data-perf="lite"] .liquid-blob, html[data-perf="lite"] .glass-orb { animation: none !important; will-change: auto !important; }
+    html[data-perf="lite"] .app-shell { backdrop-filter: blur(8px) saturate(135%); -webkit-backdrop-filter: blur(8px) saturate(135%); }
+    html[data-perf="lite"] .glass-sidebar { backdrop-filter: blur(10px) saturate(135%); -webkit-backdrop-filter: blur(10px) saturate(135%); }
+    html[data-perf="lite"] .dhikr-banner, html[data-perf="lite"] .altalla-footer, html[data-perf="lite"] .toast { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    html[data-perf="lite"] .glass-surface::before, html[data-perf="lite"] .glass-surface::after, html[data-perf="lite"] .intro-card::before { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .altalla-intro { display: none !important; }
+      body.intro-active .dhikr-banner, body.intro-active .app-shell, body.intro-active .glass-sidebar, body.intro-active .topbar, body.intro-active .altalla-footer { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+
+  <!-- Pre-Paint Theme + Weak-Device Auto-Detector -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        if (localStorage.getItem('altalla_comms_theme') === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#05080f');
+        }
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        var saveData = !!(conn && conn.saveData);
+        var mem = typeof navigator.deviceMemory === 'number' ? navigator.deviceMemory : null;
+        var cores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : null;
+        var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var reduceTrans = !!(window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches);
+        var cachedLite = sessionStorage.getItem('altalla_perf_lite') === '1';
+        if (cachedLite || saveData || reduceMotion || reduceTrans ||
+            (mem !== null && mem <= 2) || (cores !== null && cores <= 2) ||
+            (mem !== null && mem <= 4 && cores !== null && cores <= 4) ||
+            (coarse && ((mem !== null && mem <= 4) || (cores !== null && cores <= 4)))) {
+          root.setAttribute('data-perf', 'lite');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="intro-active">
+  <!-- Frosted Liquid Intro -->
+  <div id="altalla-intro" class="altalla-intro" role="status" aria-label="Loading ALTALLA SE">
+    <div class="intro-card">
+      <div class="intro-emblem">
+        <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#A7F3D0"/>
+          <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#A5F3FC"/>
+          <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#FFFFFF"/>
+          <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#CBD5E1"/>
+        </svg>
+      </div>
+      <div class="intro-title" dir="ltr">&lt;/ALTALLA SE&gt;</div>
+      <div class="intro-sub">منصة الاتصالات الرقمية العملي — جامعة حمص</div>
+      <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Fluid Backdrop -->
+  <div class="backdrop-art" aria-hidden="true">
+    <div class="liquid-blob blob-1"></div>
+    <div class="liquid-blob blob-2"></div>
+    <div class="liquid-blob blob-3"></div>
+    <div class="glass-orb glass-orb-dark"></div>
+    <div class="glass-orb glass-orb-pearl"></div>
+    <div class="glass-orbit-ring"></div>
+  </div>
+
+  <!-- Dhikr Banner -->
+  <div class="dhikr-banner" role="region" aria-label="ذكر وتسبيح">
+    <div class="dhikr-inner">
+      <span class="dhikr-ornament">۞</span>
+      <span class="dhikr-verse">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</span>
+      <span class="dhikr-ornament">۞</span>
+    </div>
+  </div>
+
+  <div class="page-frame">
+    <div class="app-shell">
+      <div id="sb-backdrop" class="sb-backdrop"></div>
+
+      <!-- Aurora Liquid Glass Sidebar -->
+      <aside id="glass-sidebar" class="glass-sidebar" aria-label="التنقل الرئيسي">
+        <button id="btn-sb-collapse" type="button" class="sb-edge-toggle" aria-label="طي أو توسيع القائمة" title="طي / توسيع القائمة (Ctrl+B)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <div class="sb-header">
+          <a href="https://ahmadaltalla.github.io/" target="_blank" rel="noopener noreferrer" class="sb-brand">
+            <span class="sb-brand-emblem">
+              <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ALTALLA SE Logo">
+                <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#A7F3D0"/>
+                <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#A5F3FC"/>
+                <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#FFFFFF"/>
+                <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#CBD5E1"/>
+              </svg>
+            </span>
+            <div class="sb-brand-text">
+              <div class="sb-brand-title" dir="ltr">&lt;/ALTALLA SE&gt;</div>
+              <div class="sb-brand-sub">اتصالات رقمية عملي</div>
+            </div>
+          </a>
+          <button id="btn-sb-mob-close" type="button" class="sb-mob-close" aria-label="إغلاق القائمة">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="sb-search-wrap">
+          <div class="sb-search-box" id="sb-search-box">
+            <span class="sb-search-ico" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input id="sb-search-input" class="sb-search-input" type="text" placeholder="ابحث في الأقسام..." />
+            <kbd class="sb-kbd">⌘K</kbd>
+          </div>
+        </div>
+
+        <div class="sb-body">
+          <nav class="sb-nav" id="sb-nav-list">
+            <div class="sb-active-pill" id="sb-active-pill"></div>
+
+            <button type="button" data-page="overview" data-tooltip="لوحة التحكم" data-search="الرئيسية لوحة التحكم overview" class="sb-item active">
+              <span class="sb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+              <span class="sb-stagger" style="--d:25ms"><span class="sb-label">لوحة التحكم</span></span>
+            </button>
+
+            <button type="button" data-page="curriculum" data-tooltip="شرح المنهاج الداخل" data-search="المنهاج شرح ص2 ص3 ص4 ص5 ص6 ص7 ص11 ص16 ص20 مرشحات am pam" class="sb-item">
+              <span class="sb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+              <span class="sb-stagger" style="--d:50ms"><span class="sb-label">شرح المنهاج الداخل</span><span class="sb-badge">5 وحدات</span></span>
+            </button>
+
+            <button type="button" data-page="simulators" data-tooltip="مختبر المحاكيات" data-search="محاكي راسم اشارة am مرشحات lpf hpf bpf bsf pam نايكوست aliasing" class="sb-item">
+              <span class="sb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l3-9 4 18 3-9h7"/></svg></span>
+              <span class="sb-stagger" style="--d:75ms"><span class="sb-label">مختبر المحاكيات</span><span class="sb-badge live">3 حيّة</span></span>
+            </button>
+
+            <div class="sb-divider"></div>
+            <div class="sb-section-head">تركيز الامتحان (الصورتين)</div>
+
+            <button type="button" data-page="pwm-ppm" data-tooltip="مخطط ورسم PWM & PPM" data-search="pwm ppm ptm مخطط صندوقي راسم اشارات s/h adder comparator monostable صورة 1" class="sb-item">
+              <span class="sb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="15" y="4" width="6" height="6" rx="1"/><rect x="9" y="14" width="6" height="6" rx="1"/><path d="M9 7h6M12 10v4"/></svg></span>
+              <span class="sb-stagger" style="--d:100ms"><span class="sb-label">مختبر PWM و PPM</span><span class="sb-badge hot">صورة 1</span></span>
+            </button>
+
+            <button type="button" data-page="exam-guide" data-tooltip="نموذج الامتحان والعملي" data-search="نموذج امتحان عملي لوح توصيل دارة am fm pam pcm pwm صورة 2" class="sb-item">
+              <span class="sb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <span class="sb-stagger" style="--d:125ms"><span class="sb-label">نموذج الامتحان والعملي</span><span class="sb-badge hot">صورة 2</span></span>
+            </button>
+
+            <div class="sb-divider"></div>
+            <div class="sb-section-head">التدريب والاختبار</div>
+
+            <button type="button" data-page="quiz" data-tooltip="بنك الأتمتة (50 سؤال)" data-search="اتمتة اسئلة بنك اختبار mcq تعليل" class="sb-item">
+              <span class="sb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+              <span class="sb-stagger" style="--d:150ms"><span class="sb-label">بنك الأتمتة الشامل</span><span class="sb-badge live">50</span></span>
+            </button>
+
+            <button type="button" data-page="flashcards" data-tooltip="بطاقات المراجعة السريعة" data-search="بطاقات فلاش كارد حفظ مصطلحات flashcards" class="sb-item">
+              <span class="sb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+              <span class="sb-stagger" style="--d:175ms"><span class="sb-label">بطاقات الحفظ السريع</span><span class="sb-badge">24</span></span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sb-footer">
+          <button type="button" class="sb-cta-btn" onclick="switchPage('quiz')">
+            <span class="sb-cta-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span class="sb-cta-text">ابدأ اختبار الأتمتة الآن</span>
+            </span>
+            <svg class="sb-cta-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <div class="sb-profile">
+            <div class="sb-avatar-wrap">
+              <div class="sb-avatar" dir="ltr">SE</div>
+              <span class="sb-online-dot" aria-hidden="true"></span>
+            </div>
+            <div class="sb-prof-info">
+              <div class="sb-prof-name">أحمد التلا</div>
+              <div class="sb-prof-role" dir="ltr">&lt;/ALTALLA SE&gt;</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Stage -->
+      <main class="main-stage">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="btn-mobile-menu" type="button" class="mobile-menu-btn" aria-label="القائمة">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <h1 class="greeting" id="stage-title">منصة الاتصالات الرقمية العملي</h1>
+              <div class="greeting-sub">جامعة حمص — المعهد التقاني للحاسوب | السنة الثانية | المنهاج الداخل + محاكيات + بنك الأتمتة</div>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="btn-pill-outline" onclick="switchPage('pwm-ppm')">🎯 مخطط PWM/PPM</button>
+            <button type="button" class="btn-pill-dark" onclick="switchPage('exam-guide')">📋 نموذج الامتحان</button>
+            <button id="btn-theme-toggle" type="button" class="icon-circle theme-toggle-btn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">
+              <svg class="ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+        <section id="page-overview" class="page-view">
+          <div class="grid-4">
+            <div class="card card-dark glass-surface card-hover">
+              <span class="pill-tag emerald">تقدمك في المنهاج</span>
+              <div class="stat-num" id="stat-mastery" style="margin-top:10px;">0%</div>
+              <div class="stat-lbl">الوحدات المكتملة (<span id="stat-units-done">0</span>/5)</div>
+              <div class="prog-track"><div class="prog-fill" id="bar-mastery" style="width:0%"></div></div>
+            </div>
+            <div class="card card-white glass-surface card-hover">
+              <span class="pill-tag cyan">بنك الأتمتة</span>
+              <div class="stat-num" id="stat-quiz-best" style="margin-top:10px;">0/50</div>
+              <div class="stat-lbl">أعلى نتيجة حققتها في الأتمتة</div>
+              <div class="prog-track"><div class="prog-fill" id="bar-quiz" style="width:0%"></div></div>
+            </div>
+            <div class="card card-glass glass-surface card-hover">
+              <span class="pill-tag amber">المحاكيات الحيّة</span>
+              <div class="stat-num" style="margin-top:10px;">4</div>
+              <div class="stat-lbl">AM + المرشحات + PAM/نايكوست + PWM/PPM</div>
+            </div>
+            <div class="card card-white glass-surface card-hover">
+              <span class="pill-tag rose">المحذوفات المستبعدة</span>
+              <div class="stat-num" style="margin-top:10px;">100%</div>
+              <div class="stat-lbl">المنهاج مصفّى بدقة حسب التحديد</div>
+            </div>
+          </div>
+
+          <!-- Exam Model Quick Blueprint (From Image 2) -->
+          <div class="card card-dark glass-surface">
+            <div class="card-head">
+              <div>
+                <span class="pill-tag amber">خريطة نموذج الامتحان العملي (من صورة اللوح)</span>
+                <h2 class="card-title" style="margin-top:6px;">ثلاثة محاور تضمن العلامة الكاملة</h2>
+              </div>
+              <button type="button" class="btn-pill-dark" onclick="switchPage('exam-guide')">افتح الدليل الكامل ←</button>
+            </div>
+            <div class="grid-3">
+              <div class="sub-box" style="background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.14);">
+                <div style="font-weight:800; color:#6ee7b7; margin-bottom:6px;">1) اختر الإجابة الصحيحة (أتمتة)</div>
+                <p style="font-size:12.5px; color:rgba(255,255,255,0.84);">اسم دارة التعديل + اسم دارة فك التعديل + التعريف لكل نمط (<span class="font-code">AM, FM, PAM [S & S/H]</span>) + تعريف <span class="font-code">PWM</span> و <span class="font-code">PCM</span> + العبارات المحددة على النوطة.</p>
+              </div>
+              <div class="sub-box" style="background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.14);">
+                <div style="font-weight:800; color:#67e8f9; margin-bottom:6px;">2) الرسم النظري (PWM و PPM)</div>
+                <p style="font-size:12.5px; color:rgba(255,255,255,0.84);">رسم المخطط الصندوقي لتعديل <span class="font-code">PWM / PPM</span> من النوطة النظري + رسم الإشارات الخمس: المعلومات <span class="font-code">M</span>، الحامل <span class="font-code">C</span>، خرج <span class="font-code">S/H</span>، خرج المقارن، وخرج وحيد الاهتزاز.</p>
+              </div>
+              <div class="sub-box" style="background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.14);">
+                <div style="font-weight:800; color:#fde68a; margin-bottom:6px;">3) التطبيق العملي على اللوحة</div>
+                <p style="font-size:12.5px; color:rgba(255,255,255,0.84);">توصيل دارة + رسم الإشارة (تعديل وفك تعديل) على لوحة التجارب لـ: <span class="font-code">AM</span>، <span class="font-code">FM</span>، و <span class="font-code">PAM</span> بنوعيه (<span class="font-code">Samples</span> و <span class="font-code">Sample/Hold</span>).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multiple Ways to Understand -->
+          <div class="card card-white glass-surface">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">أربع طرق ذكية لفهم المادة وحفظها بسرعة</h2>
+                <div style="font-size:12.5px; color:var(--text-muted);">اختر الطريقة التي تناسب أسلوب دراستك أو تنقّل بينها</div>
+              </div>
+            </div>
+            <div class="grid-4">
+              <button type="button" class="sub-box card-hover" style="text-align:right; border:1px solid var(--surface-sub-border);" onclick="switchPage('curriculum')">
+                <div style="font-size:22px; margin-bottom:6px;">💡</div>
+                <div style="font-weight:800; font-size:14px;">1. الشرح + التشبيه الواقعي</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">كل فقرة مشروحة بمثال من الحياة اليومية بجانب النص الحرفي للنوطة.</div>
+              </button>
+              <button type="button" class="sub-box card-hover" style="text-align:right; border:1px solid var(--surface-sub-border);" onclick="switchPage('simulators')">
+                <div style="font-size:22px; margin-bottom:6px;">📈</div>
+                <div style="font-weight:800; font-size:14px;">2. المحاكاة الحيّة بالراسم</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">غيّر التردد وعامل التعديل وشاهد الأمواج والأطياف تتحرك أمامك.</div>
+              </button>
+              <button type="button" class="sub-box card-hover" style="text-align:right; border:1px solid var(--surface-sub-border);" onclick="switchPage('pwm-ppm')">
+                <div style="font-size:22px; margin-bottom:6px;">✏️</div>
+                <div style="font-weight:800; font-size:14px;">3. تدريب الرسم خطوة بخطوة</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">محاكي تفاعلي لمخطط PWM/PPM ورسم الإشارات الخمس المتزامنة.</div>
+              </button>
+              <button type="button" class="sub-box card-hover" style="text-align:right; border:1px solid var(--surface-sub-border);" onclick="switchPage('flashcards')">
+                <div style="font-size:22px; margin-bottom:6px;">🃏</div>
+                <div style="font-weight:800; font-size:14px;">4. بطاقات الحفظ + الأتمتة</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">24 بطاقة قلب ثلاثية الأبعاد + 50 سؤال أتمتة مع تعليل فوري.</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Excluded Notice -->
+          <div class="warn-box">
+            <strong>📌 تنبيه حدود المنهاج الداخل:</strong> تم تضمين الصفحات المطلوبة فقط (ص2، ص3، ص4، المطلوب من ص5/21، ص6، ص7، مصطلحات ص11، أسماء المرشحات ص9–10، المخطط الصندوقي لـ PWM/PPM من النظري، ص16–20) واستبعاد المحذوفات: <em>هزاز/حساس معدل الضرب، المعدل المتوازن (من ص5)، التوافقيات، كاشف الطور، كاشف الضرب، والمخططات الصندوقية لمرسل ومستقبل AM و FM</em>.
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 2: CURRICULUM ==================== -->
+        <section id="page-curriculum" class="page-view hidden">
+          <div class="card card-glass glass-surface">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">شرح المنهاج الداخل — طرق متعددة للفهم</h2>
+                <div style="font-size:12.5px; color:var(--text-muted);">اختر الوحدة، ثم بدّل بين أسلوب العرض (شرح مبسط + تشبيه / النص الامتحاني الحرفي / جداول المقارنة)</div>
+              </div>
+            </div>
+            <div class="tab-row" id="unit-tabs"></div>
+          </div>
+          <div id="unit-content-host"></div>
+        </section>
+
+        <!-- ==================== PAGE 3: SIMULATORS ==================== -->
+        <section id="page-simulators" class="page-view hidden">
+          <div class="card card-glass glass-surface">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">مختبر المحاكيات التفاعلي (راسم الإشارة ومحلل الطيف)</h2>
+                <div style="font-size:12.5px; color:var(--text-muted);">جرّب بنفسك كيف تتغير الإشارات عملياً لترسيخ المفاهيم والقوانين</div>
+              </div>
+              <div class="mode-pills" id="sim-selector">
+                <button type="button" class="mode-pill active" data-sim="am">1. محاكي AM والطيف</button>
+                <button type="button" class="mode-pill" data-sim="filters">2. محاكي المرشحات (4)</button>
+                <button type="button" class="mode-pill" data-sim="pam">3. محاكي PAM ونايكوست</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIM 1: AM -->
+          <div id="sim-panel-am" class="card card-white glass-surface">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">محاكي التعديل السعوي (AM) وعامل التعديل (m) والطيف الترددي</h3>
+                <div style="font-size:12.5px; color:var(--text-muted);">ص6 – ص7 – ص11: شاهد الغلاف (Envelope) وما يحدث عند ما فوق التعديل (Overmodulation m &gt; 1)</div>
+              </div>
+              <div class="tab-row">
+                <button type="button" class="btn-pill-outline" onclick="setAMPreset(2000,4,0.7)">مثال النوطة 1 (2000/4kHz)</button>
+                <button type="button" class="btn-pill-outline" onclick="setAMPreset(1000,2,0.8)">مثال النوطة 2 (1000/2kHz)</button>
+                <button type="button" class="btn-pill-outline" onclick="setAMPreset(710,5,1.3)">ما فوق التعديل (m=1.3)</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="scope-wrap">
+                <div class="scope-header">
+                  <span><strong>المجال الزمني (Time Domain)</strong> — إشارة AM والغلاف</span>
+                  <span id="am-status-badge" class="pill-tag emerald" style="font-size:11px;">تعديل سليم (m &le; 1)</span>
+                </div>
+                <canvas id="canvas-am-time" class="scope-canvas" height="240"></canvas>
+              </div>
+              <div class="scope-wrap">
+                <div class="scope-header">
+                  <span><strong>الطيف الترددي (Frequency Spectrum)</strong></span>
+                  <span id="am-bw-badge" class="font-code" style="color:#67e8f9; font-size:12px;">BW = 8 kHz</span>
+                </div>
+                <canvas id="canvas-am-freq" class="scope-canvas" height="240"></canvas>
+              </div>
+            </div>
+
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>تردد الحامل (<span class="font-code">fc</span>)</span><span class="ctrl-val" id="val-am-fc">2000 kHz</span></div>
+                <input type="range" id="in-am-fc" min="540" max="2000" step="10" value="2000" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>تردد الرسالة (<span class="font-code">fm</span>)</span><span class="ctrl-val" id="val-am-fm">4 kHz</span></div>
+                <input type="range" id="in-am-fm" min="1" max="10" step="1" value="4" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>عامل التعديل (<span class="font-code">m = Vm / Vc</span>)</span><span class="ctrl-val" id="val-am-m">0.70 (70%)</span></div>
+                <input type="range" id="in-am-m" min="0.1" max="1.6" step="0.05" value="0.7" />
+              </div>
+            </div>
+
+            <div class="grid-4" style="margin-top:12px;">
+              <div class="sub-box"><div style="font-size:11.5px; color:var(--text-muted);">الحزمة الدنيا LSB = fc - fm</div><div class="font-code" id="out-am-lsb" style="font-size:16px; font-weight:700; color:var(--accent-cyan);">1996 kHz</div></div>
+              <div class="sub-box"><div style="font-size:11.5px; color:var(--text-muted);">تردد الحامل Carrier (fc)</div><div class="font-code" id="out-am-fc" style="font-size:16px; font-weight:700;">2000 kHz</div></div>
+              <div class="sub-box"><div style="font-size:11.5px; color:var(--text-muted);">الحزمة العليا USB = fc + fm</div><div class="font-code" id="out-am-usb" style="font-size:16px; font-weight:700; color:var(--accent-emerald);">2004 kHz</div></div>
+              <div class="sub-box"><div style="font-size:11.5px; color:var(--text-muted);">عرض الحزمة BW = 2 × fm</div><div class="font-code" id="out-am-bw" style="font-size:16px; font-weight:700; color:var(--accent-amber);">8 kHz</div></div>
+            </div>
+          </div>
+
+          <!-- SIM 2: FILTERS -->
+          <div id="sim-panel-filters" class="card card-white glass-surface hidden">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">محاكي المرشحات الترددية الأربعة (Filters — ص9–ص10)</h3>
+                <div style="font-size:12.5px; color:var(--text-muted);">اختبر تردد إشارة دخل مع كل مرشح وشاهد خط تردد القطع عند <span class="font-code">0.707 (-3 dB)</span></div>
+              </div>
+              <div class="mode-pills" id="filter-type-pills">
+                <button type="button" class="mode-pill active" data-ftype="LPF">LPF منخفض</button>
+                <button type="button" class="mode-pill" data-ftype="HPF">HPF عالي</button>
+                <button type="button" class="mode-pill" data-ftype="BPF">BPF تمرير حزمة</button>
+                <button type="button" class="mode-pill" data-ftype="BSF">BSF منع حزمة</button>
+              </div>
+            </div>
+
+            <div class="scope-wrap">
+              <div class="scope-header">
+                <span id="filter-title-bar"><strong>مرشح التمرير المنخفض (Low Pass Filter - LPF)</strong></span>
+                <span id="filter-pass-badge" class="pill-tag emerald">الإشارة تمر (PASS)</span>
+              </div>
+              <canvas id="canvas-filter" class="scope-canvas" height="250"></canvas>
+            </div>
+
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>تردد إشارة الاختبار (<span class="font-code">f_in</span>)</span><span class="ctrl-val" id="val-f-in">4 kHz</span></div>
+                <input type="range" id="in-f-in" min="1" max="20" step="0.5" value="4" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span id="lbl-f-c1">تردد القطع (<span class="font-code">fc</span>)</span><span class="ctrl-val" id="val-f-c1">8 kHz</span></div>
+                <input type="range" id="in-f-c1" min="2" max="16" step="0.5" value="8" />
+              </div>
+              <div class="ctrl-item hidden" id="ctrl-f-c2-wrap">
+                <div class="ctrl-top"><span>تردد القطع العلوي (<span class="font-code">fc2</span>)</span><span class="ctrl-val" id="val-f-c2">14 kHz</span></div>
+                <input type="range" id="in-f-c2" min="6" max="19" step="0.5" value="14" />
+              </div>
+            </div>
+            <div class="analogy-box" id="filter-explain-box" style="margin-top:12px; font-size:13px;"></div>
+          </div>
+
+          <!-- SIM 3: PAM & NYQUIST -->
+          <div id="sim-panel-pam" class="card card-white glass-surface hidden">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">محاكي PAM (الطبيعية والمسطحة) + معدل نايكوست والاستعارة (Aliasing) + TDM</h3>
+                <div style="font-size:12.5px; color:var(--text-muted);">ص16–ص20: جرّب تخفيض تردد أخذ العينات <span class="font-code">fs</span> تحت <span class="font-code">2fm</span> وشاهد تشويه الاستعارة فوراً!</div>
+              </div>
+              <div class="tab-row">
+                <button type="button" class="btn-pill-outline active" id="btn-pam-natural" onclick="setPAMType('natural')">PAM طبيعية (Natural)</button>
+                <button type="button" class="btn-pill-outline" id="btn-pam-flattop" onclick="setPAMType('flattop')">PAM مسطحة (Flat-Top)</button>
+                <button type="button" class="btn-pill-outline" id="btn-pam-tdm" onclick="toggleTDM()">تفعيل TDM (قناة ثانية)</button>
+              </div>
+            </div>
+
+            <div class="scope-wrap">
+              <div class="scope-header">
+                <span><strong>المجال الزمني لإشارة PAM</strong> — الرسالة الأصلية + النبضات + الإشارة المستعادة</span>
+                <span id="pam-nyquist-badge" class="pill-tag emerald">سليم: fs &gt; 2fm</span>
+              </div>
+              <canvas id="canvas-pam" class="scope-canvas" height="270"></canvas>
+            </div>
+
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>أعلى تردد للرسالة (<span class="font-code">fm</span>)</span><span class="ctrl-val" id="val-pam-fm">3 kHz</span></div>
+                <input type="range" id="in-pam-fm" min="1" max="6" step="0.5" value="3" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>تردد أخذ العينات (<span class="font-code">fs</span>)</span><span class="ctrl-val" id="val-pam-fs">8 kHz</span></div>
+                <input type="range" id="in-pam-fs" min="2" max="18" step="0.5" value="8" />
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top:12px;">
+              <div class="sub-box"><div style="font-size:11.5px; color:var(--text-muted);">معدل نايكوست (2 × fm)</div><div class="font-code" id="out-pam-nyq" style="font-size:16px; font-weight:700; color:var(--accent-cyan);">6.0 kHz</div></div>
+              <div class="sub-box"><div style="font-size:11.5px; color:var(--text-muted);">بداية النسخة الأولى (fs - fm)</div><div class="font-code" id="out-pam-rep" style="font-size:16px; font-weight:700; color:var(--accent-emerald);">5.0 kHz</div></div>
+              <div class="sub-box"><div style="font-size:11.5px; color:var(--text-muted);">حالة مسافة الحماية (fs - fm مقابل fm)</div><div id="out-pam-guard" style="font-size:13.5px; font-weight:700; color:var(--accent-emerald);">فصل واضح (+2.0 kHz)</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 4: PWM & PPM LAB (IMAGE 1 FOCUS) ==================== -->
+        <section id="page-pwm-ppm" class="page-view hidden">
+          <div class="card card-dark glass-surface">
+            <div class="card-head">
+              <div>
+                <span class="pill-tag amber">تركيز الصورة 1 + سؤال الرسم الامتحاني الثاني</span>
+                <h2 class="card-title" style="margin-top:6px;">تعديل زمن النبضة (PTM): المخطط الصندوقي التفاعلي لـ PWM و PPM</h2>
+                <div style="font-size:12.5px; color:rgba(255,255,255,0.75); margin-top:2px;">اضغط على أي صندوق في المخطط لفهم وظيفته ومشاهدة خرجه على راسم الإشارات الخمس أدناه</div>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Block Diagram matching IMG-20261227-WA0073.jpg verbatim -->
+            <div class="block-svg-wrap">
+              <svg id="pwm-ppm-svg" viewBox="0 0 920 230" width="100%" style="min-width:680px; display:block;" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#67e8f9" />
+                  </marker>
+                </defs>
+
+                <!-- Arrows -->
+                <line x1="95" y1="68" x2="145" y2="68" stroke="#67e8f9" stroke-width="2.2" marker-end="url(#arr)" />
+                <line x1="255" y1="68" x2="322" y2="68" stroke="#67e8f9" stroke-width="2.2" marker-end="url(#arr)" />
+                <!-- Clock to S/H -->
+                <line x1="200" y1="158" x2="200" y2="106" stroke="#67e8f9" stroke-width="2" marker-end="url(#arr)" />
+                <!-- Clock to Triangle -->
+                <line x1="250" y1="183" x2="308" y2="183" stroke="#67e8f9" stroke-width="2" marker-end="url(#arr)" />
+                <!-- Triangle to Adder -->
+                <line x1="360" y1="152" x2="360" y2="105" stroke="#67e8f9" stroke-width="2" marker-end="url(#arr)" />
+                <!-- Adder to Comparator (+) -->
+                <line x1="395" y1="68" x2="462" y2="68" stroke="#67e8f9" stroke-width="2.2" marker-end="url(#arr)" />
+                <!-- Vr to Comparator (-) -->
+                <line x1="430" y1="100" x2="462" y2="100" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr)" />
+                <!-- Comparator to Monostable (PWM) -->
+                <polyline points="546,84 610,84 610,122 652,122" fill="none" stroke="#34d399" stroke-width="2.4" marker-end="url(#arr)" />
+                <!-- Monostable to PPM out -->
+                <line x1="786" y1="122" x2="846" y2="122" stroke="#f472b6" stroke-width="2.4" marker-end="url(#arr)" />
+
+                <!-- Labels -->
+                <text x="50" y="62" fill="#e2e8f0" font-size="14" font-weight="700" text-anchor="middle">Analog</text>
+                <text x="50" y="80" fill="#94a3b8" font-size="13" text-anchor="middle">signal (M)</text>
+                <text x="415" y="106" fill="#fbbf24" font-size="15" font-weight="700" text-anchor="middle">Vr</text>
+                <text x="615" y="64" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle">PWM signal</text>
+                <text x="875" y="114" fill="#f472b6" font-size="14" font-weight="700" text-anchor="middle">PPM</text>
+                <text x="875" y="133" fill="#f472b6" font-size="13" text-anchor="middle">signal</text>
+
+                <!-- Clickable Blocks -->
+                <g class="bd-node selected" data-block="sh" onclick="selectPWMBlock('sh')">
+                  <rect x="150" y="38" width="105" height="60" rx="12" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2" />
+                  <text x="202" y="74" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">S / H</text>
+                </g>
+
+                <g class="bd-node" data-block="clock" onclick="selectPWMBlock('clock')">
+                  <rect x="152" y="160" width="96" height="46" rx="10" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="2" />
+                  <text x="200" y="188" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">clock</text>
+                </g>
+
+                <g class="bd-node" data-block="triangle" onclick="selectPWMBlock('triangle')">
+                  <rect x="312" y="156" width="102" height="54" rx="10" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="2" />
+                  <text x="363" y="179" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">Triangle</text>
+                  <text x="363" y="198" fill="#fde68a" font-size="13" text-anchor="middle">pulse</text>
+                </g>
+
+                <g class="bd-node" data-block="adder" onclick="selectPWMBlock('adder')">
+                  <circle cx="360" cy="68" r="34" fill="rgba(167,139,250,0.16)" stroke="#a78bfa" stroke-width="2" />
+                  <text x="360" y="73" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">adder</text>
+                </g>
+
+                <g class="bd-node" data-block="comp" onclick="selectPWMBlock('comp')">
+                  <polygon points="468,42 468,126 546,84" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="2" />
+                  <text x="482" y="73" fill="#6ee7b7" font-size="15" font-weight="700">+</text>
+                  <text x="482" y="106" fill="#fbbf24" font-size="16" font-weight="700">−</text>
+                  <text x="507" y="144" fill="#a7f3d0" font-size="12" font-weight="700" text-anchor="middle">Comparator</text>
+                </g>
+
+                <g class="bd-node" data-block="mono" onclick="selectPWMBlock('mono')">
+                  <rect x="658" y="92" width="128" height="60" rx="12" fill="rgba(244,114,182,0.16)" stroke="#f472b6" stroke-width="2" />
+                  <text x="722" y="127" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">monostable</text>
+                </g>
+              </svg>
+            </div>
+
+            <div id="pwm-block-info" class="sub-box" style="margin-top:12px; background:rgba(255,255,255,0.08); border-color:rgba(103,232,249,0.32); color:#f8fafc;"></div>
+          </div>
+
+          <!-- 5 Synchronized Waveforms Simulator -->
+          <div class="card card-white glass-surface">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">محاكي رسم الإشارات الخمس المتزامنة (الراسم الامتحاني)</h3>
+                <div style="font-size:12.5px; color:var(--text-muted);">حرّك العتبة <span class="font-code">Vr</span> ومطال الرسالة وشاهد كيف يتغير عرض <span class="font-code">PWM</span> وموقع <span class="font-code">PPM</span> على نفس المحور الزمني</div>
+              </div>
+              <div class="tab-row">
+                <button type="button" class="btn-pill-outline" id="btn-draw-step" onclick="cycleDrawStep()">✏️ وضع خطوات الرسم (الكل)</button>
+              </div>
+            </div>
+
+            <div class="scope-wrap">
+              <div class="scope-header">
+                <span><strong>المخطط الزمني الكامل:</strong> 1) معلومات M ← 2) خرج S/H ← 3) S/H + مثلثية مع Vr ← 4) خرج المقارن PWM ← 5) خرج وحيد الاهتزاز PPM</span>
+              </div>
+              <canvas id="canvas-pwm-ppm" class="scope-canvas" height="470"></canvas>
+            </div>
+
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>جهد المقارنة المرجعي (<span class="font-code">Vr</span>)</span><span class="ctrl-val" id="val-pwm-vr">0.85 V</span></div>
+                <input type="range" id="in-pwm-vr" min="0.2" max="1.6" step="0.05" value="0.85" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>مطال إشارة المعلومات (<span class="font-code">M</span>)</span><span class="ctrl-val" id="val-pwm-amp">0.70 V</span></div>
+                <input type="range" id="in-pwm-amp" min="0.2" max="0.95" step="0.05" value="0.7" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>عدد النبضات (<span class="font-code">Clock</span>)</span><span class="ctrl-val" id="val-pwm-clk">6 نبضات</span></div>
+                <input type="range" id="in-pwm-clk" min="4" max="8" step="1" value="6" />
+              </div>
+            </div>
+
+            <!-- Step-by-Step Exam Drawing Recipe -->
+            <div class="analogy-box" style="margin-top:14px;">
+              <div style="font-weight:800; margin-bottom:8px;">✏️ كيف ترسم هذا السؤال في الامتحان بخطوات مضمونة (بدون أي خطأ):</div>
+              <ol style="padding-inline-start:20px; font-size:13px; display:flex; flex-direction:column; gap:5px;">
+                <li>ارسم <strong>5 محاور زمنية متوازية</strong> تحت بعضها البعض وخطوطاً عمودية منقطة تمثل نبضات الساعة (<span class="font-code">Clock</span>).</li>
+                <li>على المحور (1): ارسم موجة جيبية بطيئة تمثل <strong>إشارة المعلومات (<span class="font-code">M</span>)</strong>.</li>
+                <li>على المحور (2): عند بداية كل فترة ساعة خذ قيمة <span class="font-code">M</span> وثبّتها أفقياً (درج مسطح) ← هذا هو <strong>خرج <span class="font-code">S/H</span></strong> (PAM مسطحة).</li>
+                <li>على المحور (3): اجمع كل درجة من <span class="font-code">S/H</span> مع موجة سن المنشار/المثلثية، وارسم خطاً أفقياً ثابتاً يمثل <strong><span class="font-code">Vr</span></strong>.</li>
+                <li>على المحور (4): كلما كانت الإشارة المجمّعة <strong>أكبر من <span class="font-code">Vr</span></strong> اجعل الخرج عالياً (1)، وعندما تهبط تحته اجعله (0) ← هذا هو <strong>خرج المقارن (<span class="font-code">PWM</span>)</strong> (لاحظ: مطال أكبر = نبضة أعرض!).</li>
+                <li>على المحور (5): عند كل <strong>حافة هابطة (نهاية نبضة PWM)</strong> ارسم نبضة رفيعة ثابتة العرض والارتفاع ← هذا هو <strong>خرج وحيد الاهتزاز (<span class="font-code">PPM</span>)</strong>!</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 5: EXAM GUIDE & LAB (IMAGE 2 FOCUS) ==================== -->
+        <section id="page-exam-guide" class="page-view hidden">
+          <div class="card card-dark glass-surface">
+            <div class="card-head">
+              <div>
+                <span class="pill-tag amber">تركيز الصورة 2 — نموذج امتحان العملي المكتوب على اللوح</span>
+                <h2 class="card-title" style="margin-top:6px;">الجدول الذهبي لأسئلة الأتمتة (اسم دارة التعديل + فك التعديل + التعريف)</h2>
+              </div>
+              <button type="button" class="btn-pill-dark" onclick="startExamFocusQuiz()">اختبر نفسك في الصورتين ←</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="glass-table" style="color:#f1f5f9; background:rgba(255,255,255,0.04);">
+                <thead>
+                  <tr>
+                    <th>نمط الاتصال</th>
+                    <th>اسم دارة التعديل (Modulator)</th>
+                    <th>اسم دارة فك التعديل (Demodulator)</th>
+                    <th>التعريف الامتحاني الدقيق</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong class="font-code" style="color:#6ee7b7;">AM</strong></td>
+                    <td>المعدل السعوي / المعدل المتوازن (<span class="font-code">Balanced Modulator / AM Modulator</span>)</td>
+                    <td>كاشف الغلاف (<span class="font-code">Envelope Detector</span>: مقوم نصف موجة + مرشح تمرير منخفض <span class="font-code">RC</span>)</td>
+                    <td>عملية مزج إشارة الرسالة مع إشارة الحامل بحيث يتغير <strong>مطال</strong> إشارة الحامل مع تغير مطال إشارة الرسالة (وتحتوي الإشارة على الحامل و <span class="font-code">USB, LSB</span>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="font-code" style="color:#67e8f9;">FM</strong></td>
+                    <td>الهزاز المتحكم به بالجهد (<span class="font-code">VCO</span> — <span class="font-code">Voltage Controlled Oscillator</span>)</td>
+                    <td>حلقة القفل الطوري (<span class="font-code">PLL</span>) أو الكاشف التربيعي (<span class="font-code">Quadrature Detector</span>)</td>
+                    <td>أحد أنواع التعديل الزاوي؛ يتم فيه مزج إشارة الرسالة مع الحامل بحيث يتغير <strong>تردد</strong> إشارة الحامل تبعاً لمطال إشارة الرسالة (مع ثبات المطال).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="font-code" style="color:#fde68a;">PAM (S)</strong><br><span style="font-size:11px; color:#94a3b8;">Samples — طبيعية</span></td>
+                    <td>دارة أخذ العينات (<span class="font-code">SAMPLER</span>)</td>
+                    <td>مرشح التمرير المنخفض (<span class="font-code">LPF / FILTER</span>)</td>
+                    <td>تعديل مطال النبضة الطبيعي (<span class="font-code">Natural PAM</span>): يتناسب مطال كل نبضة مع إشارة الرسالة <strong>ويتبع شكلها</strong> خلال زمن أخذ العينة.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="font-code" style="color:#fde68a;">PAM (S/H)</strong><br><span style="font-size:11px; color:#94a3b8;">Sample/Hold — مسطحة</span></td>
+                    <td>دارة العينة والمسك (<span class="font-code">SAMPLE &amp; HOLD</span>)</td>
+                    <td>مرشح التمرير المنخفض (<span class="font-code">LPF / FILTER</span>)</td>
+                    <td>تعديل مطال النبضة ذو القمة المسطحة (<span class="font-code">Flat-Top PAM</span>): يبقى مطال كل نبضة <strong>ثابتاً</strong> خلال زمن أخذ العينة.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="font-code" style="color:#f472b6;">PWM</strong><br><span style="font-size:11px; color:#94a3b8;">تعريف فقط بالأتمتة</span></td>
+                    <td><span class="font-code">S/H + Triangle + Adder + Comparator</span></td>
+                    <td><span class="font-code">PREFILTER (LPF) + LIMITER</span></td>
+                    <td><strong>تعديل عرض النبضة (Pulse Width Modulation):</strong> أحد نوعي تعديل زمن النبضة (<span class="font-code">PTM</span>)، يتغير فيه <strong>عرض (زمن)</strong> كل نبضة تبعاً لمطال إشارة المعلومات مع ثبات مطال النبضة.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="font-code" style="color:#c4b5fd;">PCM</strong><br><span style="font-size:11px; color:#94a3b8;">تعريف فقط بالأتمتة</span></td>
+                    <td>أخذ عينات + تكميم + ترميز (<span class="font-code">ADC</span>)</td>
+                    <td>فك ترميز + مرشح تمرير منخفض (<span class="font-code">DAC + LPF</span>)</td>
+                    <td><strong>تعديل النبض المرمّز (Pulse Code Modulation):</strong> تحويل الإشارة التشابهية إلى إشارة رقمية (سلسلة أصفار وواحدات) عبر 3 مراحل: أخذ العينات (<span class="font-code">Sampling</span>)، التكميم (<span class="font-code">Quantization</span>)، والترميز (<span class="font-code">Encoding</span>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Lab Wiring Guide (From PDF pages 23, 24, 25, 28, 29) -->
+          <div class="card card-white glass-surface">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">القسم (3) في الامتحان: دليل توصيل الدارات العملية على اللوحة (ص23–29)</h3>
+                <div style="font-size:12.5px; color:var(--text-muted);">خطوات التوصيل المختصرة وأين تضع مجس راسم الإشارة لكل تجربة مطلوبة على اللوح</div>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="sub-box">
+                <span class="pill-tag emerald">توصيل AM (ص23)</span>
+                <h4 style="margin:8px 0 6px; font-size:14.5px;">معدّل AM على لوحة التجارب</h4>
+                <ul style="padding-inline-start:18px; font-size:12.5px; color:var(--text-muted); display:flex; flex-direction:column; gap:5px;">
+                  <li>ضع <strong>جنبر</strong> على تردد الحامل (<span class="font-code">1000 kHz</span> أو <span class="font-code">452 kHz</span>) في بلوك <span class="font-code">VCO-LO</span>.</li>
+                  <li>وصّل سلك من مخرج الحامل <span class="font-code">fm(out)</span> إلى مدخل <span class="font-code">C</span> في <span class="font-code">MODULATOR</span>.</li>
+                  <li>طبّق إشارة الرسالة على المدخل <span class="font-code">M</span> (ويمكن تعديل مطال الحامل من البكرة).</li>
+                  <li>ضع <strong>راسم الإشارة</strong> على مخرج <span class="font-code">AM</span> مع الأرضي <span class="font-code">GND</span> لمشاهدة غلاف AM.</li>
+                </ul>
+              </div>
+              <div class="sub-box">
+                <span class="pill-tag cyan">توصيل FM (ص24)</span>
+                <h4 style="margin:8px 0 6px; font-size:14.5px;">معدّل FM عبر VCO-LO</h4>
+                <ul style="padding-inline-start:18px; font-size:12.5px; color:var(--text-muted); display:flex; flex-direction:column; gap:5px;">
+                  <li>نستخدم بلوك <strong><span class="font-code">VCO-LO</span></strong> مباشرةً كمعدّل ترددي.</li>
+                  <li>وصّل مولد الإشارة (الرسالة) إلى المدخل <span class="font-code">M</span> وضع <strong>جنبر</strong> عند <span class="font-code">452 kHz</span>.</li>
+                  <li>وصّل الأرضي <span class="font-code">GND</span> مع أرضي المولد والراسم.</li>
+                  <li>ضع <strong>راسم الإشارة</strong> على المخرج <span class="font-code">fm(out)</span> لتظهر إشارة FM (تضاغط وتخلخل في التردد مع ثبات المطال).</li>
+                </ul>
+              </div>
+              <div class="sub-box">
+                <span class="pill-tag amber">توصيل PAM (ص25 و ص29)</span>
+                <h4 style="margin:8px 0 6px; font-size:14.5px;">PAM (Samples &amp; Sample/Hold) + الكشف</h4>
+                <ul style="padding-inline-start:18px; font-size:12.5px; color:var(--text-muted); display:flex; flex-direction:column; gap:5px;">
+                  <li><strong>PAM طبيعية (<span class="font-code">Samples</span>):</strong> جنبر عند <span class="font-code">M2</span> للدخول إلى <span class="font-code">SAMPLER</span>؛ الخرج يظهر نبضات قمتها تتبع الموجة الجيبية.</li>
+                  <li><strong>PAM مسطحة (<span class="font-code">Sample/Hold</span>):</strong> جنبر عند <span class="font-code">M1</span> للدخول إلى <span class="font-code">SAMPLE HOLD</span>؛ الخرج يظهر نبضات مسطحة القمة (درجية).</li>
+                  <li><strong>فك التعديل (الكشف ص25):</strong> نمرر خرج <span class="font-code">SAMPLER</span> عبر جنبر إلى <span class="font-code">FILTER (LPF)</span> فتستعاد الموجة الجيبية الأصلية على الراسم!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 6: QUIZ BANK (40 + 10 = 50 MCQs) ==================== -->
+        <section id="page-quiz" class="page-view hidden">
+          <div class="card card-glass glass-surface">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">بنك أسئلة الأتمتة الشامل (40 سؤال النوطة + 10 أسئلة تركيز الصورتين)</h2>
+                <div style="font-size:12.5px; color:var(--text-muted);">مع تعليل الحل الفوري بعد كل إجابة وإمكانية إعادة الأسئلة الخاطئة فقط</div>
+              </div>
+              <div class="tab-row">
+                <span class="pill-tag emerald" id="quiz-live-score">النتيجة: 0 / 0</span>
+                <button type="button" class="btn-pill-outline" id="btn-retry-missed" onclick="retryMissedOnly()">إعادة الخاطئة فقط (0)</button>
+                <button type="button" class="btn-pill-dark" onclick="resetQuiz()">إعادة الاختبار</button>
+              </div>
+            </div>
+            <div class="tab-row" id="quiz-filter-tabs"></div>
+          </div>
+
+          <div id="quiz-card-host" class="card card-white glass-surface"></div>
+        </section>
+
+        <!-- ==================== PAGE 7: FLASHCARDS ==================== -->
+        <section id="page-flashcards" class="page-view hidden">
+          <div class="card card-glass glass-surface">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">بطاقات الحفظ السريع (Flashcards)</h2>
+                <div style="font-size:12.5px; color:var(--text-muted);">اضغط على البطاقة أو زر المسافة (<span class="font-code">Space</span>) لقلبها ومراجعة التعريف أو الدارة</div>
+              </div>
+              <span class="pill-tag cyan" id="fc-counter">1 / 24</span>
+            </div>
+
+            <div class="flash-scene" onclick="flipFlashcard()">
+              <div class="flash-card" id="flash-card-el">
+                <div class="flash-face flash-front">
+                  <span class="pill-tag emerald" id="fc-cat">مصطلح</span>
+                  <div id="fc-front-text" style="font-size:21px; font-weight:800; line-height:1.45;"></div>
+                  <div style="font-size:12px; color:rgba(255,255,255,0.62); margin-top:8px;">اضغط لقلب البطاقة ↻</div>
+                </div>
+                <div class="flash-face flash-back">
+                  <span class="pill-tag cyan">الإجابة والتوضيح</span>
+                  <div id="fc-back-text" style="font-size:15.5px; font-weight:700; line-height:1.65;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:center; gap:12px; margin-top:18px; flex-wrap:wrap;">
+              <button type="button" class="btn-pill-outline" onclick="stepFlashcard(-1)">→ البطاقة السابقة</button>
+              <button type="button" class="btn-pill-dark" onclick="flipFlashcard()">اقلب البطاقة ↻</button>
+              <button type="button" class="btn-pill-outline" onclick="stepFlashcard(1)">البطاقة التالية ←</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ALTALLA SE Master Footer -->
+    <footer class="altalla-footer glass-surface">
+      <div class="footer-brand">
+        <span class="altalla-logo-box" style="width:48px; height:34px;">
+          <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="84" rx="14" fill="#181818"/>
+            <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="#D4D6D8"/>
+            <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="#D4D6D8"/>
+            <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="#FFFFFF"/>
+            <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="#A3A6AA"/>
+          </svg>
+        </span>
+        <div>
+          <div style="font-size:14px; font-weight:700; color:#ffffff;">أحمد التلا</div>
+          <div style="font-size:11px; color:#b4b7bc;">هندسة البرمجيات</div>
+        </div>
+        <div class="footer-divider"></div>
+        <div dir="ltr">
+          <div style="font-size:13px; font-weight:700; letter-spacing:0.05em; color:#ffffff;">AHMAD ALTALLA</div>
+          <div style="font-size:9.5px; letter-spacing:0.15em; color:#a3a6aa;">SOFTWARE ENGINEER</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <span class="sig-badge font-code" dir="ltr">&lt;/ALTALLA SE&gt;</span>
+        <div style="font-size:11.5px; color:#a3a6aa; margin-top:4px;">تم التصميم والتطوير بواسطة المهندس أحمد التلا</div>
+      </div>
+
+      <div id="footer-social-links" class="social-row"></div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const THEME_KEY = 'altalla_comms_theme';
+    const STORAGE_KEY = 'altalla_comms_progress_v1';
+
+    const SOCIAL_LINKS = [
+      { labelAr: 'معرض الأعمال', title: 'Portfolio', url: 'https://ahmadaltalla.github.io/', cta: true, icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>` },
+      { title: 'GitHub', url: 'https://github.com/AhmadAlTalla', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>` },
+      { title: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadaltalla', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>` },
+      { title: 'WhatsApp', url: 'https://wa.me/963950089574', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.126.556 4.124 1.529 5.855l-1.529 5.582 5.714-1.499c1.693.922 3.633 1.448 5.698 1.448 6.627 0 12-5.373 12-12s-5.373-12-12.412-11.386z"/></svg>` },
+      { title: 'Instagram (@altalla.se)', url: 'https://instagram.com/altalla.se', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>` },
+      { title: 'Gmail', url: 'mailto:ahtalahlo7@gmail.com', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>` }
+    ];
+
+    /* ===================== CURRICULUM DATA (5 UNITS) ===================== */
+    const UNITS = [
+      {
+        id: 'u1',
+        badge: 'ص2 – ص3',
+        title: 'مقدمة في الاتصالات وإشارات الرسائل والتعديل',
+        analogy: 'تخيّل أن صوتك (إشارة الرسالة) هو "رسالة ورقية" لا تستطيع رميها لمسافة 10 كيلومترات وحدها؛ فتضعها داخل "طائرة سريعة" (إشارة الحامل ذات التردد العالي) لتحملها عبر الهواء، وعند الوصول يفتح المستقبل الطائرة ويأخذ الرسالة (فك التعديل)!',
+        points: [
+          '<strong>تعريف الاتصال (ص2):</strong> هو نقل المعلومات من مكان إلى آخر.',
+          '<strong>الأجزاء الأساسية لأي نظام اتصالات:</strong> المرسل (Transmitter)، خط النقل أو قناة الاتصال (Channel)، والمستقبل (Receiver).',
+          '<strong>نظام وحيد الاتجاه:</strong> تدفق المعلومات يتم في اتجاه واحد فقط، مثل الراديو والتلفزيون المنزلي.',
+          '<strong>نظام ثنائي الاتجاه:</strong> تتدفق المعلومات في كلا الاتجاهين بنفس الوقت بوجود مرسلين ومستقبلين.',
+          '<strong>سرعة الاتصالات اللاسلكية (ص3):</strong> لأن الإشارة الكهربائية تنتقل بسرعة الضوء فهي عملياً لحظية.',
+          '<strong>المرسل والمستقبل الراديوي:</strong> المرسل يحوّل الإشارات الصوتية إلى كهربائية، والمستقبل يعكسها لصوتية.',
+          '<strong>إشارة الرسالة (Message / Information / Intelligence Signal):</strong> ترددات منخفضة ضمن المجال السمعي <span class="font-code">AF: 20 Hz → 20 kHz</span>.',
+          '<strong>إشارة الحامل (Carrier Signal):</strong> ترددات عالية راديوية <span class="font-code">RF: 10 kHz → 1000 GHz</span>.',
+          '<strong>التعديل (Modulation):</strong> تغيير أحد مواصفات الحامل (المطال أو التردد أو الطور) مع تغيرات مطال إشارة الرسالة في المرسل.',
+          '<strong>فك التعديل (Demodulation):</strong> استعادة إشارة المعلومات من الحامل المعدل في المستقبل.',
+          '<strong>أنواع التعديل التشابهي الثلاثة:</strong> السعوي (<span class="font-code">AM</span>)، الترددي (<span class="font-code">FM</span>)، والطوري (<span class="font-code">PM</span>). ويسمى <span class="font-code">FM + PM</span> معاً <strong>بالتعديل الزاوي (Angle Modulation)</strong>.',
+          '<strong>منع التداخل (Interference):</strong> يتم الإرسال لكل قناة راديوية عند تردد حامل خاص بها.'
+        ],
+        compareTitle: 'مقارنة سريعة: إشارة الرسالة مقابل إشارة الحامل',
+        compareHeaders: ['وجه المقارنة', 'إشارة الرسالة (Message)', 'إشارة الحامل (Carrier)'],
+        compareRows: [
+          ['التسمية الأخرى', 'إشارة المعلومات (Information / Intelligence)', 'الموجة الحاملة الراديوية'],
+          ['المجال الترددي', 'السمعي AF: من 20 Hz إلى 20 kHz', 'الراديوي RF: من 10 kHz إلى 1000 GHz'],
+          ['الوظيفة', 'تحمل المعنى أو الصوت المراد إرساله', 'تحمل الرسالة لمسافات بعيدة وتمنع التداخل']
+        ]
+      },
+      {
+        id: 'u2',
+        badge: 'ص4 – ص5 – ص6',
+        title: 'المصطلحات المطلوبة والإشارات التشابهية والرقمية',
+        analogy: 'الإشارة التشابهية مثل "مفتاح إضاءة دوّار" يعطي كل درجات السطوع بشكل مستمر، أما الإشارة الرقمية فمثل "كبسة زر" لها حالتان فقط: إما شغال (1) أو مطفي (0)!',
+        excludedNote: 'محذوف من ص5/21 حسب التحديد: هزاز/حساس معدل الضرب، المعدل المتوازن، التوافقيات، كاشف الطور، كاشف الضرب.',
+        points: [
+          '<strong>الإشارة المعدلة سعوياً (AM):</strong> تحتوي على تردد وحيد للحامل + الحزمتين الجانبيتين (الدنيا والعليا).',
+          '<strong>التعديل السعوي (Amplitude Modulation):</strong> مزج الرسالة مع الحامل بحيث يتغير <em>مطال</em> الحامل مع تغير مطال الرسالة.',
+          '<strong>التعديل الزاوي (Angle Modulation):</strong> مزج الرسالة مع الحامل بحيث يتغير <em>تردد أو طور</em> الحامل مع تغير مطال الرسالة.',
+          '<strong>الصوت (Audio) والترددات السمعية (AF):</strong> الإشارات التي يسمعها الإنسان (<span class="font-code">20 Hz – 20 kHz</span>).',
+          '<strong>عرض الحزمة (Bandwidth):</strong> المجال الترددي بالهيرتز (<span class="font-code">Hz</span>) ما بين حدي التردد العلوي والسفلي.',
+          '<strong>حزمتين جانبيتين (DSB - Double Sideband):</strong> إشارة معدلة سعوياً فيها الحامل محذوف تاركاً الحزمتين الجانبيتين فقط.',
+          '<strong>حزمة جانبية وحيدة (SSB - Single Sideband):</strong> إشارة معدلة سعوياً تحتوي على حزمة جانبية واحدة فقط (العليا أو الدنيا).',
+          '<strong>الغلاف (Envelope):</strong> الشكل الموجي للتغيرات المطالية للإشارة المعدلة سعوياً (يمثل شكل الرسالة).',
+          '<strong>المازج (Mixer):</strong> أي دارة إلكترونية تقوم بمزج ترددين مختلفين.',
+          '<strong>الأمواج الكهرومغناطيسية:</strong> الطاقة المشعة المتولدة بواسطة اهتزاز الشحنة الكهربائية.',
+          '<strong>الإشارات التشابهية (ص6):</strong> مستمرة في الزمن وتتغير بالمطال والتردد والطور.',
+          '<strong>الإشارات الرقمية (ص6):</strong> غير مستمرة وذات مستويين: عالية (المستوى المنطقي <span class="font-code">1</span>) أو منخفضة (المستوى المنطقي <span class="font-code">0</span>).'
+        ],
+        compareTitle: 'الفرق بين AM و DSB و SSB (أسئلة أتمتة أكيدة!)',
+        compareHeaders: ['النوع', 'الحامل (Carrier)', 'الحزم الجانبية', 'الكلمة المفتاحية في السؤال'],
+        compareRows: [
+          ['AM', 'موجود', 'العليا + الدنيا', 'تردد وحيد للحامل + الحزمتين'],
+          ['DSB', 'محذوف', 'العليا + الدنيا', 'الحامل محذوف تاركاً الحزمتين'],
+          ['SSB', 'محذوف', 'واحدة فقط (عليا أو دنيا)', 'حزمة جانبية واحدة فقط']
+        ]
+      },
+      {
+        id: 'u3',
+        badge: 'ص7 + ص11',
+        title: 'الإرسال السعوي AM وعامل التعديل وما فوق التعديل',
+        analogy: 'عندما تضبط الراديو على محطة 710 kHz، المحطة لا تأخذ الرقم 710 وحده، بل تأخذ "حارة" عرضها 10 kHz تمتد من 705 إلى 715 kHz حتى لا تتصادم مع المحطات المجاورة!',
+        formula: 'USB = fc + fm   |   LSB = fc - fm   |   BW = USB - LSB = 2·fm   |   m = Vm / Vc',
+        points: [
+          '<strong>الطيف الترددي لإشارة AM (ص7):</strong> إذا كانت الرسالة جيبية بتردد <span class="font-code">fm</span>، يتكون الطيف من 3 مركبات: الحامل <span class="font-code">fc</span>، الحزمة العليا <span class="font-code">USB = fc + fm</span>، والحزمة الدنيا <span class="font-code">LSB = fc - fm</span>.',
+          '<strong>مثال النوطة 1:</strong> إذا كان <span class="font-code">fc = 2000 kHz</span> و <span class="font-code">fm = 4 kHz</span> فإن <span class="font-code">LSB = 1996 kHz</span> و <span class="font-code">USB = 2004 kHz</span>.',
+          '<strong>مثال النوطة 2:</strong> إذا كان <span class="font-code">fc = 1000 kHz</span> و <span class="font-code">fm = 2 kHz</span> فإن <span class="font-code">LSB = 998 kHz</span> و <span class="font-code">USB = 1002 kHz</span>.',
+          '<strong>البث AM التجاري:</strong> ضمن المجال <span class="font-code">540 kHz → 1600 kHz</span> وعرض الحزمة حوالي <span class="font-code">10 kHz</span> (الصوت والموسيقى من <span class="font-code">100 Hz</span> إلى <span class="font-code">5 kHz</span>). مثال: محطة <span class="font-code">710 kHz</span> تبث بين <span class="font-code">705 kHz</span> و <span class="font-code">715 kHz</span>.',
+          '<strong>الحزمة الأساسية (Baseband - ص11):</strong> حزمة الترددات التي تشغلها إشارة الرسالة الأصلية قبل التعديل.',
+          '<strong>عامل التعديل (Modulation Index - m):</strong> النسبة ما بين مطال إشارة الرسالة ومطال إشارة الحامل غير المعدل (<span class="font-code">m = Vm / Vc</span>).',
+          '<strong>ما فوق التعديل (Overmodulation):</strong> يحدث عندما يكون عامل التعديل أكبر من واحد (<span class="font-code">m &gt; 1</span>)، أي مطال الرسالة أكبر من مطال الحامل غير المعدل، ويسبب تشويهاً وتبعثراً (<span class="font-code">Splatter</span>).'
+        ],
+        compareTitle: 'حالات عامل التعديل (m)',
+        compareHeaders: ['القيمة', 'الحالة', 'شكل الغلاف (جرّبه في المحاكي!)'],
+        compareRows: [
+          ['m < 1', 'تعديل طبيعي سليم', 'غلاف ناعم مطابق تماماً لإشارة الرسالة'],
+          ['m = 1', 'تعديل أعظمي 100%', 'قمم الغلاف تلامس خط الصفر دون تقاطع'],
+          ['m > 1', 'ما فوق التعديل (Overmodulation)', 'تشوه الغلاف وانقلاب الطور وتداخل القنوات']
+        ]
+      },
+      {
+        id: 'u4',
+        badge: 'ص9 – ص10',
+        title: 'المرشحات (Filters) — أسماؤها ووظائفها',
+        analogy: 'المرشح مثل "المصفاة أو البواب الذكي": مرشح التمرير المنخفض يسمح فقط للأصوات الغليظة البطيئة بالمرور ويمنع الحادة، ومرشح الحزمة يفتح نافذة لمدى محدد فقط!',
+        excludedNote: 'غير مطلوب المخططات الصندوقية لمرسل ومستقبل AM و FM (ص11–ص15). المطلوب هنا أسماء المرشحات ووظيفة كل منها.',
+        points: [
+          '<strong>تعريف المرشح:</strong> دارة كهربائية تستخدم لتمرير نطاق معين من الترددات ومنع الترددات الأخرى، ويفصل بينهما <strong>تردد القطع (<span class="font-code">fc</span>)</strong>.',
+          '<strong>تقسم حسب العناصر:</strong> غير فعالة (<span class="font-code">R, L, C</span>) وفعالة (عنصر فعال واحد على الأقل كالديود أو الترانزستور أو مكبر العمليات + <span class="font-code">R, L, C</span>).',
+          '<strong>1) مرشح التمرير المنخفض (<span class="font-code">LPF - Low Pass Filter</span>):</strong> يمرر الترددات الأخفض من <span class="font-code">fc</span> ويمنع الأعلى منها.',
+          '<strong>2) مرشح التمرير العالي (<span class="font-code">HPF - High Pass Filter</span>):</strong> يمرر الترددات الأعلى من <span class="font-code">fc</span> ويخمد الأخفض منها.',
+          '<strong>3) مرشح تمرير حزمة (<span class="font-code">BPF - Band Pass Filter</span>):</strong> يسمح لنطاق معين بين <span class="font-code">fc1</span> و <span class="font-code">fc2</span> بالمرور ويمنع الأعلى والأقل منه.',
+          '<strong>4) مرشح منع حزمة (<span class="font-code">BSF - Band Stop Filter</span>):</strong> يمنع مرور نطاق معين بين <span class="font-code">fc1</span> و <span class="font-code">fc2</span> ويمرر ما تبقى (الأعلى والأدنى).'
+        ],
+        compareTitle: 'جدول المرشحات الأربعة (احفظ الاختصارات!)',
+        compareHeaders: ['الاختصار', 'الاسم الكامل', 'ما يمرره', 'ما يمنعه'],
+        compareRows: [
+          ['LPF', 'Low Pass Filter', 'الترددات الأخفض من fc', 'الترددات الأعلى من fc'],
+          ['HPF', 'High Pass Filter', 'الترددات الأعلى من fc', 'الترددات الأخفض من fc'],
+          ['BPF', 'Band Pass Filter', 'النطاق بين fc1 و fc2', 'الأقل من fc1 والأعلى من fc2'],
+          ['BSF', 'Band Stop Filter', 'الأقل من fc1 والأعلى من fc2', 'النطاق بين fc1 و fc2']
+        ]
+      },
+      {
+        id: 'u5',
+        badge: 'ص16 – ص20',
+        title: 'تعديل مطال النبضة PAM ومعدل نايكوست ومصطلحات ص20',
+        analogy: 'تخيّل أنك تصوّر سيارة متحركة بكاميرا: بدل تصوير فيديو متصل يستهلك ذاكرة ضخمة، تلتقط لقطات متتالية (عينات PAM). إذا كانت سرعة التصوير أكبر من ضعف سرعة الحركة (شرط نايكوست)، تستطيع إعادة بناء الحركة كاملة بسلاسة؛ وإلا ستبدو العجلات وكأنها تدور للخلف (الاستعارة Aliasing)!',
+        formula: 'Nyquist Rate = 2·fm   |   شرط الاستعادة: fs > 2·fm   |   الاستعارة: fs - fm < fm',
+        points: [
+          '<strong>تعديل مطال النبضة (<span class="font-code">PAM</span>):</strong> طريقة تعديل فيها <em>مطال</em> كل نبضة يتناسب مع مطال إشارة الرسالة عند لحظة أخذ العينة.',
+          '<strong>ميزتا إرسال PAM (ص17):</strong> (1) الطاقة اللازمة لإرسال النبضات أقل بكثير من التشابهية لصغر فترة النبضة. (2) ملء الفاصل الزمني بين النبضات بعينات رسائل أخرى على نفس القناة عبر تقنية <strong>التجميع بتقسيم الزمن (<span class="font-code">TDM</span>)</strong>.',
+          '<strong>معدل نايكوست (<span class="font-code">Nyquist Rate</span>):</strong> أصغر معدل أخذ عينات نظري ويساوي ضعف أعلى تردد في الرسالة (<span class="font-code">2·fm</span>). مثال: إذا كان <span class="font-code">fm = 3 kHz</span> فإن معدل نايكوست = <span class="font-code">6 kHz</span>، وعملياً نختار <span class="font-code">fs = 8 kHz</span>.',
+          '<strong>شرط إعادة تشكيل الإشارة:</strong> يجب أن يكون <span class="font-code">fs &gt; 2·fm</span>، ويُستخدم <strong>مرشح تمرير منخفض (<span class="font-code">LPF</span>)</strong> لحذف جميع الترددات عدا <span class="font-code">fm</span>.',
+          '<strong>مسافة الحماية والاستعارة (<span class="font-code">Aliasing</span> - ص19):</strong> الفصل بين <span class="font-code">fm</span> وبداية النسخة الأولى <span class="font-code">(fs - fm)</span> ضروري؛ فإذا أصبح <span class="font-code">fs - fm &lt; fm</span> يحدث تداخل يسمى <strong>الاستعارة (Aliasing)</strong> أو تشويه اللغة الزائدة.',
+          '<strong>مصطلحات ص20 المطلوبة:</strong><br>• <strong>تردد القطع (<span class="font-code">Cutoff Frequency</span>):</strong> التردد الذي يتخامد عنده مطال خرج الدارة بمقدار <span class="font-code">-3 dB</span> (أي <span class="font-code">0.707</span> من الدخل).<br>• <strong>PAM ذات القمة المسطحة (<span class="font-code">Flat-Top</span>):</strong> مطال كل نبضة يبقى <em>ثابتاً</em> خلال زمن أخذ العينة.<br>• <strong>PAM الطبيعية (<span class="font-code">Natural</span>):</strong> مطال كل نبضة <em>يتبع</em> مطال إشارة الرسالة خلال زمن أخذ العينة.<br>• <strong>التردد الأساسي (<span class="font-code">Fundamental Frequency</span>):</strong> مركبة التردد الأساسية للموجة أو الإشارة النبضية (ذو أكبر مطال).'
+        ],
+        compareTitle: 'مقارنة PAM الطبيعية مقابل PAM ذات القمة المسطحة',
+        compareHeaders: ['النوع', 'شكل قمة النبضة', 'الدارة العملية على اللوحة'],
+        compareRows: [
+          ['Natural PAM (الطبيعية)', 'مائلة تتبع شكل إشارة الرسالة خلال العينة', 'SAMPLER (Samples)'],
+          ['Flat-Top PAM (المسطحة)', 'مستوية ثابتة المطال خلال زمن العينة', 'SAMPLE & HOLD (S/H)']
+        ]
+      }
+    ];
+
+    /* ===================== PWM/PPM BLOCK DESCRIPTIONS ===================== */
+    const PWM_BLOCKS = {
+      sh: { title: 'دارة العينة والمسك — S / H (Sample & Hold)', text: 'تأخذ عينات من إشارة المعلومات التشابهية (Analog Signal) عند كل نبضة ساعة (Clock) وتمسك قيمتها ثابتة خلال الفترة الزمنية، فينتج في خرجها إشارة PAM ذات قمة مسطحة (درجية).' },
+      clock: { title: 'نبضات الساعة — Clock', text: 'تولد نبضات توقيت دورية منتظمة لتزامن عمل كل من دارة العينة والمسك (S/H) ومولد النبضة المثلثية (Triangle Pulse) في نفس اللحظة تماماً.' },
+      triangle: { title: 'مولد الموجة المثلثية / سن المنشار — Triangle Pulse', text: 'يولد نبضات مثلثية (أو سن منشار Ramp) دورية متزامنة مع الساعة لتُجمع مع خرج S/H وتحويل المطال إلى زمن.' },
+      adder: { title: 'الجامع — Adder', text: 'يجمع خرج دارة S/H (المستوى الثابت لكل عينة) مع الموجة المثلثية، مما يرفع أو يخفض المثلث حسب مطال إشارة المعلومات.' },
+      comp: { title: 'المقارن — Comparator (مع الجهد المرجعي Vr)', text: 'يقارن خرج الجامع مع جهد مرجعي ثابت (Vr): طالما خرج الجامع أكبر من Vr يكون الخرج عالياً (1)، وعندما ينخفض تحته يصبح (0). هكذا تتولد إشارة PWM (عرض النبضة يتناسب طرداً مع مطال الرسالة!).' },
+      mono: { title: 'وحيد الاستقرار / وحيد الاهتزاز — Monostable', text: 'يُقدح عند الحافة الهابطة (نهاية كل نبضة) من إشارة PWM، فيولّد نبضة قصيرة ثابتة العرض والمطال؛ وبما أن نهاية PWM تتحرك زمنياً، يتحرك موقع هذه النبضة فتنتج إشارة PPM!' }
+    };
+
+    /* ===================== 50 MCQs (40 FROM PDF + 10 FROM 2 IMAGES) ===================== */
+    const QUIZ_BANK = [
+      // Section 1: ص2-ص3 (Q1 - Q13)
+      { id:1, cat:'intro', q:'يُعرَّف الاتصال بأنه:', opts:['تحويل الإشارة الرقمية إلى تشابهية فقط','نقل المعلومات من مكان إلى آخر','تضخيم الإشارات الصوتية فقط','حذف الترددات العالية من الإشارة'], ans:1, exp:'التعريف الحرفي للاتصال في ص2: هو نقل المعلومات من مكان إلى آخر.' },
+      { id:2, cat:'intro', q:'من الأجزاء الأساسية لأي نظام اتصالات:', opts:['المرسل، خط النقل (قناة الاتصال)، والمستقبل','المرسل والمستقبل فقط','المرشح والمضخم والهوائي','الهوائي والمكثف والملف'], ans:0, exp:'الأجزاء الأساسية لأي نظام اتصالات هي المرسل، خط النقل (قناة الاتصال)، والمستقبل.' },
+      { id:3, cat:'intro', q:'نظام الاتصال الذي يتم فيه تدفق المعلومات في اتجاه واحد فقط يُسمى:', opts:['نظام ثنائي الاتجاه','نظام وحيد الاتجاه','نظام متعدد القنوات','نظام متوازن'], ans:1, exp:'في النظام وحيد الاتجاه تتدفق المعلومات باتجاه واحد فقط من المرسل إلى المستقبل.' },
+      { id:4, cat:'intro', q:'أجهزة الاستقبال المنزلية كالراديو والتلفزيون تُعد أمثلة عن:', opts:['الاتصال ثنائي الاتجاه','الاتصال وحيد الاتجاه','التعديل الرقمي','التجميع بتقسيم الزمن (TDM)'], ans:1, exp:'الراديو والتلفزيون يستقبلان فقط ولا يرسلان معلومات بالعكس، لذلك هما وحيدا الاتجاه.' },
+      { id:5, cat:'intro', q:'في نظام الاتصال ثنائي الاتجاه تتدفق المعلومات:', opts:['من المرسل إلى المستقبل فقط','في كلا الاتجاهين بنفس الوقت ويوجد مرسلان ومستقبلان','في اتجاه واحد بالتناوب','عبر الأثير فقط دون أسلاك'], ans:1, exp:'في الاتصال ثنائي الاتجاه تتدفق المعلومات بالاتجاهين بنفس الوقت بوجود مرسلين ومستقبلين.' },
+      { id:6, cat:'intro', q:'لأن الإشارة الكهربائية تنتقل بسرعة الضوء فإن الاتصالات اللاسلكية هي عملياً:', opts:['بطيئة جداً','لحظية','غير مستقرة','محدودة ضمن سلك فقط'], ans:1, exp:'لأن سرعة الإشارة الكهربائية هي سرعة الضوء العالية جداً فتصل عملياً في نفس اللحظة.' },
+      { id:7, cat:'intro', q:'يقوم المرسل الراديوي بتحويل:', opts:['الموجات الكهربائية إلى موجات صوتية','الإشارات الصوتية (معلومات) إلى إشارات كهربائية','الإشارات الرقمية إلى صوتية فقط','التردد العالي إلى منخفض'], ans:1, exp:'المرسل الراديوي يحوّل الصوت (معلومات) إلى إشارة كهربائية ليتم إرسالها، والمستقبل يعكس العملية.' },
+      { id:8, cat:'intro', q:'تعبير إشارة الرسالة (Message Signal) يُسمى في بعض المراجع أيضاً:', opts:['إشارة الحامل','إشارة المعلومات (Information / Intelligence Signal)','الإشارة المعدلة','الحزمة الجانبية'], ans:1, exp:'تُسمى إشارة الرسالة في بعض المراجع إشارة المعلومات (Information/Intelligence).' },
+      { id:9, cat:'intro', q:'تقع إشارات الرسائل ضمن المجال الترددي السمعي (AF) حوالي:', opts:['20 Hz → 20 kHz','540 kHz → 1600 kHz','88 MHz → 108 MHz','1 Hz → 100 Hz'], ans:0, exp:'المجال الترددي السمعي (AF) المسموع للإنسان هو من 20 Hz إلى 20 kHz.' },
+      { id:10, cat:'intro', q:'عملية تغيير مواصفات إشارة الحامل مع تغيرات إشارة المعلومات في المرسل تُسمى:', opts:['فك التعديل (Demodulation)','التعديل (Modulation)','الترشيح (Filtering)','التكبير (Amplification)'], ans:1, exp:'التعديل (Modulation) هو عملية تغيير مواصفات الحامل مع تغيرات إشارة المعلومات في المرسل.' },
+      { id:11, cat:'intro', q:'عملية استعادة إشارة المعلومات أو الرسالة من إشارة الحامل المعدلة في المستقبل تُسمى:', opts:['التعديل','فك التعديل (Demodulation)','المزج','النقل الترددي'], ans:1, exp:'فك التعديل يحدث في المستقبل لاستعادة إشارة الرسالة الأصلية من الحامل المعدل.' },
+      { id:12, cat:'intro', q:'يُطلق مفهوم التعديل الزاوي (Angle Modulation) على:', opts:['التعديل السعوي والترددي','التعديل الترددي (FM) والتعديل الطوري (PM)','التعديل السعوي والطوري','تعديل مطال النبضة فقط'], ans:1, exp:'التعديل الترددي (FM) والطوري (PM) يغيران زاوية الإشارة الحاملة فيُسميان التعديل الزاوي.' },
+      { id:13, cat:'intro', q:'لمنع التداخل (Interference) بين أقنية الاتصال الراديوية يتم:', opts:['إرسال جميع القنوات بنفس التردد','الإرسال لكل قناة عند تردد حامل خاص بها','حذف إشارة الرسالة','استخدام إشارة رقمية فقط'], ans:1, exp:'إعطاء كل قناة تردد حامل خاص بها يمنع تداخل القنوات مع بعضها البعض.' },
+
+      // Section 2: ص4-ص5 (Q14 - Q22)
+      { id:14, cat:'terms', q:'الإشارة التي تحتوي على تردد وحيد لإشارة الحامل والحزمتين الجانبيتين (الدنيا والعليا) هي:', opts:['الإشارة المعدلة سعوياً (AM)','SSB','DSB','FM'], ans:0, exp:'إشارة AM الكاملة تحتوي على ثلاث مركبات: الحامل والحزمة الدنيا والحزمة العليا.' },
+      { id:15, cat:'terms', q:'في التعديل السعوي (AM) يتغير .......... إشارة الحامل مع تغير مطال إشارة الرسالة:', opts:['تردد','طور','مطال','عرض نبضة'], ans:2, exp:'الاسم نفسه (التعديل السعوي/المطالي) يدل أن المطال هو الذي يتغير مع إشارة الرسالة.' },
+      { id:16, cat:'terms', q:'في التعديل الزاوي (Angle Modulation) يتغير .......... إشارة الحامل مع تغير مطال إشارة الرسالة:', opts:['مطال','تردد أو طور','استطاعة','عرض الحزمة'], ans:1, exp:'في التعديل الزاوي يتغير التردد (FM) أو الطور (PM) وليس المطال.' },
+      { id:17, cat:'terms', q:'المجال الترددي مقدراً بالهيرتز (Hz) ما بين حدي التردد العلوي والتردد السفلي هو:', opts:['عرض الحزمة (Bandwidth)','عامل التعديل','التردد الأساسي','معدل نايكوست'], ans:0, exp:'عرض الحزمة (Bandwidth) هو الفرق/المجال بين أعلى تردد وأدنى تردد بالهيرتز.' },
+      { id:18, cat:'terms', q:'الإشارة المعدلة سعوياً التي يكون فيها الحامل محذوفاً تاركاً فقط الحزمتين الجانبيتين تُسمى:', opts:['SSB','DSB','AM','PAM'], ans:1, exp:'اختصار DSB يعني حزمتين جانبيتين (Double Sideband) مع حذف الحامل.' },
+      { id:19, cat:'terms', q:'الإشارة المعدلة سعوياً التي تحتوي على حزمة جانبية واحدة فقط (إما العليا أو الدنيا) تُسمى:', opts:['DSB','SSB','AM','FM'], ans:1, exp:'اختصار SSB يعني حزمة جانبية وحيدة (Single Sideband).' },
+      { id:20, cat:'terms', q:'الشكل الموجي للتغيرات المطالية للإشارة المعدلة سعوياً يُسمى:', opts:['المازج','الغلاف (Envelope)','الحزمة الأساسية','الاستعارة'], ans:1, exp:'الغلاف (Envelope) هو الخط الذي يحيط بقمم الإشارة المعدلة سعوياً ويمثل شكل الرسالة.' },
+      { id:21, cat:'terms', q:'الدارة الإلكترونية التي تقوم بمزج ترددين تُسمى:', opts:['المرشح (Filter)','المازج (Mixer)','المضخم (Amplifier)','المحدد (Limiter)'], ans:1, exp:'المازج (Mixer) وظيفته مزج ترددين مختلفين لإنتاج ترددات جديدة (مجموع وفرق).' },
+      { id:22, cat:'terms', q:'الطاقة المشعة المتولدة بواسطة اهتزاز الشحنة الكهربائية هي:', opts:['الأمواج الصوتية','الأمواج الكهرومغناطيسية','الترددات السمعية','النبضات الرقمية'], ans:1, exp:'اهتزاز الشحنات الكهربائية يولّد أمواجاً كهرومغناطيسية مشعة في الفضاء.' },
+
+      // Section 3: AM ص6-7-11 (Q23 - Q30)
+      { id:23, cat:'am', q:'الإشارات التي تكون مستمرة وتتغير بالمطال والتردد والطور هي:', opts:['الإشارات الرقمية','الإشارات التشابهية','الإشارات النبضية','الإشارات المنطقية'], ans:1, exp:'الإشارات التشابهية مستمرة في الزمن وتتغير في المطال والتردد والطور.' },
+      { id:24, cat:'am', q:'الإشارات غير المستمرة وذات مستويين (المستوى المنطقي 1 أو 0) هي:', opts:['الإشارات التشابهية','الإشارات الرقمية','إشارات الرسالة الصوتية','إشارات الحامل الراديوية'], ans:1, exp:'الإشارات الرقمية متقطعة (غير مستمرة) ولها مستويان منطقيان فقط (0 و 1).' },
+      { id:25, cat:'am', q:'عرض حزمة إشارة AM هو:', opts:['مجموع تردد الحامل والرسالة','الفرق ما بين التردد الأعلى والأدنى على جانبي الحامل','تردد الحامل نفسه','نصف تردد الرسالة'], ans:1, exp:'حسب التعريف في ص6: عرض حزمة AM هو الفرق بين أعلى تردد وأدنى تردد على جانبي الحامل.' },
+      { id:26, cat:'am', q:'إذا كانت إشارة الرسالة جيبية بتردد fm فإن الطيف الترددي لإشارة AM يحتوي على:', opts:['مركبة ترددية واحدة هي الحامل','مركبتين هما USB و LSB','ثلاث مركبات: الحامل fc، والحزمة العليا fc+fm، والدنيا fc-fm','أربع مركبات ترددية'], ans:2, exp:'إشارة AM الناتجة عن رسالة جيبية تحوي الحامل fc و fc+fm و fc-fm.' },
+      { id:27, cat:'am', q:'إذا كان fc = 2000 kHz و fm = 4 kHz فإن تردد الحزمة العليا (USB) يساوي:', opts:['1996 kHz','2004 kHz','2000 kHz','2008 kHz'], ans:1, exp:'الحزمة الجانبية العليا تُحسب بالجمع: USB = fc + fm = 2000 + 4 = 2004 kHz.' },
+      { id:28, cat:'am', q:'حزمة الترددات التي تشغلها إشارة الرسالة تُسمى:', opts:['الحزمة الأساسية (Baseband)','الحزمة الجانبية العليا','عرض الحزمة','نقل التردد'], ans:0, exp:'الحزمة الأساسية (Baseband) هي مجال ترددات إشارة الرسالة الأصلية قبل التعديل.' },
+      { id:29, cat:'am', q:'النسبة ما بين مطال إشارة الرسالة ومطال إشارة الحامل غير المعدل هي:', opts:['ما فوق التعديل','عامل التعديل (Modulation Index - m)','معدل نايكوست','عرض الحزمة'], ans:1, exp:'عامل التعديل (m) هو نسبة مطال إشارة الرسالة إلى مطال إشارة الحامل غير المعدل.' },
+      { id:30, cat:'am', q:'يحدث ما فوق التعديل (Overmodulation) عندما:', opts:['يكون عامل التعديل أصغر من واحد (m < 1)','يكون عامل التعديل أكبر من واحد (m > 1)','يكون مطال الحامل أكبر من مطال الرسالة','ينعدم تردد إشارة الرسالة'], ans:1, exp:'إذا زاد مطال الرسالة عن مطال الحامل يصبح الكسر أكبر من واحد (m > 1) ويحدث تعديل زائد.' },
+
+      // Section 4: Filters (Q31 - Q34)
+      { id:31, cat:'filters', q:'المرشح الذي يمرر الترددات الأخفض من تردد القطع ويمنع الأعلى منها هو:', opts:['HPF','LPF','BPF','BSF'], ans:1, exp:'LPF اختصار Low Pass Filter أي يمرر الترددات المنخفضة فقط.' },
+      { id:32, cat:'filters', q:'المرشح الذي يمرر الترددات الأعلى من تردد القطع ويخمد الأخفض منها هو:', opts:['LPF','HPF','BPF','BSF'], ans:1, exp:'HPF اختصار High Pass Filter أي يمرر الترددات العالية فقط.' },
+      { id:33, cat:'filters', q:'المرشح الذي يسمح لنطاق معين من الترددات بالمرور ويمنع الأعلى والأقل منه هو:', opts:['LPF','HPF','BPF','BSF'], ans:2, exp:'BPF اختصار Band Pass Filter أي يمرر حزمة (نطاق) معين من الترددات.' },
+      { id:34, cat:'filters', q:'المرشح الذي يمنع مرور نطاق معين من الترددات ويمرر ما تبقى هو:', opts:['LPF','HPF','BPF','BSF'], ans:3, exp:'BSF اختصار Band Stop Filter أي يمنع حزمة معينة ويمرر الباقي.' },
+
+      // Section 5: PAM & Nyquist (Q35 - Q40)
+      { id:35, cat:'pam', q:'في تعديل مطال النبضة (PAM) يتناسب .......... كل نبضة مع مطال إشارة الرسالة عند لحظة أخذ العينة:', opts:['تردد','مطال','طور','عرض'], ans:1, exp:'PAM هو تعديل مطال النبضة (Pulse Amplitude Modulation) فالمطال هو المتغير.' },
+      { id:36, cat:'pam', q:'تقنية ملء الفاصل الزمني بين نبضات PAM بعينات رسائل أخرى لإرسال عدة رسائل معاً على قناة واحدة تُسمى:', opts:['التجميع بتقسيم الزمن (TDM)','التعديل الزاوي','الحزمة الجانبية الوحيدة','نقل التردد'], ans:0, exp:'TDM هو التجميع بتقسيم الزمن (Time Division Multiplexing) للاستفادة من الفراغ بين النبضات.' },
+      { id:37, cat:'pam', q:'لإعادة تشكيل إشارة الرسالة الأصلية من إشارة PAM يجب أن يكون تردد أخذ العينات (fs):', opts:['أصغر من fm','مساوياً لـ fm','أكبر من ضعف أعلى تردد في إشارة الرسالة (fs > 2fm)','نصف أعلى تردد في إشارة الرسالة'], ans:2, exp:'لضمان عدم تداخل الأطياف وإمكانية استعادة الإشارة نطبق fs > 2fm.' },
+      { id:38, cat:'pam', q:'إذا كان أعلى تردد في إشارة الرسالة fm = 3 kHz فإن معدل نايكوست يساوي:', opts:['3 kHz','6 kHz','1.5 kHz','9 kHz'], ans:1, exp:'معدل نايكوست يساوي ضعف أعلى تردد في الرسالة: 2 × 3 kHz = 6 kHz.' },
+      { id:39, cat:'pam', q:'التردد الذي عنده يتخامد مطال خرج الدارة (المرشح) بمقدار -3 dB (أي 0.707 من الدخل) هو:', opts:['التردد الأساسي','تردد القطع (Cutoff Frequency)','معدل نايكوست','تردد الحامل'], ans:1, exp:'التعريف الرسمي لتردد القطع في ص20: التردد الذي ينخفض عنده الخرج بمقدار -3 dB (0.707).' },
+      { id:40, cat:'pam', q:'في إشارات PAM ذات القمة المسطحة (Flat-Top) فإن مطال كل نبضة خلال زمن أخذ العينات:', opts:['يبقى ثابتاً','يتبع مطال إشارة الرسالة','ينعدم إلى الصفر','يتغير بتغير الطور'], ans:0, exp:'في Flat-Top قمة النبضة مسطحة أي ثابتة المطال خلال زمن العينة (عكس الطبيعية التي تتبع الموجة).' },
+
+      // Section 6: Focus on the 2 Uploaded Images (Q41 - Q50)
+      { id:41, cat:'images', q:'[صورة 1] في المخطط الصندوقي لتوليد PWM و PPM، ما هو خرج دارة المقارن (Comparator)؟', opts:['إشارة PAM مسطحة','إشارة PWM','إشارة PPM','الموجة المثلثية'], ans:1, exp:'حسب المخطط الصندوقي في الصورة 1: خرج المقارن هو إشارة PWM، وبعدها تدخل إلى وحيد الاستقرار لتوليد PPM.' },
+      { id:42, cat:'images', q:'[صورة 1] لتحويل إشارة PWM إلى إشارة PPM نمرر إشارة PWM عبر دارة:', opts:['جامع (Adder)','مرشح تمرير منخفض (LPF)','وحيد الاستقرار / الاهتزاز (Monostable)','هزاز متحكم بالجهد (VCO)'], ans:2, exp:'دارة وحيد الاهتزاز (Monostable) تولّد نبضة ثابتة العرض عند الحافة الهابطة لكل نبضة PWM فتنتج إشارة PPM.' },
+      { id:43, cat:'images', q:'[صورة 1] في مخطط توليد PTM، تقوم دارة الجامع (Adder) بجمع إشارة خرج S/H مع:', opts:['الجهد المرجعي Vr','النبضة المثلثية (Triangle Pulse)','إشارة PPM','إشارة الحامل الجيبي'], ans:1, exp:'يدخل إلى الجامع (Adder) كل من خرج دارة S/H والنبضة المثلثية (Triangle Pulse) المتزامنة مع الساعة.' },
+      { id:44, cat:'images', q:'[صورة 1] ينقسم تعديل زمن النبضة (PTM) إلى نوعين هما:', opts:['AM و FM','PAM و PCM','تعديل عرض النبضة (PWM) وتعديل موقع النبضة (PPM)','DSB و SSB'], ans:2, exp:'النص الحرفي في الصورة 1: تعديل زمن النبضة (PTM) وله نوعان: تعديل عرض النبضة (PWM) وتعديل موقع النبضة (PPM).' },
+      { id:45, cat:'images', q:'[صورة 2] ما هي دارة التعديل المستخدمة لتوليد إشارة FM في العملي؟', opts:['كاشف الغلاف (Envelope Detector)','الهزاز المتحكم به بالجهد (VCO)','دارة العينة والمسك (S/H)','المرشح المنخفض (LPF)'], ans:1, exp:'يُستخدم الهزاز المتحكم به بالجهد (VCO / VCO-LO) لتعديل التردد FM لأن تردد خرجه يتغير بتغير جهد إشارة الرسالة.' },
+      { id:46, cat:'images', q:'[صورة 2] ما هي دارة فك التعديل (الكشف) لإشارة FM؟', opts:['حلقة القفل الطوري (PLL) أو الكاشف التربيعي','المعدل المتوازن','الجامع (Adder)','وحيد الاهتزاز'], ans:0, exp:'كاشف FM المدروس في النوطة هو حلقة القفل الطوري (PLL) وكذلك الكاشف التربيعي (Quadrature Detector).' },
+      { id:47, cat:'images', q:'[صورة 2] ما هي دارة فك التعديل (الكشف) لإشارة AM؟', opts:['كاشف الغلاف (Envelope Detector)','VCO','SAMPLE HOLD','Monostable'], ans:0, exp:'يُستخدم كاشف الغلاف (مقوم نصف موجة + مرشح RC منخفض) لاستعادة إشارة الرسالة من غلاف إشارة AM.' },
+      { id:48, cat:'images', q:'[صورة 2] ما هي الدارة المستخدمة لفك تعديل (كشف) إشارة PAM بنوعيها (S و S/H)؟', opts:['مرشح تمرير عالي (HPF)','مرشح تمرير منخفض (LPF)','المازج (Mixer)','المقارن (Comparator)'], ans:1, exp:'مرشح التمرير المنخفض (LPF / FILTER) يحذف الترددات العالية والنسخ ويمرر إشارة الرسالة الأصلية فقط.' },
+      { id:49, cat:'images', q:'[صورة 2] في تعديل النبض المرمّز (PCM)، ما هي المراحل الثلاث لتحويل الإشارة التشابهية إلى رقمية؟', opts:['المزج، التكبير، الترشيح','أخذ العينات (Sampling)، التكميم (Quantization)، والترميز (Encoding)','التعديل، الكشف، التضخيم','الجمع، المقارنة، الاهتزاز'], ans:1, exp:'PCM يحوّل الإشارة التشابهية إلى بتات رقمية (0 و 1) عبر أخذ العينات ثم التكميم ثم الترميز.' },
+      { id:50, cat:'images', q:'[صورة 2] لتوليد إشارة PAM ذات قمة مسطحة على لوحة التجارب نستخدم دارة:', opts:['SAMPLER فقط','SAMPLE & HOLD (S/H)','VCO-LO','Envelope Detector'], ans:1, exp:'دارة SAMPLER تعطي PAM طبيعية (Samples)، بينما دارة SAMPLE & HOLD تعطي PAM ذات قمة مسطحة (Flat-Top).' }
+    ];
+
+    /* ===================== 24 FLASHCARDS ===================== */
+    const FLASHCARDS = [
+      { cat:'ص2', front:'تعريف الاتصال + أجزائه الأساسية', back:'نقل المعلومات من مكان إلى آخر. أجزائه الأساسية: المرسل، خط النقل (قناة الاتصال)، والمستقبل.' },
+      { cat:'ص2', front:'الفرق بين الاتصال وحيد الاتجاه وثنائي الاتجاه', back:'وحيد الاتجاه: تدفق المعلومات باتجاه واحد فقط (الراديو، التلفزيون). ثنائي الاتجاه: بالاتجاهين بنفس الوقت بوجود مرسلين ومستقبلين.' },
+      { cat:'ص3', front:'المجال الترددي لإشارة الرسالة (AF) وإشارة الحامل (RF)', back:'الرسالة (AF): 20 Hz → 20 kHz.\nالحامل (RF): 10 kHz → 1000 GHz.' },
+      { cat:'ص3', front:'التعديل (Modulation) مقابل فك التعديل (Demodulation)', back:'التعديل: تغيير مواصفات الحامل (مطال/تردد/طور) مع تغيرات الرسالة في المرسل.\nفك التعديل: استعادة الرسالة من الحامل المعدل في المستقبل.' },
+      { cat:'ص3', front:'ما هو التعديل الزاوي (Angle Modulation)؟', back:'يشمل التعديل الترددي (FM) والتعديل الطوري (PM)؛ يتغير فيه تردد أو طور الحامل مع تغير مطال الرسالة.' },
+      { cat:'ص4–5', front:'الفرق بين AM و DSB و SSB', back:'AM: الحامل + الحزمتين الجانبيتين.\nDSB: الحامل محذوف + الحزمتين فقط.\nSSB: حزمة جانبية واحدة فقط (عليا أو دنيا).' },
+      { cat:'ص5', front:'الغلاف (Envelope) والمازج (Mixer)', back:'الغلاف: الشكل الموجي للتغيرات المطالية لإشارة AM.\nالمازج: دارة إلكترونية تمزج ترددين.' },
+      { cat:'ص6', front:'الإشارات التشابهية مقابل الإشارات الرقمية', back:'التشابهية: مستمرة وتتغير بالمطال والتردد والطور.\nالرقمية: غير مستمرة وذات مستويين منطقيين فقط (1 و 0).' },
+      { cat:'ص7', front:'معادلات طيف إشارة AM وعرض الحزمة', back:'USB = fc + fm\nLSB = fc - fm\nBW = USB - LSB = 2 × fm' },
+      { cat:'ص7', front:'البث التجاري AM وعرض حزمته', back:'المجال: 540 kHz → 1600 kHz، وعرض الحزمة حوالي 10 kHz (مثال: محطة 710 تبث من 705 إلى 715 kHz).' },
+      { cat:'ص11', front:'الحزمة الأساسية (Baseband)', back:'حزمة الترددات التي تشغلها إشارة الرسالة الأصلية قبل التعديل.' },
+      { cat:'ص11', front:'عامل التعديل (m) وما فوق التعديل (Overmodulation)', back:'عامل التعديل m = مطال الرسالة / مطال الحامل غير المعدل.\nيحدث ما فوق التعديل عندما m > 1 (مطال الرسالة > مطال الحامل).' },
+      { cat:'ص9–10', front:'المرشحات الأربعة واختصاراتها', back:'LPF: يمرر المنخفض | HPF: يمرر العالي\nBPF: يمرر حزمة (fc1–fc2) | BSF: يمنع حزمة ويمرر الباقي.' },
+      { cat:'ص20', front:'تردد القطع (Cutoff Frequency)', back:'التردد الذي يتخامد عنده مطال خرج الدارة (المرشح) بمقدار -3 dB (أي 0.707 من الدخل).' },
+      { cat:'ص17', front:'ميزتا إرسال PAM وتقنية TDM', back:'1) طاقة إرسال أقل بكثير من التشابهية.\n2) ملء الفاصل بين النبضات برسائل أخرى على نفس القناة عبر TDM (التجميع بتقسيم الزمن).' },
+      { cat:'ص17–20', front:'معدل نايكوست (Nyquist Rate) وشرط الاستعادة', back:'معدل نايكوست = 2 × fm (ضعف أعلى تردد بالرسالة).\nوللاستعادة السليمة يجب أن يكون fs > 2fm (مثال fm=3kHz ← نايكوست 6kHz ← نختار 8kHz).' },
+      { cat:'ص19', front:'الاستعارة (Aliasing)', back:'حالة في PAM عندما يكون تردد الحزمة الدنيا للنسخة الأولى (fs - fm) أقل من أعلى تردد للرسالة (fm)، وتُسمى تشويه اللغة الزائدة.' },
+      { cat:'ص20', front:'PAM الطبيعية (Natural) مقابل المسطحة (Flat-Top)', back:'الطبيعية: مطال النبضة يتبع إشارة الرسالة خلال زمن العينة (SAMPLER).\nالمسطحة: مطال النبضة يبقى ثابتاً خلال زمن العينة (SAMPLE & HOLD).' },
+      { cat:'صورة 1', front:'ترتيب كتل المخطط الصندوقي لـ PWM و PPM', back:'Analog → S/H (مع Clock) → Adder (مع Triangle من Clock) → Comparator (مع Vr) → خرج PWM → Monostable → خرج PPM.' },
+      { cat:'صورة 1', front:'كيف تتولد إشارة PPM من إشارة PWM؟', back:'بإدخال إشارة PWM إلى دارة وحيد الاستقرار/الاهتزاز (Monostable) التي تُقدح عند الحافة الهابطة لنبضة PWM وتخرج نبضة ثابتة العرض يتغير موقعها.' },
+      { cat:'صورة 2', front:'دارتا التعديل وفك التعديل لـ AM', back:'التعديل: المعدل السعوي / المتوازن (AM Modulator).\nفك التعديل: كاشف الغلاف (Envelope Detector).' },
+      { cat:'صورة 2', front:'دارتا التعديل وفك التعديل لـ FM', back:'التعديل: الهزاز المتحكم بالجهد (VCO).\nفك التعديل: حلقة القفل الطوري (PLL) أو الكاشف التربيعي.' },
+      { cat:'صورة 2', front:'دارتا التعديل وفك التعديل لـ PAM', back:'التعديل: SAMPLER (طبيعية) أو SAMPLE & HOLD (مسطحة).\nفك التعديل: مرشح تمرير منخفض (LPF / FILTER).' },
+      { cat:'صورة 2', front:'تعريف PWM وتعريف PCM', back:'PWM: تغيير عرض النبضة تبعاً لمطال المعلومات مع ثبات المطال.\nPCM: تحويل الإشارة التشابهية لرقمية عبر: أخذ العينات + التكميم + الترميز.' }
+    ];
+
+    /* ===================== APP STATE ===================== */
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isLitePerf = () => document.documentElement.getAttribute('data-perf') === 'lite';
+
+    const state = {
+      page: 'overview',
+      activeUnit: 'u1',
+      unitViewMode: 'all', // all | simple | exam | compare
+      activeSim: 'am',
+      filterType: 'LPF',
+      pamType: 'natural',
+      pamTDM: false,
+      drawStep: 0, // 0 = all 5 signals, 1..5 = progressive steps
+      quizCat: 'all',
+      quizList: [],
+      quizIdx: 0,
+      quizAnswers: {},
+      quizRetryMissed: false,
+      fcIdx: 0,
+      progress: { doneUnits: [], bestQuiz: 0 }
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (Array.isArray(saved.doneUnits)) state.progress.doneUnits = saved.doneUnits;
+      if (typeof saved.bestQuiz === 'number') state.progress.bestQuiz = saved.bestQuiz;
+    } catch (e) {}
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch (e) {}
+      updateDashboardStats();
+    }
+
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function updateDashboardStats() {
+      const done = state.progress.doneUnits.length;
+      const pct = Math.round((done / UNITS.length) * 100);
+      document.getElementById('stat-mastery').textContent = `${pct}%`;
+      document.getElementById('stat-units-done').textContent = done;
+      document.getElementById('bar-mastery').style.width = `${pct}%`;
+      document.getElementById('stat-quiz-best').textContent = `${state.progress.bestQuiz}/50`;
+      document.getElementById('bar-quiz').style.width = `${Math.round((state.progress.bestQuiz / 50) * 100)}%`;
+    }
+
+    /* ===================== NAVIGATION & INTRO ===================== */
+    function updateSidebarPill() {
+      const pill = document.getElementById('sb-active-pill');
+      const active = document.querySelector('#sb-nav-list .sb-item.active');
+      if (!pill || !active || active.style.display === 'none') { if (pill) pill.style.opacity = '0'; return; }
+      pill.style.opacity = '1';
+      pill.style.transform = `translate3d(0, ${active.offsetTop}px, 0)`;
+    }
+
+    function setSidebarCollapsed(collapsed) {
+      document.getElementById('glass-sidebar').classList.toggle('collapsed', collapsed);
+      requestAnimationFrame(updateSidebarPill);
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById('glass-sidebar').classList.remove('mobile-open');
+      document.getElementById('sb-backdrop').classList.remove('open');
+      document.body.classList.remove('drawer-locked');
+    }
+
+    function triggerStaggerElements(elements, baseDelay = 35, step = 65, maxDelay = 380) {
+      if (!elements || !elements.length) return;
+      const lite = isLitePerf();
+      const s = lite ? Math.round(step * 0.5) : step;
+      const m = lite ? 180 : maxDelay;
+      const cleanupDur = lite ? 420 : 960;
+      elements.forEach((el, idx) => {
+        el.classList.remove('anim-in');
+        el.style.setProperty('--stagger', `${Math.min(baseDelay + idx * s, m)}ms`);
+      });
+      void document.body.offsetWidth;
+      elements.forEach((el) => {
+        el.classList.add('anim-in');
+        const d = parseInt(el.style.getPropertyValue('--stagger'), 10) || 0;
+        clearTimeout(el._animTimer);
+        el._animTimer = setTimeout(() => el.classList.remove('anim-in'), d + cleanupDur);
+      });
+    }
+
+    function switchPage(pageId) {
+      state.page = pageId;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.toggle('hidden', el.id !== `page-${pageId}`));
+      document.querySelectorAll('#sb-nav-list .sb-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageId));
+      closeMobileDrawer();
+      const sec = document.getElementById(`page-${pageId}`);
+      if (sec) triggerStaggerElements(Array.from(sec.querySelectorAll(':scope > .card')), 35, 65, 340);
+      requestAnimationFrame(() => {
+        updateSidebarPill();
+        if (pageId === 'simulators') { drawAMSim(); drawFilterSim(); drawPAMSim(); }
+        if (pageId === 'pwm-ppm') { drawPWMPPM(); }
+      });
+    }
+
+    function runGlassIntro() {
+      const overlay = document.getElementById('altalla-intro');
+      const lite = isLitePerf();
+      let seen = false;
+      try { seen = sessionStorage.getItem('altalla_intro_seen') === '1'; } catch (e) {}
+      if (!overlay || reducedMotion || (lite && seen)) {
+        if (overlay) overlay.remove();
+        document.body.classList.remove('intro-active');
+        return;
+      }
+      if (lite) { try { sessionStorage.setItem('altalla_intro_seen', '1'); } catch (e) {} }
+      let dismissed = false;
+      function dismiss() {
+        if (dismissed) return;
+        dismissed = true;
+        overlay.classList.add('intro-exit');
+        document.body.classList.remove('intro-active');
+        document.body.classList.add('app-entering');
+        setTimeout(() => { overlay.style.display = 'none'; }, lite ? 340 : 540);
+        setTimeout(() => { document.body.classList.remove('app-entering'); }, lite ? 600 : 1000);
+      }
+      overlay.addEventListener('click', dismiss, { once: true });
+      setTimeout(dismiss, lite ? 400 : 760);
+    }
+
+    function runPerfWatchdog() {
+      if (isLitePerf() || reducedMotion) return;
+      let frames = 0, slow = 0, last = performance.now();
+      function sample(now) {
+        if (document.hidden) return;
+        const dt = now - last; last = now;
+        if (dt > 34) slow++;
+        frames++;
+        if (frames < 24) requestAnimationFrame(sample);
+        else if (slow >= 10) {
+          document.documentElement.setAttribute('data-perf', 'lite');
+          try { sessionStorage.setItem('altalla_perf_lite', '1'); } catch (e) {}
+        }
+      }
+      setTimeout(() => { if (!document.hidden && !isLitePerf()) { last = performance.now(); requestAnimationFrame(sample); } }, 1600);
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      if (isDark) document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDark ? '#05080f' : '#cfd6df');
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    /* ===================== CURRICULUM RENDERER ===================== */
+    function renderCurriculum() {
+      const tabsEl = document.getElementById('unit-tabs');
+      tabsEl.innerHTML = UNITS.map((u, idx) => {
+        const done = state.progress.doneUnits.includes(u.id);
+        return `<button type="button" class="btn-pill-outline ${state.activeUnit === u.id ? 'active' : ''}" onclick="selectUnit('${u.id}')">
+          ${done ? '✅' : `0${idx+1}`} ${esc(u.badge)}
+        </button>`;
+      }).join('');
+
+      const u = UNITS.find(x => x.id === state.activeUnit) || UNITS[0];
+      const isDone = state.progress.doneUnits.includes(u.id);
+      const m = state.unitViewMode;
+
+      const host = document.getElementById('unit-content-host');
+      host.innerHTML = `
+        <div class="card card-white glass-surface">
+          <div class="card-head">
+            <div>
+              <span class="pill-tag cyan">${esc(u.badge)}</span>
+              <h3 class="card-title" style="margin-top:6px;">${esc(u.title)}</h3>
+            </div>
+            <div class="tab-row">
+              <div class="mode-pills">
+                <button type="button" class="mode-pill ${m==='all'?'active':''}" onclick="setUnitView('all')">الكل</button>
+                <button type="button" class="mode-pill ${m==='simple'?'active':''}" onclick="setUnitView('simple')">💡 التشبيه المبسط</button>
+                <button type="button" class="mode-pill ${m==='exam'?'active':''}" onclick="setUnitView('exam')">📋 النقاط الحرفية</button>
+                <button type="button" class="mode-pill ${m==='compare'?'active':''}" onclick="setUnitView('compare')">📊 جدول المقارنة</button>
+              </div>
+              <button type="button" class="btn-pill-dark" onclick="toggleUnitDone('${u.id}')">${isDone ? '✅ مكتملة' : 'تحديد كمفهومة ✓'}</button>
+            </div>
+          </div>
+
+          ${u.excludedNote ? `<div class="warn-box" style="margin-bottom:14px;">⚠️ <strong>انتبه للمحذوفات:</strong> ${esc(u.excludedNote)}</div>` : ''}
+
+          ${(m==='all' || m==='simple') ? `
+            <div class="analogy-box" style="margin-bottom:14px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:4px;">💡 افهمها بتشبيه واقعي (قبل الحفظ):</div>
+              <p style="font-size:13.5px;">${esc(u.analogy)}</p>
+            </div>
+          ` : ''}
+
+          ${u.formula && (m==='all' || m==='exam') ? `<div class="formula-bar" style="margin-bottom:14px;">${esc(u.formula)}</div>` : ''}
+
+          ${(m==='all' || m==='exam') ? `
+            <div class="sub-box" style="margin-bottom:14px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:10px;">📋 النقاط الامتحانية الحرفية من النوطة:</div>
+              <ul style="padding-inline-start:20px; display:flex; flex-direction:column; gap:8px; font-size:13.5px;">
+                ${u.points.map(p => `<li>${p}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          ${(m==='all' || m==='compare') ? `
+            <div style="margin-top:4px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:8px;">📊 ${esc(u.compareTitle)}</div>
+              <div class="table-wrap">
+                <table class="glass-table">
+                  <thead><tr>${u.compareHeaders.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+                  <tbody>
+                    ${u.compareRows.map(row => `<tr>${row.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function selectUnit(id) { state.activeUnit = id; renderCurriculum(); }
+    function setUnitView(mode) { state.unitViewMode = mode; renderCurriculum(); }
+    function toggleUnitDone(id) {
+      const i = state.progress.doneUnits.indexOf(id);
+      if (i === -1) { state.progress.doneUnits.push(id); showToast('✅ ممتاز! تم تسجيل الوحدة كمفهومة'); }
+      else { state.progress.doneUnits.splice(i, 1); showToast('تم إلغاء تحديد الوحدة'); }
+      saveProgress();
+      renderCurriculum();
+    }
+
+    /* ===================== CANVAS HELPERS ===================== */
+    function setupHiDPI(canvas, h) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.parentElement.clientWidth - 28;
+      canvas.width = Math.max(300, w) * dpr;
+      canvas.height = h * dpr;
+      canvas.style.height = h + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: Math.max(300, w), h };
+    }
+
+    function drawGrid(ctx, w, h, rows = 4, cols = 10) {
+      ctx.fillStyle = '#050a12';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i < rows; i++) {
+        const y = (h / rows) * i;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      for (let j = 1; j < cols; j++) {
+        const x = (w / cols) * j;
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+    }
+
+    /* ===================== SIM 1: AM & SPECTRUM ===================== */
+    function setAMPreset(fc, fm, m) {
+      document.getElementById('in-am-fc').value = fc;
+      document.getElementById('in-am-fm').value = fm;
+      document.getElementById('in-am-m').value = m;
+      drawAMSim();
+      showToast(`تم تطبيق المثال: fc=${fc} kHz, fm=${fm} kHz, m=${m}`);
+    }
+
+    function drawAMSim() {
+      const fc = parseFloat(document.getElementById('in-am-fc').value);
+      const fm = parseFloat(document.getElementById('in-am-fm').value);
+      const m = parseFloat(document.getElementById('in-am-m').value);
+
+      document.getElementById('val-am-fc').textContent = `${fc} kHz`;
+      document.getElementById('val-am-fm').textContent = `${fm} kHz`;
+      document.getElementById('val-am-m').textContent = `${m.toFixed(2)} (${Math.round(m*100)}%)`;
+
+      const lsb = fc - fm, usb = fc + fm, bw = 2 * fm;
+      document.getElementById('out-am-lsb').textContent = `${lsb} kHz`;
+      document.getElementById('out-am-fc').textContent = `${fc} kHz`;
+      document.getElementById('out-am-usb').textContent = `${usb} kHz`;
+      document.getElementById('out-am-bw').textContent = `${bw} kHz`;
+      document.getElementById('am-bw-badge').textContent = `BW = ${bw} kHz`;
+
+      const badge = document.getElementById('am-status-badge');
+      if (m > 1.001) {
+        badge.className = 'pill-tag rose';
+        badge.textContent = '⚠️ ما فوق التعديل (Overmodulation m > 1)';
+      } else if (Math.abs(m - 1) <= 0.01) {
+        badge.className = 'pill-tag amber';
+        badge.textContent = 'تعديل أعظمي 100% (m = 1)';
+      } else {
+        badge.className = 'pill-tag emerald';
+        badge.textContent = 'تعديل سليم (m < 1)';
+      }
+
+      // Time Domain Canvas
+      const cTime = document.getElementById('canvas-am-time');
+      if (!cTime || cTime.offsetParent === null) return;
+      const { ctx, w, h } = setupHiDPI(cTime, 240);
+      drawGrid(ctx, w, h, 4, 8);
+      const mid = h / 2;
+      const ampBase = h * 0.22;
+
+      // Axis
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+      ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+
+      // Carrier modulated waveform
+      const cyclesMsg = 2.5;
+      const cyclesCar = 34;
+      ctx.beginPath();
+      ctx.strokeStyle = m > 1 ? '#fb7185' : '#38bdf8';
+      ctx.lineWidth = 1.6;
+      for (let x = 0; x <= w; x++) {
+        const t = x / w;
+        const env = 1 + m * Math.sin(2 * Math.PI * cyclesMsg * t);
+        const y = mid - env * ampBase * Math.sin(2 * Math.PI * cyclesCar * t);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Upper & Lower Envelope
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = m > 1 ? '#fde047' : '#34d399';
+      ctx.lineWidth = 2;
+      [1, -1].forEach(sign => {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x++) {
+          const t = x / w;
+          const env = 1 + m * Math.sin(2 * Math.PI * cyclesMsg * t);
+          const y = mid - sign * env * ampBase;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Frequency Spectrum Canvas
+      const cFreq = document.getElementById('canvas-am-freq');
+      const f = setupHiDPI(cFreq, 240);
+      drawGrid(f.ctx, f.w, f.h, 4, 6);
+      const baseY = f.h - 36;
+      f.ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+      f.ctx.lineWidth = 1.5;
+      f.ctx.beginPath(); f.ctx.moveTo(24, baseY); f.ctx.lineTo(f.w - 20, baseY); f.ctx.stroke();
+
+      const cx = f.w / 2;
+      const spread = Math.min(f.w * 0.30, 26 + fm * 11);
+      const carH = 145;
+      const sbH = Math.min(130, carH * (m / 2));
+
+      function drawSpike(x, height, color, label, freqTxt) {
+        f.ctx.strokeStyle = color;
+        f.ctx.lineWidth = 4;
+        f.ctx.beginPath(); f.ctx.moveTo(x, baseY); f.ctx.lineTo(x, baseY - height); f.ctx.stroke();
+        f.ctx.fillStyle = color;
+        f.ctx.beginPath(); f.ctx.arc(x, baseY - height, 4.5, 0, Math.PI * 2); f.ctx.fill();
+        f.ctx.font = '700 12px "IBM Plex Mono", monospace';
+        f.ctx.textAlign = 'center';
+        f.ctx.fillText(label, x, baseY - height - 10);
+        f.ctx.fillStyle = '#cbd5e1';
+        f.ctx.font = '600 11px "IBM Plex Mono", monospace';
+        f.ctx.fillText(freqTxt, x, baseY + 18);
+      }
+
+      drawSpike(cx - spread, sbH, '#38bdf8', 'LSB', `${lsb} kHz`);
+      drawSpike(cx, carH, '#f8fafc', 'Carrier (fc)', `${fc} kHz`);
+      drawSpike(cx + spread, sbH, '#34d399', 'USB', `${usb} kHz`);
+
+      // Bandwidth bracket
+      f.ctx.strokeStyle = '#fbbf24';
+      f.ctx.lineWidth = 1.6;
+      f.ctx.setLineDash([4, 3]);
+      f.ctx.beginPath();
+      f.ctx.moveTo(cx - spread, 28); f.ctx.lineTo(cx + spread, 28);
+      f.ctx.stroke();
+      f.ctx.setLineDash([]);
+      f.ctx.fillStyle = '#fde68a';
+      f.ctx.font = '700 12px "IBM Plex Mono", monospace';
+      f.ctx.fillText(`BW = 2fm = ${bw} kHz`, cx, 20);
+    }
+
+    /* ===================== SIM 2: FILTERS ===================== */
+    const FILTER_META = {
+      LPF: { title: 'مرشح التمرير المنخفض (Low Pass Filter - LPF)', exp: 'يمرر الترددات الأخفض من تردد القطع fc ويمنع الترددات الأعلى منه. يُستخدم في مستقبل PAM و AM لاستعادة إشارة الرسالة الأصلية.' },
+      HPF: { title: 'مرشح التمرير العالي (High Pass Filter - HPF)', exp: 'يمرر الترددات الأعلى من تردد القطع fc ويخمد الترددات الأخفض منه.' },
+      BPF: { title: 'مرشح تمرير حزمة (Band Pass Filter - BPF)', exp: 'يسمح فقط لنطاق الترددات المحصور بين fc1 و fc2 بالمرور، ويمنع الترددات الأقل من fc1 والأعلى من fc2.' },
+      BSF: { title: 'مرشح منع حزمة (Band Stop Filter - BSF)', exp: 'يمنع مرور الترددات الواقعة بين fc1 و fc2، ويمرر ما تبقى (الترددات الأدنى والأعلى).' }
+    };
+
+    function filterGain(type, freq, fc1, fc2) {
+      const n = 6; // steepness
+      if (type === 'LPF') return 1 / Math.sqrt(1 + Math.pow(freq / fc1, 2 * n));
+      if (type === 'HPF') return 1 / Math.sqrt(1 + Math.pow(fc1 / Math.max(freq, 0.01), 2 * n));
+      if (type === 'BPF') {
+        const lo = Math.min(fc1, fc2 - 1), hi = Math.max(fc2, lo + 1);
+        const g1 = 1 / Math.sqrt(1 + Math.pow(lo / Math.max(freq, 0.01), 2 * n));
+        const g2 = 1 / Math.sqrt(1 + Math.pow(freq / hi, 2 * n));
+        return g1 * g2;
+      }
+      // BSF
+      const lo = Math.min(fc1, fc2 - 1), hi = Math.max(fc2, lo + 1);
+      const center = (lo + hi) / 2;
+      const half = Math.max((hi - lo) / 2, 0.8);
+      const dist = Math.abs(freq - center) / half;
+      return 1 / Math.sqrt(1 + Math.pow(1 / Math.max(dist, 0.01), 2 * n));
+    }
+
+    function drawFilterSim() {
+      const c = document.getElementById('canvas-filter');
+      if (!c || c.offsetParent === null) return;
+      const fIn = parseFloat(document.getElementById('in-f-in').value);
+      let fc1 = parseFloat(document.getElementById('in-f-c1').value);
+      let fc2 = parseFloat(document.getElementById('in-f-c2').value);
+      const type = state.filterType;
+      const isBand = (type === 'BPF' || type === 'BSF');
+      document.getElementById('ctrl-f-c2-wrap').classList.toggle('hidden', !isBand);
+      document.getElementById('lbl-f-c1').innerHTML = isBand ? 'تردد القطع السفلي (<span class="font-code">fc1</span>)' : 'تردد القطع (<span class="font-code">fc</span>)';
+      if (isBand && fc2 <= fc1 + 1.5) { fc2 = Math.min(19.5, fc1 + 2); document.getElementById('in-f-c2').value = fc2; }
+
+      document.getElementById('val-f-in').textContent = `${fIn.toFixed(1)} kHz`;
+      document.getElementById('val-f-c1').textContent = `${fc1.toFixed(1)} kHz`;
+      document.getElementById('val-f-c2').textContent = `${fc2.toFixed(1)} kHz`;
+      document.getElementById('filter-title-bar').innerHTML = `<strong>${FILTER_META[type].title}</strong>`;
+      document.getElementById('filter-explain-box').innerHTML = `<strong>وظيفة المرشح:</strong> ${FILTER_META[type].exp}`;
+
+      const gIn = filterGain(type, fIn, fc1, fc2);
+      const badge = document.getElementById('filter-pass-badge');
+      if (gIn >= 0.707) {
+        badge.className = 'pill-tag emerald';
+        badge.textContent = `✅ يمر التردد ${fIn} kHz (الربح ${(gIn*100).toFixed(0)}%)`;
+      } else {
+        badge.className = 'pill-tag rose';
+        badge.textContent = `🛑 يُخمد التردد ${fIn} kHz (الربح ${(gIn*100).toFixed(0)}%)`;
+      }
+
+      const { ctx, w, h } = setupHiDPI(c, 250);
+      drawGrid(ctx, w, h, 4, 10);
+      const padL = 48, padR = 20, padT = 24, padB = 34;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const fMax = 20;
+      const xOf = freq => padL + (freq / fMax) * pw;
+      const yOf = gain => padT + (1 - gain) * ph;
+
+      // Axes
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph);
+      ctx.stroke();
+
+      // 0.707 (-3 dB) cutoff dashed line
+      const yCut = yOf(0.707);
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(padL, yCut); ctx.lineTo(padL + pw, yCut); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '700 11px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('0.707', padL - 6, yCut + 4);
+      ctx.fillText('1.0', padL - 6, padT + 6);
+      ctx.fillText('0', padL - 6, padT + ph + 4);
+
+      // Response curve fill + stroke
+      ctx.beginPath();
+      ctx.moveTo(xOf(0), yOf(0));
+      for (let i = 0; i <= 200; i++) {
+        const freq = (i / 200) * fMax;
+        ctx.lineTo(xOf(freq), yOf(filterGain(type, freq, fc1, fc2)));
+      }
+      ctx.lineTo(xOf(fMax), yOf(0));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+      ctx.fill();
+
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const freq = (i / 200) * fMax;
+        const x = xOf(freq), y = yOf(filterGain(type, freq, fc1, fc2));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      // Cutoff vertical guides
+      [fc1, ...(isBand ? [fc2] : [])].forEach((fc, idx) => {
+        const x = xOf(fc);
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+        ctx.beginPath(); ctx.moveTo(x, yCut); ctx.lineTo(x, padT + ph); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fde68a';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBand ? `fc${idx+1}` : 'fc', x, padT + ph + 16);
+      });
+
+      // Test frequency probe
+      const px = xOf(fIn), py = yOf(gIn);
+      ctx.strokeStyle = gIn >= 0.707 ? '#34d399' : '#fb7185';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(px, padT + ph); ctx.lineTo(px, py); ctx.stroke();
+      ctx.fillStyle = gIn >= 0.707 ? '#34d399' : '#fb7185';
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '700 11.5px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`f_in=${fIn}kHz`, px, Math.max(padT + 12, py - 10));
+    }
+
+    /* ===================== SIM 3: PAM & NYQUIST ===================== */
+    function setPAMType(t) {
+      state.pamType = t;
+      document.getElementById('btn-pam-natural').classList.toggle('active', t === 'natural');
+      document.getElementById('btn-pam-flattop').classList.toggle('active', t === 'flattop');
+      drawPAMSim();
+    }
+    function toggleTDM() {
+      state.pamTDM = !state.pamTDM;
+      document.getElementById('btn-pam-tdm').classList.toggle('active', state.pamTDM);
+      drawPAMSim();
+      showToast(state.pamTDM ? 'تم تفعيل TDM: لاحظ نبضات القناة الثانية في الفراغات الزمنية!' : 'تم إيقاف TDM');
+    }
+
+    function drawPAMSim() {
+      const c = document.getElementById('canvas-pam');
+      if (!c || c.offsetParent === null) return;
+      const fm = parseFloat(document.getElementById('in-pam-fm').value);
+      const fs = parseFloat(document.getElementById('in-pam-fs').value);
+      const nyq = 2 * fm;
+      const firstRep = fs - fm;
+      const guard = firstRep - fm;
+
+      document.getElementById('val-pam-fm').textContent = `${fm.toFixed(1)} kHz`;
+      document.getElementById('val-pam-fs').textContent = `${fs.toFixed(1)} kHz`;
+      document.getElementById('out-pam-nyq').textContent = `${nyq.toFixed(1)} kHz`;
+      document.getElementById('out-pam-rep').textContent = `${firstRep.toFixed(1)} kHz`;
+
+      const badge = document.getElementById('pam-nyquist-badge');
+      const guardEl = document.getElementById('out-pam-guard');
+      if (fs > nyq) {
+        badge.className = 'pill-tag emerald';
+        badge.textContent = `✅ سليم: fs (${fs}) > 2fm (${nyq})`;
+        guardEl.style.color = 'var(--accent-emerald)';
+        guardEl.textContent = `مسافة حماية سليمة (+${guard.toFixed(1)} kHz)`;
+      } else if (Math.abs(fs - nyq) < 0.01) {
+        badge.className = 'pill-tag amber';
+        badge.textContent = `⚠️ حد نايكوست النظري (fs = 2fm)`;
+        guardEl.style.color = 'var(--accent-amber)';
+        guardEl.textContent = 'مسافة الحماية = 0 (يلزم fs أكبر قليلاً عملياً)';
+      } else {
+        badge.className = 'pill-tag rose';
+        badge.textContent = `🚨 استعارة Aliasing! (fs < 2fm)`;
+        guardEl.style.color = 'var(--accent-rose)';
+        guardEl.textContent = `تداخل أطياف! (fs - fm < fm)`;
+      }
+
+      const { ctx, w, h } = setupHiDPI(c, 270);
+      drawGrid(ctx, w, h, 4, 10);
+      const mid = h / 2;
+      const amp = h * 0.36;
+      const duration = 1.0; // 1 ms window (so fm kHz = fm cycles)
+
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+      ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+
+      const msgAt = t => Math.sin(2 * Math.PI * fm * t);
+
+      // Original analog message (dashed cyan)
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = 'rgba(103, 232, 249, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x++) {
+        const t = (x / w) * duration;
+        const y = mid - msgAt(t) * amp;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // PAM Pulses
+      const Ts = 1 / fs;
+      const pw = Ts * 0.32;
+      for (let t0 = 0; t0 < duration; t0 += Ts) {
+        const x1 = (t0 / duration) * w;
+        const x2 = (Math.min(t0 + pw, duration) / duration) * w;
+        const valStart = msgAt(t0);
+
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.28)';
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2;
+
+        if (state.pamType === 'flattop') {
+          const yTop = mid - valStart * amp;
+          ctx.beginPath();
+          ctx.moveTo(x1, mid); ctx.lineTo(x1, yTop); ctx.lineTo(x2, yTop); ctx.lineTo(x2, mid);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(x1, mid);
+          const steps = 10;
+          for (let s = 0; s <= steps; s++) {
+            const ts = t0 + (pw * s / steps);
+            const xs = (ts / duration) * w;
+            ctx.lineTo(xs, mid - msgAt(ts) * amp);
+          }
+          ctx.lineTo(x2, mid);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        }
+
+        // Optional TDM Channel 2 interleaved in the empty gap!
+        if (state.pamTDM) {
+          const t2 = t0 + Ts * 0.5;
+          if (t2 < duration) {
+            const tx1 = (t2 / duration) * w;
+            const tx2 = (Math.min(t2 + pw, duration) / duration) * w;
+            const v2 = 0.72 * Math.cos(2 * Math.PI * 1.5 * t2);
+            const y2 = mid - v2 * amp;
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+            ctx.strokeStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.moveTo(tx1, mid); ctx.lineTo(tx1, y2); ctx.lineTo(tx2, y2); ctx.lineTo(tx2, mid);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+          }
+        }
+      }
+
+      // If Aliasing occurs, draw the fake low-frequency aliased sine wave!
+      if (fs < nyq) {
+        const fAlias = Math.abs(fm - Math.round(fm / fs) * fs);
+        const sign = (fm - Math.round(fm / fs) * fs) < 0 ? -1 : 1;
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x++) {
+          const t = (x / w) * duration;
+          const y = mid - sign * Math.sin(2 * Math.PI * fAlias * t) * amp;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '700 12px "IBM Plex Sans Arabic", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`إشارة مستعارة مشوّهة (Aliased: ${fAlias.toFixed(1)} kHz)`, w - 12, 22);
+      }
+    }
+
+    /* ===================== PAGE 4: PWM & PPM LAB ===================== */
+    function selectPWMBlock(key) {
+      document.querySelectorAll('#pwm-ppm-svg .bd-node').forEach(n => n.classList.toggle('selected', n.dataset.block === key));
+      const b = PWM_BLOCKS[key];
+      document.getElementById('pwm-block-info').innerHTML = `
+        <div style="font-weight:800; color:#6ee7b7; font-size:14.5px; margin-bottom:4px;">${esc(b.title)}</div>
+        <div style="font-size:13px; color:rgba(241,245,249,0.92);">${esc(b.text)}</div>
+      `;
+    }
+
+    function cycleDrawStep() {
+      state.drawStep = (state.drawStep + 1) % 6;
+      const labels = ['الكل (5 إشارات)', 'خطوة 1: المعلومات M', 'خطوة 2: + خرج S/H', 'خطوة 3: + الجامع و Vr', 'خطوة 4: + خرج المقارن PWM', 'خطوة 5: + وحيد الاهتزاز PPM'];
+      document.getElementById('btn-draw-step').textContent = `✏️ ${labels[state.drawStep]}`;
+      drawPWMPPM();
+    }
+
+    function drawPWMPPM() {
+      const c = document.getElementById('canvas-pwm-ppm');
+      if (!c || c.offsetParent === null) return;
+      const Vr = parseFloat(document.getElementById('in-pwm-vr').value);
+      const ampM = parseFloat(document.getElementById('in-pwm-amp').value);
+      const N = parseInt(document.getElementById('in-pwm-clk').value, 10);
+
+      document.getElementById('val-pwm-vr').textContent = `${Vr.toFixed(2)} V`;
+      document.getElementById('val-pwm-amp').textContent = `${ampM.toFixed(2)} V`;
+      document.getElementById('val-pwm-clk').textContent = `${N} نبضات`;
+
+      const { ctx, w, h } = setupHiDPI(c, 470);
+      ctx.fillStyle = '#050a12';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 16, padR = 16;
+      const pw = w - padL - padR;
+      const rowH = h / 5;
+      const maxRow = state.drawStep === 0 ? 5 : state.drawStep;
+
+      // Vertical clock guides across all 5 tracks
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+      ctx.setLineDash([4, 4]);
+      for (let k = 0; k <= N; k++) {
+        const x = padL + (k / N) * pw;
+        ctx.beginPath(); ctx.moveTo(x, 8); ctx.lineTo(x, h - 8); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Row dividers & titles
+      const titles = [
+        '1) إشارة المعلومات التشابهية M (Analog Signal)',
+        '2) خرج دارة العينة والمسك S/H (PAM مسطحة)',
+        '3) خرج الجامع (S/H + Triangle) مع خط المقارنة Vr',
+        '4) خرج المقارن — إشارة PWM (يتغير عرض النبضة)',
+        '5) خرج وحيد الاهتزاز — إشارة PPM (عند الحافة الهابطة لـ PWM)'
+      ];
+      const colors = ['#38bdf8', '#a78bfa', '#fbbf24', '#34d399', '#f472b6'];
+
+      for (let r = 0; r < 5; r++) {
+        const yTop = r * rowH;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.beginPath(); ctx.moveTo(0, yTop); ctx.lineTo(w, yTop); ctx.stroke();
+        ctx.fillStyle = r < maxRow ? colors[r] : 'rgba(148,163,184,0.3)';
+        ctx.font = '700 11.5px "IBM Plex Sans Arabic", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(titles[r], w - 12, yTop + 17);
+      }
+
+      // Compute analog value in [0.1, 1.0] range so samples are clean positive levels
+      const analogAt = u => 0.55 + 0.42 * ampM * Math.sin(2 * Math.PI * 1.15 * u + 0.35);
+
+      // Track 1: Analog M
+      if (maxRow >= 1) {
+        const y0 = rowH * 0 + rowH - 12, span = rowH - 34;
+        ctx.strokeStyle = colors[0]; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 260; i++) {
+          const u = i / 260;
+          const x = padL + u * pw;
+          const y = y0 - analogAt(u) * span;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // Sample values per clock slot
+      const samples = [];
+      for (let k = 0; k < N; k++) samples.push(analogAt(k / N));
+
+      // Track 2: S/H output
+      if (maxRow >= 2) {
+        const y0 = rowH * 1 + rowH - 12, span = rowH - 34;
+        ctx.strokeStyle = colors[1]; ctx.lineWidth = 2.4;
+        ctx.fillStyle = 'rgba(167, 139, 250, 0.16)';
+        ctx.beginPath();
+        for (let k = 0; k < N; k++) {
+          const x1 = padL + (k / N) * pw;
+          const x2 = padL + ((k + 1) / N) * pw;
+          const y = y0 - samples[k] * span;
+          if (k === 0) ctx.moveTo(x1, y);
+          else ctx.lineTo(x1, y);
+          ctx.lineTo(x2, y);
+        }
+        ctx.stroke();
+      }
+
+      // Track 3: Adder = S/H + Falling Sawtooth/Triangle (range 0..2.0) & Vr line
+      const pwmWidths = []; // fraction of slot [0..1]
+      for (let k = 0; k < N; k++) {
+        // S/H value + falling triangle (1.0 down to 0.0 over slot) => sum(u) = samples[k] + (1 - localU)
+        // Crosses Vr when samples[k] + 1 - localU = Vr => localU = samples[k] + 1 - Vr
+        const duty = Math.max(0.08, Math.min(0.90, samples[k] + 1.0 - Vr));
+        pwmWidths.push(duty);
+      }
+
+      if (maxRow >= 3) {
+        const y0 = rowH * 2 + rowH - 10, span = (rowH - 30) / 2.05;
+        ctx.strokeStyle = colors[2]; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let k = 0; k < N; k++) {
+          const x1 = padL + (k / N) * pw;
+          const x2 = padL + ((k + 1) / N) * pw;
+          const yStart = y0 - (samples[k] + 1.0) * span;
+          const yEnd = y0 - samples[k] * span;
+          if (k === 0) ctx.moveTo(x1, yStart);
+          else ctx.lineTo(x1, yStart);
+          ctx.lineTo(x2, yEnd);
+        }
+        ctx.stroke();
+
+        // Vr dashed reference line
+        const yVr = y0 - Vr * span;
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = '#f87171'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(padL, yVr); ctx.lineTo(padL + pw, yVr); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '700 11px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`Vr = ${Vr.toFixed(2)}V`, padL + 4, yVr - 5);
+      }
+
+      // Track 4: Comparator -> PWM
+      if (maxRow >= 4) {
+        const yLow = rowH * 3 + rowH - 14, yHigh = rowH * 3 + 28;
+        ctx.strokeStyle = colors[3]; ctx.lineWidth = 2.4;
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.22)';
+        for (let k = 0; k < N; k++) {
+          const slotW = pw / N;
+          const x1 = padL + k * slotW;
+          const xFall = x1 + pwmWidths[k] * slotW;
+          const x2 = x1 + slotW;
+          ctx.beginPath();
+          ctx.moveTo(x1, yLow); ctx.lineTo(x1, yHigh); ctx.lineTo(xFall, yHigh); ctx.lineTo(xFall, yLow);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+
+          // Vertical guide down to PPM falling edge trigger
+          if (maxRow >= 5) {
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = 'rgba(244, 114, 182, 0.45)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(xFall, yLow); ctx.lineTo(xFall, rowH * 4 + 28); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = colors[3]; ctx.lineWidth = 2.4;
+          }
+          // Low tail
+          ctx.beginPath(); ctx.moveTo(xFall, yLow); ctx.lineTo(x2, yLow); ctx.stroke();
+        }
+      }
+
+      // Track 5: Monostable -> PPM (fixed narrow pulse triggered at falling edge of PWM)
+      if (maxRow >= 5) {
+        const yLow = rowH * 4 + rowH - 14, yHigh = rowH * 4 + 28;
+        const ppmW = Math.min(18, (pw / N) * 0.14);
+        ctx.strokeStyle = colors[4]; ctx.lineWidth = 2.4;
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.34)';
+        ctx.beginPath(); ctx.moveTo(padL, yLow); ctx.lineTo(padL + pw, yLow); ctx.stroke();
+
+        for (let k = 0; k < N; k++) {
+          const slotW = pw / N;
+          const xFall = padL + k * slotW + pwmWidths[k] * slotW;
+          ctx.beginPath();
+          ctx.moveTo(xFall, yLow);
+          ctx.lineTo(xFall, yHigh);
+          ctx.lineTo(Math.min(xFall + ppmW, padL + pw), yHigh);
+          ctx.lineTo(Math.min(xFall + ppmW, padL + pw), yLow);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        }
+      }
+    }
+
+    /* ===================== QUIZ ENGINE ===================== */
+    const QUIZ_CATS = [
+      { id:'all', label:'الكل (50)' },
+      { id:'intro', label:'مقدمة ص2-3 (13)' },
+      { id:'terms', label:'مصطلحات ص4-5 (9)' },
+      { id:'am', label:'AM ص6-7-11 (8)' },
+      { id:'filters', label:'المرشحات (4)' },
+      { id:'pam', label:'PAM ونايكوست (6)' },
+      { id:'images', label:'🎯 تركيز الصورتين (10)' }
+    ];
+
+    function buildQuizList() {
+      let list = state.quizCat === 'all' ? QUIZ_BANK.slice() : QUIZ_BANK.filter(q => q.cat === state.quizCat);
+      if (state.quizRetryMissed) {
+        list = list.filter(q => state.quizAnswers[q.id] !== undefined && state.quizAnswers[q.id] !== q.ans);
+      }
+      state.quizList = list;
+      if (state.quizIdx >= list.length) state.quizIdx = 0;
+    }
+
+    function renderQuizFilters() {
+      document.getElementById('quiz-filter-tabs').innerHTML = QUIZ_CATS.map(c =>
+        `<button type="button" class="btn-pill-outline ${state.quizCat === c.id && !state.quizRetryMissed ? 'active' : ''}" onclick="setQuizCat('${c.id}')">${esc(c.label)}</button>`
+      ).join('');
+    }
+
+    function updateQuizScoreUI() {
+      const answeredIds = Object.keys(state.quizAnswers);
+      let correct = 0, missed = 0;
+      answeredIds.forEach(id => {
+        const q = QUIZ_BANK.find(x => x.id === Number(id));
+        if (q) {
+          if (state.quizAnswers[id] === q.ans) correct++;
+          else missed++;
+        }
+      });
+      document.getElementById('quiz-live-score').textContent = `النتيجة: ${correct} / ${answeredIds.length}`;
+      document.getElementById('btn-retry-missed').textContent = `إعادة الخاطئة فقط (${missed})`;
+      if (correct > state.progress.bestQuiz) {
+        state.progress.bestQuiz = correct;
+        saveProgress();
+      }
+    }
+
+    function renderQuizCard() {
+      renderQuizFilters();
+      updateQuizScoreUI();
+      const host = document.getElementById('quiz-card-host');
+      if (!state.quizList.length) {
+        host.innerHTML = `<div style="text-align:center; padding:32px;">
+          <div style="font-size:28px; margin-bottom:8px;">🎉</div>
+          <div style="font-weight:800; font-size:17px;">لا توجد أسئلة خاطئة لإعادتها!</div>
+          <button type="button" class="btn-pill-dark" style="margin-top:14px;" onclick="setQuizCat('all')">العودة لجميع الأسئلة</button>
+        </div>`;
+        return;
+      }
+
+      const q = state.quizList[state.quizIdx];
+      const chosen = state.quizAnswers[q.id];
+      const answered = chosen !== undefined;
+      const letters = ['أ', 'ب', 'ج', 'د'];
+
+      host.innerHTML = `
+        <div class="card-head">
+          <div class="tab-row">
+            <span class="pill-tag cyan">سؤال ${state.quizIdx + 1} من ${state.quizList.length}</span>
+            <span class="pill-tag ${q.cat === 'images' ? 'amber' : 'emerald'}">${q.cat === 'images' ? 'تركيز الصورتين' : `بنك النوطة #${q.id}`}</span>
+          </div>
+          <div class="tab-row">
+            <button type="button" class="btn-pill-outline" onclick="stepQuiz(-1)" ${state.quizIdx === 0 ? 'disabled' : ''}>→ السابق</button>
+            <button type="button" class="btn-pill-dark" onclick="stepQuiz(1)" ${state.quizIdx >= state.quizList.length - 1 ? 'disabled' : ''}>التالي ←</button>
+          </div>
+        </div>
+
+        <h3 style="font-size:17.5px; font-weight:800; margin:10px 0 16px; line-height:1.55;">${esc(q.q)}</h3>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${q.opts.map((opt, idx) => {
+            let cls = 'q-option';
+            if (answered) {
+              if (idx === q.ans) cls += ' correct';
+              else if (idx === chosen) cls += ' wrong';
+            }
+            return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${q.id}, ${idx})">
+              <span class="q-badge-ltr">${letters[idx]}</span>
+              <span>${esc(opt)}</span>
+            </button>`;
+          }).join('')}
+        </div>
+
+        ${answered ? `
+          <div class="${chosen === q.ans ? 'analogy-box' : 'warn-box'}" style="margin-top:16px;">
+            <div style="font-weight:800; margin-bottom:4px;">${chosen === q.ans ? '✅ إجابة صحيحة!' : `❌ إجابة خاطئة — الصحيح هو (${letters[q.ans]})`}</div>
+            <div style="font-size:13.5px;"><strong>التعليل:</strong> ${esc(q.exp)}</div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function setQuizCat(cat) {
+      state.quizCat = cat;
+      state.quizRetryMissed = false;
+      state.quizIdx = 0;
+      buildQuizList();
+      renderQuizCard();
+    }
+
+    function startExamFocusQuiz() {
+      switchPage('quiz');
+      setQuizCat('images');
+    }
+
+    function answerQuiz(qid, optIdx) {
+      state.quizAnswers[qid] = optIdx;
+      renderQuizCard();
+    }
+
+    function stepQuiz(delta) {
+      const next = state.quizIdx + delta;
+      if (next >= 0 && next < state.quizList.length) {
+        state.quizIdx = next;
+        renderQuizCard();
+      }
+    }
+
+    function retryMissedOnly() {
+      state.quizRetryMissed = true;
+      state.quizIdx = 0;
+      buildQuizList();
+      renderQuizCard();
+    }
+
+    function resetQuiz() {
+      state.quizAnswers = {};
+      state.quizRetryMissed = false;
+      state.quizIdx = 0;
+      buildQuizList();
+      renderQuizCard();
+      showToast('تمت إعادة تعيين الاختبار');
+    }
+
+    /* ===================== FLASHCARDS ===================== */
+    function renderFlashcard() {
+      const card = FLASHCARDS[state.fcIdx];
+      document.getElementById('fc-counter').textContent = `${state.fcIdx + 1} / ${FLASHCARDS.length}`;
+      document.getElementById('fc-cat').textContent = card.cat;
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-back-text').innerHTML = esc(card.back).replace(/\n/g, '<br>');
+      document.getElementById('flash-card-el').classList.remove('flipped');
+    }
+    function flipFlashcard() { document.getElementById('flash-card-el').classList.toggle('flipped'); }
+    function stepFlashcard(d) {
+      state.fcIdx = (state.fcIdx + d + FLASHCARDS.length) % FLASHCARDS.length;
+      renderFlashcard();
+    }
+
+    /* ===================== INIT ===================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Footer social links
+      document.getElementById('footer-social-links').innerHTML = SOCIAL_LINKS.map(s =>
+        `<a href="${s.url}" target="_blank" rel="noopener noreferrer" title="${s.title}" class="social-link ${s.cta ? 'cta' : 'icon-only'}">${s.icon}${s.cta ? `<span>${s.labelAr}</span>` : ''}</a>`
+      ).join('');
+
+      // Sidebar nav
+      const sb = document.getElementById('glass-sidebar');
+      const bd = document.getElementById('sb-backdrop');
+      const sbSearchBox = document.getElementById('sb-search-box');
+      const sbSearchInput = document.getElementById('sb-search-input');
+
+      document.querySelectorAll('.sb-item[data-page]').forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.page)));
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? '🌙 تم تفعيل الوضع الليلي' : '☀️ تم تفعيل الوضع النهاري');
+      });
+      document.getElementById('btn-sb-collapse').addEventListener('click', () => setSidebarCollapsed(!sb.classList.contains('collapsed')));
+      document.getElementById('btn-sb-mob-close').addEventListener('click', closeMobileDrawer);
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => { sb.classList.add('mobile-open'); bd.classList.add('open'); document.body.classList.add('drawer-locked'); });
+      bd.addEventListener('click', closeMobileDrawer);
+      sb.addEventListener('transitionend', (e) => { if (e.propertyName === 'width') updateSidebarPill(); });
+
+      sbSearchBox.addEventListener('click', () => {
+        if (window.innerWidth >= 1024 && sb.classList.contains('collapsed')) { setSidebarCollapsed(false); setTimeout(() => sbSearchInput.focus(), 140); }
+        else sbSearchInput.focus();
+      });
+      sbSearchInput.addEventListener('input', () => {
+        const q = sbSearchInput.value.trim().toLowerCase();
+        document.querySelectorAll('#sb-nav-list .sb-item').forEach(btn => {
+          const hay = ((btn.dataset.search || '') + ' ' + btn.textContent).toLowerCase();
+          btn.style.display = (!q || hay.includes(q)) ? 'flex' : 'none';
+        });
+        updateSidebarPill();
+      });
+
+      // Simulator selector
+      document.querySelectorAll('#sim-selector .mode-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSim = btn.dataset.sim;
+          document.querySelectorAll('#sim-selector .mode-pill').forEach(b => b.classList.toggle('active', b === btn));
+          ['am', 'filters', 'pam'].forEach(id => document.getElementById(`sim-panel-${id}`).classList.toggle('hidden', id !== state.activeSim));
+          requestAnimationFrame(() => { drawAMSim(); drawFilterSim(); drawPAMSim(); });
+        });
+      });
+
+      // Filter type pills
+      document.querySelectorAll('#filter-type-pills .mode-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterType = btn.dataset.ftype;
+          document.querySelectorAll('#filter-type-pills .mode-pill').forEach(b => b.classList.toggle('active', b === btn));
+          drawFilterSim();
+        });
+      });
+
+      // Range listeners
+      ['in-am-fc', 'in-am-fm', 'in-am-m'].forEach(id => document.getElementById(id).addEventListener('input', drawAMSim));
+      ['in-f-in', 'in-f-c1', 'in-f-c2'].forEach(id => document.getElementById(id).addEventListener('input', drawFilterSim));
+      ['in-pam-fm', 'in-pam-fs'].forEach(id => document.getElementById(id).addEventListener('input', drawPAMSim));
+      ['in-pwm-vr', 'in-pwm-amp', 'in-pwm-clk'].forEach(id => document.getElementById(id).addEventListener('input', drawPWMPPM));
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b' && window.innerWidth >= 1024) { e.preventDefault(); setSidebarCollapsed(!sb.classList.contains('collapsed')); }
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSidebarCollapsed(false); setTimeout(() => sbSearchInput.focus(), 140); }
+        if (state.page === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); flipFlashcard(); }
+      });
+
+      window.addEventListener('resize', () => {
+        updateSidebarPill();
+        if (state.page === 'simulators') { drawAMSim(); drawFilterSim(); drawPAMSim(); }
+        if (state.page === 'pwm-ppm') drawPWMPPM();
+      });
+
+      // Desktop cursor glint
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let raf = 0, lastEv = null;
+        document.addEventListener('pointermove', (e) => {
+          if (isLitePerf()) return;
+          lastEv = e;
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            if (isLitePerf()) return;
+            const s = lastEv && lastEv.target && lastEv.target.closest ? lastEv.target.closest('.glass-surface') : null;
+            if (!s) return;
+            const r = s.getBoundingClientRect();
+            s.style.setProperty('--mx', `${(lastEv.clientX - r.left).toFixed(1)}px`);
+            s.style.setProperty('--my', `${(lastEv.clientY - r.top).toFixed(1)}px`);
+          });
+        }, { passive: true });
+      }
+
+      document.addEventListener('visibilitychange', () => document.body.classList.toggle('bg-paused', document.hidden));
+
+      // Initial renders
+      updateDashboardStats();
+      renderCurriculum();
+      selectPWMBlock('sh');
+      buildQuizList();
+      renderQuizCard();
+      renderFlashcard();
+      setSidebarCollapsed(false);
+      runGlassIntro();
+      runPerfWatchdog();
+    });
+  </script>
+</body>
+</html>
