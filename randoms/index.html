@@ -2,13 +2,49 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=%D9%85%D9%86%D8%B5%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%D8%A9%20_%20ALTALLA%20SE.html">
-  <link rel="canonical" href="%D9%85%D9%86%D8%B5%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%D8%A9%20_%20ALTALLA%20SE.html">
-  <title>منصة الاتصالات الرقمية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1C2033">
+  <title>بايثونيا | منصة تعلم بايثون التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--outer:#161929;--shell:#1c2033;--card:#24283d;--raised:#2c3149;--accent:#6c84f5;--text:#f8fafc;--muted:#9ba3c2;--border:rgba(255,255,255,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--outer);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif}button{cursor:pointer}.shell{background:var(--shell);border:1px solid var(--border)}.card{background:var(--card);border:1px solid var(--border);border-radius:18px}.nav button{color:var(--muted)}.nav button.active,.nav button:hover{background:var(--raised);color:white}.code{direction:ltr;text-align:left;font-family:'Fira Code',monospace;background:#141726;color:#e2e8f0}.view[hidden]{display:none!important}
+  </style>
 </head>
-<body>
+<body class="min-h-screen p-0 md:p-4">
+  <div class="shell mx-auto flex min-h-[calc(100vh-2rem)] max-w-7xl overflow-hidden rounded-none md:rounded-3xl">
+    <aside class="nav hidden w-60 shrink-0 flex-col justify-between border-l p-5 md:flex" style="border-color:var(--border)">
+      <div><div class="mb-8 flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-2xl text-xl font-bold" style="background:var(--accent)">&lt;/&gt;</span><div><h1 class="font-bold">بايثونيا</h1><p class="text-xs" style="color:var(--muted)">بيئة تعلم بايثون</p></div></div>
+        <nav class="space-y-2"><button data-view="home" class="active w-full rounded-xl px-4 py-3 text-right">لوحة التحكم</button><button data-view="lessons" class="w-full rounded-xl px-4 py-3 text-right">المسار التعليمي</button><button data-view="exam" class="w-full rounded-xl px-4 py-3 text-right">التجهيز للفحص</button><button data-view="playground" class="w-full rounded-xl px-4 py-3 text-right">ملعب الكود</button></nav>
+      </div><p class="text-xs" style="color:var(--muted)">نسخة اختبارية — يُحفظ التقدم على هذا الجهاز</p>
+    </aside>
+    <main class="min-w-0 flex-1 p-4 sm:p-7">
+      <header class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b pb-5" style="border-color:var(--border)"><div><h2 class="text-xl font-bold">بايثونيا</h2><p class="text-sm" style="color:var(--muted)">منصة تعلم بايثون التفاعلية</p></div><div class="rounded-xl px-4 py-2 text-sm" style="background:var(--card)">النقاط: <b id="xp">0</b> XP</div></header>
+      <section id="home" class="view space-y-6"><div class="rounded-3xl p-7 sm:p-10" style="background:linear-gradient(135deg,#6c84f5,#5b73e8)"><p class="mb-2 text-sm">مسار أساسيات بايثون</p><h2 class="mb-3 text-3xl font-bold">مرحباً بك في بايثونيا</h2><p class="mb-6 max-w-xl">تعلّم البرمجة خطوة بخطوة، وجرّب الشيفرات مباشرة في ملعب الكود.</p><button data-goto="lessons" class="rounded-xl bg-white px-5 py-3 font-bold text-slate-900">ابدأ التعلم</button></div><div class="grid gap-5 sm:grid-cols-2"><div class="card p-5"><h3 class="mb-2 font-bold">المسار التعليمي</h3><p class="mb-4 text-sm" style="color:var(--muted)">دروس قصيرة لتعلّم أساسيات بايثون.</p><button data-goto="lessons" class="rounded-xl px-4 py-2" style="background:var(--raised)">عرض الدروس</button></div><div class="card p-5"><h3 class="mb-2 font-bold">تجهيز الفحص</h3><p class="mb-4 text-sm" style="color:var(--muted)">اختبر معلوماتك بأسئلة سريعة.</p><button data-goto="exam" class="rounded-xl px-4 py-2" style="background:var(--raised)">ابدأ المراجعة</button></div></div></section>
+      <section id="lessons" class="view space-y-5" hidden><div><h2 class="text-2xl font-bold">المسار التعليمي</h2><p class="mt-1 text-sm" style="color:var(--muted)">اختر درساً لتعلّم المفاهيم الأساسية.</p></div><div id="lessonList" class="grid gap-4 sm:grid-cols-2"></div></section>
+      <section id="exam" class="view space-y-5" hidden><div class="card space-y-4 p-5"><h2 class="text-2xl font-bold">اختبار بايثون السريع</h2><p id="question" class="text-lg">ما ناتج <code class="code rounded px-2 py-1">print(2 + 3 * 2)</code>؟</p><div id="answers" class="grid gap-3 sm:grid-cols-2"></div><p id="result" class="min-h-6 text-sm" aria-live="polite"></p><button id="nextQuestion" class="rounded-xl px-4 py-2" style="background:var(--accent)" hidden>السؤال التالي</button></div></section>
+      <section id="playground" class="view space-y-4" hidden><div><h2 class="text-2xl font-bold">ملعب الكود</h2><p class="mt-1 text-sm" style="color:var(--muted)">اكتب شيفرة بايثون وشغّلها في المتصفح.</p></div><textarea id="editor" class="code min-h-56 w-full rounded-2xl p-4 text-sm" spellcheck="false">print("مرحباً بايثونيا!")</textarea><div class="flex gap-3"><button id="run" class="rounded-xl px-5 py-3 font-semibold" style="background:var(--accent)">تشغيل</button><span id="engine" class="self-center text-xs" style="color:var(--muted)">جارٍ تحميل محرك بايثون…</span></div><pre id="output" class="code min-h-24 whitespace-pre-wrap rounded-2xl p-4 text-sm" aria-live="polite">ستظهر المخرجات هنا.</pre></section>
+    </main>
+  </div>
   <script>
-    location.replace("%D9%85%D9%86%D8%B5%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%D8%A9%20_%20ALTALLA%20SE.html");
+    const lessons=['الطباعة والقيم','المتغيرات وأنواع البيانات','السلاسل النصية','الشروط','حلقات التكرار','القوائم','القواميس','الدوال'];
+    const progress=JSON.parse(localStorage.getItem('pythonia-test')||'{"xp":0,"done":[]}');
+    document.getElementById('xp').textContent=progress.xp;
+    document.getElementById('lessonList').innerHTML=lessons.map((name,i)=>`<article class="card flex items-center justify-between gap-3 p-5"><div><span class="text-xs" style="color:var(--muted)">الدرس ${i+1}</span><h3 class="font-bold">${name}</h3></div><button data-lesson="${i}" class="rounded-xl px-4 py-2 text-sm" style="background:var(--accent)">${progress.done.includes(i)?'مكتمل':'ابدأ'}</button></article>`).join('');
+    function showView(name){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==name);document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));}
+    document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+    document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.goto)));
+    document.getElementById('lessonList').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(!b)return;const i=Number(b.dataset.lesson);if(!progress.done.includes(i)){progress.done.push(i);progress.xp+=10;localStorage.setItem('pythonia-test',JSON.stringify(progress));document.getElementById('xp').textContent=progress.xp;b.textContent='مكتمل';}showView('playground');});
+    const questions=[['ما ناتج print(2 + 3 * 2)؟',['10','12','8','7'],2],['أي نوع بيانات تمثله [1, 2, 3]؟',['Tuple','List','Set','Dict'],1],['ما ناتج len("Code")؟',['3','4','5','خطأ'],1]];let qi=0;
+    function renderQuestion(){const [prompt,opts]=questions[qi];document.getElementById('question').textContent=prompt;document.getElementById('result').textContent='';document.getElementById('nextQuestion').hidden=true;document.getElementById('answers').innerHTML=opts.map((o,i)=>`<button data-answer="${i}" class="rounded-xl border p-4 text-right" style="background:var(--raised);border-color:var(--border)">${o}</button>`).join('');}
+    document.getElementById('answers').addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b)return;const ok=Number(b.dataset.answer)===questions[qi][2];document.getElementById('result').textContent=ok?'إجابة صحيحة':'إجابة غير صحيحة، حاول مرة أخرى في السؤال التالي';document.getElementById('result').style.color=ok?'#34d399':'#f87171';document.getElementById('nextQuestion').hidden=false;});
+    document.getElementById('nextQuestion').addEventListener('click',()=>{qi=(qi+1)%questions.length;renderQuestion();});renderQuestion();
+    let pyodide=null;const engine=document.getElementById('engine');
+    (async()=>{try{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js';document.head.appendChild(s);await new Promise((resolve,reject)=>{s.onload=resolve;s.onerror=()=>reject(new Error('تعذر تحميل محرك بايثون'))});pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/'});engine.textContent='Python 3.11 جاهز';}catch(e){engine.textContent=e.message;engine.style.color='#f87171';}})();
+    document.getElementById('run').addEventListener('click',async()=>{const out=document.getElementById('output');if(!pyodide){out.textContent='محرك بايثون غير جاهز. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.';out.style.color='#f87171';return}try{pyodide.runPython('import sys, io\nsys.stdout = io.StringIO()');await pyodide.runPythonAsync(document.getElementById('editor').value);out.textContent=pyodide.runPython('sys.stdout.getvalue()')||'(تم التنفيذ دون مخرجات)';out.style.color='#34d399';}catch(e){out.textContent=String(e);out.style.color='#f87171';}});
   </script>
 </body>
 </html>
